@@ -1,0 +1,14 @@
+{
+  "target": "react",
+  "routesDirectory": "./src/routes",
+  "generatedRouteTree": "./src/routeTree.gen.ts",
+  "indexToken": "page",
+  "routeToken": "layout",
+  "routeFileIgnorePattern": "^_(components|lib)$|\\.(test|css|lazy)\\.|^(error|loading|not-found)\\.",
+  "autoCodeSplitting": true,
+  "codeSplittingOptions": {
+    "defaultBehavior": [
+      ["loader", "component", "pendingComponent", "errorComponent", "notFoundComponent"]
+    ]
+  }
+}

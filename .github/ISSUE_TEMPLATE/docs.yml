@@ -1,0 +1,46 @@
+name: Documentation issue
+description: Report a confusing sentence, command or link in the README, docs or public site.
+title: "docs: "
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue will be public.** Do not paste raw logs, `.env` or environment files, secrets, account details or real student, staff or institutional records. Quote only the confusing public text or command.
+  - type: input
+    id: page
+    attributes:
+      label: Which page or file?
+      description: A repository path, section heading or public URL.
+      placeholder: "Example: docs/getting-started.md, section 3"
+    validations:
+      required: true
+  - type: textarea
+    id: confusing
+    attributes:
+      label: What is confusing or wrong?
+      description: Quote the sentence or command and explain what happened when you followed it.
+      placeholder: "Example: The guide says to run `...`, but it printed `...`."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+      description: Tell us what you were trying to do and what you thought would happen.
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Proposed correction
+      description: Optional. Suggest clearer wording, a missing step or a working command.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: Any example I included uses fictional data and contains no secrets, credentials or private records.
+          required: true
+        - label: I understand this issue is public.
+          required: true

@@ -1,0 +1,414 @@
+{
+  "recordedFrom": "apps/api/src/email/templates/templates.ts, run on its own inputs; the © year in the HTML is replaced by YYYY before hashing; Noto font declarations applied to the legacy HTML",
+  "releaseHtmlRecordedFrom": "Legacy markup with the current DESIGN.md palette. The historic HTML digest remains available.",
+  "cases": [
+    {
+      "name": "otp",
+      "input": {
+        "code": "482913",
+        "expiresInMinutes": 5,
+        "purpose": "sign-in",
+        "homeUrl": "http://localhost:3000"
+      },
+      "output": {
+        "subject": "Your sign-in code: 482913",
+        "text": "Your sign-in code\n\nEnter this code to sign in to Slatepencil.\n\n482913\n\nThe code expires in 5 minutes.\n\nDo not share this code. Slatepencil never asks for it by phone, chat or email. Type it only on the page that requested it.\n\nDid not request it? Ignore this email. Without the code, nothing changes on your account.\n\nIf codes keep arriving that you did not ask for, change your password.\n\nThe Slatepencil team",
+        "htmlSha256": "6cd7db5dc9ec3946722cea52f91606e4ec41cdcda9a8fabc39b752b4dc99b23f",
+        "releaseHtmlSha256": "8290c2a06a83b0e088a959238ba7c03049298516d134972b26d691a73e337cf4",
+        "inline": ["slatepencil-wordmark", "slatepencil-mascot"]
+      }
+    },
+    {
+      "name": "otp",
+      "input": {
+        "code": "482913",
+        "expiresInMinutes": 5,
+        "purpose": "sign-in",
+        "homeUrl": "http://localhost:3000",
+        "name": "Asha Rao"
+      },
+      "output": {
+        "subject": "Your sign-in code: 482913",
+        "text": "Your sign-in code\n\nEnter this code to sign in to Slatepencil, Asha.\n\n482913\n\nThe code expires in 5 minutes.\n\nDo not share this code. Slatepencil never asks for it by phone, chat or email. Type it only on the page that requested it.\n\nDid not request it? Ignore this email. Without the code, nothing changes on your account.\n\nIf codes keep arriving that you did not ask for, change your password.\n\nThe Slatepencil team",
+        "htmlSha256": "49433105cdc1147e2d3d60213268a74a64bf76cf70fdfd4afe6c0ade95b41317",
+        "releaseHtmlSha256": "44226d7bcd8516d708a260cbf50beeaa369e0b0b293b801a76fd45f9a6dafd4b",
+        "inline": ["slatepencil-wordmark", "slatepencil-mascot"]
+      }
+    },
+    {
+      "name": "otp",
+      "input": {
+        "code": "482913",
+        "expiresInMinutes": 5,
+        "purpose": "sign-in",
+        "homeUrl": "http://localhost:3000",
+        "name": "   "
+      },
+      "output": {
+        "subject": "Your sign-in code: 482913",
+        "text": "Your sign-in code\n\nEnter this code to sign in to Slatepencil.\n\n482913\n\nThe code expires in 5 minutes.\n\nDo not share this code. Slatepencil never asks for it by phone, chat or email. Type it only on the page that requested it.\n\nDid not request it? Ignore this email. Without the code, nothing changes on your account.\n\nIf codes keep arriving that you did not ask for, change your password.\n\nThe Slatepencil team",
+        "htmlSha256": "6cd7db5dc9ec3946722cea52f91606e4ec41cdcda9a8fabc39b752b4dc99b23f",
+        "releaseHtmlSha256": "8290c2a06a83b0e088a959238ba7c03049298516d134972b26d691a73e337cf4",
+        "inline": ["slatepencil-wordmark", "slatepencil-mascot"]
+      }
+    },
+    {
+      "name": "otp",
+      "input": {
+        "code": "482913",
+        "expiresInMinutes": 5,
+        "purpose": "sign-in",
+        "homeUrl": "http://localhost:3000",
+        "name": "Ünï {x} <b>"
+      },
+      "output": {
+        "subject": "Your sign-in code: 482913",
+        "text": "Your sign-in code\n\nEnter this code to sign in to Slatepencil, Ünï.\n\n482913\n\nThe code expires in 5 minutes.\n\nDo not share this code. Slatepencil never asks for it by phone, chat or email. Type it only on the page that requested it.\n\nDid not request it? Ignore this email. Without the code, nothing changes on your account.\n\nIf codes keep arriving that you did not ask for, change your password.\n\nThe Slatepencil team",
+        "htmlSha256": "73614d010bfee9cae6ec9582095ae325f9dd519c8253c8fa80e49072bd58fe57",
+        "releaseHtmlSha256": "2681471a125b9216bb24fa21b173497dc43114b098333179433b509a4e09c432",
+        "inline": ["slatepencil-wordmark", "slatepencil-mascot"]
+      }
+    },
+    {
+      "name": "otp",
+      "input": {
+        "code": "482913",
+        "expiresInMinutes": 5,
+        "purpose": "two-step verification",
+        "homeUrl": "http://localhost:3000"
+      },
+      "output": {
+        "subject": "Your two-step code: 482913",
+        "text": "Your two-step code\n\nSlatepencil needs this code as the second step of your sign-in.\n\n482913\n\nThe code expires in 5 minutes.\n\nDo not share this code. Slatepencil never asks for it by phone, chat or email. Type it only on the page that requested it.\n\nDid not request it? Ignore this email. Without the code, nothing changes on your account.\n\nIf codes keep arriving that you did not ask for, change your password.\n\nThe Slatepencil team",
+        "htmlSha256": "f72f8c30b2cacaac843232e7f803e75cc382862e234fe9570c72e3e9ccf4462f",
+        "releaseHtmlSha256": "8b0838a861285f29237d3fcf3b38a5a389dbfd70501318d116057e283faa189e",
+        "inline": ["slatepencil-wordmark", "slatepencil-mascot"]
+      }
+    },
+    {
+      "name": "otp",
+      "input": {
+        "code": "482913",
+        "expiresInMinutes": 5,
+        "purpose": "two-step verification",
+        "homeUrl": "http://localhost:3000",
+        "name": "Asha Rao"
+      },
+      "output": {
+        "subject": "Your two-step code: 482913",
+        "text": "Your two-step code\n\nSlatepencil needs this code as the second step of your sign-in.\n\n482913\n\nThe code expires in 5 minutes.\n\nDo not share this code. Slatepencil never asks for it by phone, chat or email. Type it only on the page that requested it.\n\nDid not request it? Ignore this email. Without the code, nothing changes on your account.\n\nIf codes keep arriving that you did not ask for, change your password.\n\nThe Slatepencil team",
+        "htmlSha256": "f72f8c30b2cacaac843232e7f803e75cc382862e234fe9570c72e3e9ccf4462f",
+        "releaseHtmlSha256": "8b0838a861285f29237d3fcf3b38a5a389dbfd70501318d116057e283faa189e",
+        "inline": ["slatepencil-wordmark", "slatepencil-mascot"]
+      }
+    },
+    {
+      "name": "otp",
+      "input": {
+        "code": "482913",
+        "expiresInMinutes": 5,
+        "purpose": "two-step verification",
+        "homeUrl": "http://localhost:3000",
+        "name": "   "
+      },
+      "output": {
+        "subject": "Your two-step code: 482913",
+        "text": "Your two-step code\n\nSlatepencil needs this code as the second step of your sign-in.\n\n482913\n\nThe code expires in 5 minutes.\n\nDo not share this code. Slatepencil never asks for it by phone, chat or email. Type it only on the page that requested it.\n\nDid not request it? Ignore this email. Without the code, nothing changes on your account.\n\nIf codes keep arriving that you did not ask for, change your password.\n\nThe Slatepencil team",
+        "htmlSha256": "f72f8c30b2cacaac843232e7f803e75cc382862e234fe9570c72e3e9ccf4462f",
+        "releaseHtmlSha256": "8b0838a861285f29237d3fcf3b38a5a389dbfd70501318d116057e283faa189e",
+        "inline": ["slatepencil-wordmark", "slatepencil-mascot"]
+      }
+    },
+    {
+      "name": "otp",
+      "input": {
+        "code": "482913",
+        "expiresInMinutes": 5,
+        "purpose": "two-step verification",
+        "homeUrl": "http://localhost:3000",
+        "name": "Ünï {x} <b>"
+      },
+      "output": {
+        "subject": "Your two-step code: 482913",
+        "text": "Your two-step code\n\nSlatepencil needs this code as the second step of your sign-in.\n\n482913\n\nThe code expires in 5 minutes.\n\nDo not share this code. Slatepencil never asks for it by phone, chat or email. Type it only on the page that requested it.\n\nDid not request it? Ignore this email. Without the code, nothing changes on your account.\n\nIf codes keep arriving that you did not ask for, change your password.\n\nThe Slatepencil team",
+        "htmlSha256": "f72f8c30b2cacaac843232e7f803e75cc382862e234fe9570c72e3e9ccf4462f",
+        "releaseHtmlSha256": "8b0838a861285f29237d3fcf3b38a5a389dbfd70501318d116057e283faa189e",
+        "inline": ["slatepencil-wordmark", "slatepencil-mascot"]
+      }
+    },
+    {
+      "name": "otp",
+      "input": {
+        "code": "482913",
+        "expiresInMinutes": 5,
+        "purpose": "email verification",
+        "homeUrl": "http://localhost:3000"
+      },
+      "output": {
+        "subject": "Your email confirmation code: 482913",
+        "text": "Your email confirmation code\n\nEnter this code to confirm this email address belongs to you.\n\n482913\n\nThe code expires in 5 minutes.\n\nDo not share this code. Slatepencil never asks for it by phone, chat or email. Type it only on the page that requested it.\n\nDid not request it? Ignore this email. Without the code, nothing changes on your account.\n\nIf codes keep arriving that you did not ask for, change your password.\n\nThe Slatepencil team",
+        "htmlSha256": "9252e0305cdeb0817da5cb61c7dd478d499b7faa0b382315e16ac3e55ea8a6dc",
+        "releaseHtmlSha256": "3d51bf92117332422c91de3ff70c187a3061c2e2f5fb89033ce117db885e0684",
+        "inline": ["slatepencil-wordmark", "slatepencil-mascot"]
+      }
+    },
+    {
+      "name": "otp",
+      "input": {
+        "code": "482913",
+        "expiresInMinutes": 5,
+        "purpose": "email verification",
+        "homeUrl": "http://localhost:3000",
+        "name": "Asha Rao"
+      },
+      "output": {
+        "subject": "Your email confirmation code: 482913",
+        "text": "Your email confirmation code\n\nEnter this code to confirm this email address belongs to you.\n\n482913\n\nThe code expires in 5 minutes.\n\nDo not share this code. Slatepencil never asks for it by phone, chat or email. Type it only on the page that requested it.\n\nDid not request it? Ignore this email. Without the code, nothing changes on your account.\n\nIf codes keep arriving that you did not ask for, change your password.\n\nThe Slatepencil team",
+        "htmlSha256": "9252e0305cdeb0817da5cb61c7dd478d499b7faa0b382315e16ac3e55ea8a6dc",
+        "releaseHtmlSha256": "3d51bf92117332422c91de3ff70c187a3061c2e2f5fb89033ce117db885e0684",
+        "inline": ["slatepencil-wordmark", "slatepencil-mascot"]
+      }
+    },
+    {
+      "name": "otp",
+      "input": {
+        "code": "482913",
+        "expiresInMinutes": 5,
+        "purpose": "email verification",
+        "homeUrl": "http://localhost:3000",
+        "name": "   "
+      },
+      "output": {
+        "subject": "Your email confirmation code: 482913",
+        "text": "Your email confirmation code\n\nEnter this code to confirm this email address belongs to you.\n\n482913\n\nThe code expires in 5 minutes.\n\nDo not share this code. Slatepencil never asks for it by phone, chat or email. Type it only on the page that requested it.\n\nDid not request it? Ignore this email. Without the code, nothing changes on your account.\n\nIf codes keep arriving that you did not ask for, change your password.\n\nThe Slatepencil team",
+        "htmlSha256": "9252e0305cdeb0817da5cb61c7dd478d499b7faa0b382315e16ac3e55ea8a6dc",
+        "releaseHtmlSha256": "3d51bf92117332422c91de3ff70c187a3061c2e2f5fb89033ce117db885e0684",
+        "inline": ["slatepencil-wordmark", "slatepencil-mascot"]
+      }
+    },
+    {
+      "name": "otp",
+      "input": {
+        "code": "482913",
+        "expiresInMinutes": 5,
+        "purpose": "email verification",
+        "homeUrl": "http://localhost:3000",
+        "name": "Ünï {x} <b>"
+      },
+      "output": {
+        "subject": "Your email confirmation code: 482913",
+        "text": "Your email confirmation code\n\nEnter this code to confirm this email address belongs to you.\n\n482913\n\nThe code expires in 5 minutes.\n\nDo not share this code. Slatepencil never asks for it by phone, chat or email. Type it only on the page that requested it.\n\nDid not request it? Ignore this email. Without the code, nothing changes on your account.\n\nIf codes keep arriving that you did not ask for, change your password.\n\nThe Slatepencil team",
+        "htmlSha256": "9252e0305cdeb0817da5cb61c7dd478d499b7faa0b382315e16ac3e55ea8a6dc",
+        "releaseHtmlSha256": "3d51bf92117332422c91de3ff70c187a3061c2e2f5fb89033ce117db885e0684",
+        "inline": ["slatepencil-wordmark", "slatepencil-mascot"]
+      }
+    },
+    {
+      "name": "otp",
+      "input": {
+        "code": "482913",
+        "expiresInMinutes": 5,
+        "purpose": "email change",
+        "homeUrl": "http://localhost:3000"
+      },
+      "output": {
+        "subject": "Your new email code: 482913",
+        "text": "Your new email code\n\nEnter this code to make this the email address of your Slatepencil account.\n\n482913\n\nThe code expires in 5 minutes.\n\nUntil you enter the code. Your account keeps its old address, and you sign in with it as before.\n\nAfter you enter it. This address becomes the email address of your account.\n\nIf codes keep arriving that you did not ask for, change your password.\n\nThe Slatepencil team",
+        "htmlSha256": "b69975d73ecc95b68a74344ce6f48fda6b0b4c3ae42a82c05d2eb4f696982736",
+        "releaseHtmlSha256": "f8d25fef99a3bc372b30965a8f72fd9bd9356dc9183bfba4957ee45c08ad2da6",
+        "inline": ["slatepencil-wordmark", "slatepencil-mascot"]
+      }
+    },
+    {
+      "name": "otp",
+      "input": {
+        "code": "482913",
+        "expiresInMinutes": 5,
+        "purpose": "email change",
+        "homeUrl": "http://localhost:3000",
+        "name": "Asha Rao"
+      },
+      "output": {
+        "subject": "Your new email code: 482913",
+        "text": "Your new email code\n\nEnter this code to make this the email address of your Slatepencil account, Asha.\n\n482913\n\nThe code expires in 5 minutes.\n\nUntil you enter the code. Your account keeps its old address, and you sign in with it as before.\n\nAfter you enter it. This address becomes the email address of your account.\n\nIf codes keep arriving that you did not ask for, change your password.\n\nThe Slatepencil team",
+        "htmlSha256": "d85c8f2e8d040fcc8017d05696076e529cfb4cb88335fd9370fa8ed632499ce7",
+        "releaseHtmlSha256": "6168a39c564d99f9cd59a0efde3ed6e93a5a422761024220fca0ab0c89b40fcd",
+        "inline": ["slatepencil-wordmark", "slatepencil-mascot"]
+      }
+    },
+    {
+      "name": "otp",
+      "input": {
+        "code": "482913",
+        "expiresInMinutes": 5,
+        "purpose": "email change",
+        "homeUrl": "http://localhost:3000",
+        "name": "   "
+      },
+      "output": {
+        "subject": "Your new email code: 482913",
+        "text": "Your new email code\n\nEnter this code to make this the email address of your Slatepencil account.\n\n482913\n\nThe code expires in 5 minutes.\n\nUntil you enter the code. Your account keeps its old address, and you sign in with it as before.\n\nAfter you enter it. This address becomes the email address of your account.\n\nIf codes keep arriving that you did not ask for, change your password.\n\nThe Slatepencil team",
+        "htmlSha256": "b69975d73ecc95b68a74344ce6f48fda6b0b4c3ae42a82c05d2eb4f696982736",
+        "releaseHtmlSha256": "f8d25fef99a3bc372b30965a8f72fd9bd9356dc9183bfba4957ee45c08ad2da6",
+        "inline": ["slatepencil-wordmark", "slatepencil-mascot"]
+      }
+    },
+    {
+      "name": "otp",
+      "input": {
+        "code": "482913",
+        "expiresInMinutes": 5,
+        "purpose": "email change",
+        "homeUrl": "http://localhost:3000",
+        "name": "Ünï {x} <b>"
+      },
+      "output": {
+        "subject": "Your new email code: 482913",
+        "text": "Your new email code\n\nEnter this code to make this the email address of your Slatepencil account, Ünï.\n\n482913\n\nThe code expires in 5 minutes.\n\nUntil you enter the code. Your account keeps its old address, and you sign in with it as before.\n\nAfter you enter it. This address becomes the email address of your account.\n\nIf codes keep arriving that you did not ask for, change your password.\n\nThe Slatepencil team",
+        "htmlSha256": "c238de99d3e7d4dba018bc82013b4d479df13b932b44e8680ce9e54b002ec6f8",
+        "releaseHtmlSha256": "52e511faf11cd849a6d6f43e959924a1c1943dae67a1e293ac45e4c090eac0fa",
+        "inline": ["slatepencil-wordmark", "slatepencil-mascot"]
+      }
+    },
+    {
+      "name": "reset",
+      "input": {
+        "url": "http://localhost:4001/api/auth/reset-password/TOKEN?callbackURL=http%3A%2F%2Flocalhost%3A3000%2Freset-password",
+        "homeUrl": "http://localhost:3000"
+      },
+      "output": {
+        "subject": "Reset your Slatepencil password",
+        "text": "Reset your password\n\nChoose a new password for your Slatepencil account. Your current password keeps working until you finish.\n\nChoose a new password:\nhttp://localhost:4001/api/auth/reset-password/TOKEN?callbackURL=http%3A%2F%2Flocalhost%3A3000%2Freset-password\n\nThe link stops working in 1 hour. If you did not ask to reset your password, ignore this email and nothing changes.\n\nChoosing a password. Use at least 10 characters. A few unrelated words are easier to remember and harder to guess than one short word.\n\nOther devices. A new password signs you out of every other device you are signed in on.\n\nSlatepencil never sends a password by email. If a message asks for yours, do not reply to it.\n\nThe Slatepencil team",
+        "htmlSha256": "1a81891a2aaa58ac1fb92669064faf0320fc5e463fc17f8837f6198e16e8289f",
+        "releaseHtmlSha256": "a24e2d11e79058fb800ce1a4e2570f2d417b4c9ef30773d93bd4313543bc5017",
+        "inline": ["slatepencil-wordmark", "slatepencil-mascot"]
+      }
+    },
+    {
+      "name": "reset",
+      "input": {
+        "url": "http://localhost:4001/api/auth/reset-password/TOKEN?callbackURL=http%3A%2F%2Flocalhost%3A3000%2Freset-password",
+        "homeUrl": "http://localhost:3000",
+        "name": "Asha Rao"
+      },
+      "output": {
+        "subject": "Reset your Slatepencil password",
+        "text": "Reset your password, Asha\n\nChoose a new password for your Slatepencil account. Your current password keeps working until you finish.\n\nChoose a new password:\nhttp://localhost:4001/api/auth/reset-password/TOKEN?callbackURL=http%3A%2F%2Flocalhost%3A3000%2Freset-password\n\nThe link stops working in 1 hour. If you did not ask to reset your password, ignore this email and nothing changes.\n\nChoosing a password. Use at least 10 characters. A few unrelated words are easier to remember and harder to guess than one short word.\n\nOther devices. A new password signs you out of every other device you are signed in on.\n\nSlatepencil never sends a password by email. If a message asks for yours, do not reply to it.\n\nThe Slatepencil team",
+        "htmlSha256": "4374a3f8c1c148d512efc789c478400c7709b40b3c684fbf694ca434c95400a7",
+        "releaseHtmlSha256": "49bd797d603cc412c051fba9d36410f8082564427697eefb468839b5da489d44",
+        "inline": ["slatepencil-wordmark", "slatepencil-mascot"]
+      }
+    },
+    {
+      "name": "reset",
+      "input": {
+        "url": "http://localhost:4001/api/auth/reset-password/TOKEN?callbackURL=http%3A%2F%2Flocalhost%3A3000%2Freset-password",
+        "homeUrl": "http://localhost:3000",
+        "name": "Zoë & Max <3"
+      },
+      "output": {
+        "subject": "Reset your Slatepencil password",
+        "text": "Reset your password, Zoë\n\nChoose a new password for your Slatepencil account. Your current password keeps working until you finish.\n\nChoose a new password:\nhttp://localhost:4001/api/auth/reset-password/TOKEN?callbackURL=http%3A%2F%2Flocalhost%3A3000%2Freset-password\n\nThe link stops working in 1 hour. If you did not ask to reset your password, ignore this email and nothing changes.\n\nChoosing a password. Use at least 10 characters. A few unrelated words are easier to remember and harder to guess than one short word.\n\nOther devices. A new password signs you out of every other device you are signed in on.\n\nSlatepencil never sends a password by email. If a message asks for yours, do not reply to it.\n\nThe Slatepencil team",
+        "htmlSha256": "05052737c920f2a805e18ceb7be0aca2deb7f4bef8cce9b5ecb82929c79d8a9d",
+        "releaseHtmlSha256": "d84d47ab0b16106526738f321302dcad1ae177bd19ba485b44c49ea53cbcf4a8",
+        "inline": ["slatepencil-wordmark", "slatepencil-mascot"]
+      }
+    },
+    {
+      "name": "invitation",
+      "input": {
+        "homeUrl": "http://localhost:3000",
+        "url": "http://localhost:3000/invite/abc",
+        "workspaceName": "Green Valley <School>",
+        "inviterName": "Ben O'Neil",
+        "roleLabel": "Teacher",
+        "expiresInDays": 7
+      },
+      "output": {
+        "subject": "Ben O'Neil invited you to Green Valley <School> on Slatepencil",
+        "text": "Join Green Valley <School>\n\nBen O'Neil invited you to Green Valley <School> on Slatepencil as Teacher.\n\nAccept invitation:\nhttp://localhost:3000/invite/abc\n\nThe invitation expires in 7 days. If you were not expecting it, ignore this email.\n\nRole: Teacher\nInvited by: Ben O'Neil\nValid for: 7 days\n\nYour role: Teacher. The role decides what you can see and change in the workspace.\n\nYour account. If you do not have a Slatepencil account yet, you choose a name and password when you accept. If you do, sign in with this address first.\n\nIf you do not know who invited you, ignore this email.\n\nThe Slatepencil team",
+        "htmlSha256": "523a5f446140e04f6a1c88278a534521cf928da0d805bc8a4b459925cb434395",
+        "releaseHtmlSha256": "388c6e987f829e6476b6cd74ffb28580a0b11d1b2a8e3a8ef0906b6aa98fd193",
+        "inline": ["slatepencil-wordmark", "slatepencil-mascot"]
+      }
+    },
+    {
+      "name": "invitation",
+      "input": {
+        "homeUrl": "http://localhost:3000",
+        "url": "http://localhost:3000/invite/abc",
+        "workspaceName": "Green Valley <School>",
+        "inviterName": "Çağla Şahin",
+        "roleLabel": "Teacher",
+        "expiresInDays": 7
+      },
+      "output": {
+        "subject": "Çağla Şahin invited you to Green Valley <School> on Slatepencil",
+        "text": "Join Green Valley <School>\n\nÇağla Şahin invited you to Green Valley <School> on Slatepencil as Teacher.\n\nAccept invitation:\nhttp://localhost:3000/invite/abc\n\nThe invitation expires in 7 days. If you were not expecting it, ignore this email.\n\nRole: Teacher\nInvited by: Çağla Şahin\nValid for: 7 days\n\nYour role: Teacher. The role decides what you can see and change in the workspace.\n\nYour account. If you do not have a Slatepencil account yet, you choose a name and password when you accept. If you do, sign in with this address first.\n\nIf you do not know who invited you, ignore this email.\n\nThe Slatepencil team",
+        "htmlSha256": "2f49c4a4487f60343d421c12d5da22d76f475ada45c520c51faaa762fae2e945",
+        "releaseHtmlSha256": "f968bcba65a7d75bac774f3b794d89358b2ea44a933cdfc1e1b17bb95fa293f9",
+        "inline": ["slatepencil-wordmark", "slatepencil-mascot"]
+      }
+    },
+    {
+      "name": "parentInvitation",
+      "input": {
+        "homeUrl": "http://localhost:3000",
+        "url": "http://localhost:3000/portal/xyz",
+        "workspaceName": "St. Mary's",
+        "expiresInDays": 14,
+        "profile": {}
+      },
+      "output": {
+        "subject": "St. Mary's invited you to the parent portal",
+        "text": "The St. Mary's parent portal\n\nSt. Mary's has set you up on Slatepencil, the school's portal for parents.\n\nOpen the portal:\nhttp://localhost:3000/portal/xyz\n\nThe link expires in 14 days. If you were not expecting it, ignore this email.\n\nWhat you can see: Attendance, Fees and payments, Timetable, Results, Notices\n\nNothing to install. The portal opens in your browser, on a phone or a computer.\n\nIf you do not know who invited you, ignore this email.\n\nThe Slatepencil team",
+        "htmlSha256": "87a3b2958892e1497bb1154b95e9bd2958d58c2cf467edc78f8840e3bb3cbc6c",
+        "releaseHtmlSha256": "05b63c7bc76ca3665218c6b37e02c69a3a7982e4f5ee4e88e45d78049b4c9d9a",
+        "invitationWords": {"institution":"school","parents":"parents","timetable":"Timetable","notices":"Notices"},
+        "inline": ["slatepencil-wordmark", "slatepencil-mascot"]
+      }
+    },
+    {
+      "name": "parentInvitation",
+      "input": {
+        "homeUrl": "http://localhost:3000",
+        "url": "http://localhost:3000/portal/xyz",
+        "workspaceName": "St. Mary's",
+        "expiresInDays": 14,
+        "profile": {
+          "type": "school",
+          "kind": "k12",
+          "countryCode": "IN"
+        }
+      },
+      "output": {
+        "subject": "St. Mary's invited you to the parent portal",
+        "text": "The St. Mary's parent portal\n\nSt. Mary's has set you up on Slatepencil, the school's portal for parents.\n\nOpen the portal:\nhttp://localhost:3000/portal/xyz\n\nThe link expires in 14 days. If you were not expecting it, ignore this email.\n\nWhat you can see: Attendance, Fees and payments, Timetable, Results, Notices\n\nNothing to install. The portal opens in your browser, on a phone or a computer.\n\nIf you do not know who invited you, ignore this email.\n\nThe Slatepencil team",
+        "htmlSha256": "87a3b2958892e1497bb1154b95e9bd2958d58c2cf467edc78f8840e3bb3cbc6c",
+        "releaseHtmlSha256": "05b63c7bc76ca3665218c6b37e02c69a3a7982e4f5ee4e88e45d78049b4c9d9a",
+        "invitationWords": {"institution":"school","parents":"parents","timetable":"Timetable","notices":"Notices"},
+        "inline": ["slatepencil-wordmark", "slatepencil-mascot"]
+      }
+    },
+    {
+      "name": "parentInvitation",
+      "input": {
+        "homeUrl": "http://localhost:3000",
+        "url": "http://localhost:3000/portal/xyz",
+        "workspaceName": "St. Mary's",
+        "expiresInDays": 14,
+        "profile": {
+          "type": "college"
+        }
+      },
+      "output": {
+        "subject": "St. Mary's invited you to the parent portal",
+        "text": "The St. Mary's parent portal\n\nSt. Mary's has set you up on Slatepencil, the college's portal for parents.\n\nOpen the portal:\nhttp://localhost:3000/portal/xyz\n\nThe link expires in 14 days. If you were not expecting it, ignore this email.\n\nWhat you can see: Attendance, Fees and payments, Timetable, Results, Notices\n\nNothing to install. The portal opens in your browser, on a phone or a computer.\n\nIf you do not know who invited you, ignore this email.\n\nThe Slatepencil team",
+        "htmlSha256": "9f46aa8a857f4330107d0f0a889fa9de98c7fa2c1acc78e1fc220abd02ae53dd",
+        "releaseHtmlSha256": "a61fdaaab300963c8deb1796f90bfdda14734bb72fafb1fbab07662c9bcaab0f",
+        "invitationWords": {"institution":"college","parents":"parents","timetable":"Timetable","notices":"Notices"},
+        "inline": ["slatepencil-wordmark", "slatepencil-mascot"]
+      }
+    }
+  ]
+}

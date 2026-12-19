@@ -1,0 +1,24 @@
+# Shared build-context excludes for Docker builds (and Modal image builds, which load this file).
+# Dependencies, build output, caches and local secrets never enter an image.
+**/node_modules
+**/dist
+**/target
+**/.turbo
+**/*.tsbuildinfo
+**/.env
+**/.env.*
+!**/.env.example
+.git
+.github
+.agents
+.kiro
+.fallow
+.visual
+reference
+# The deployment scripts are not part of any image, except the one Caddyfile the web image ships.
+# Excluding them keeps a deploy-only commit from rebuilding the web app.
+deploy/**
+!deploy/instabox/frontend/Caddyfile
+.DS_Store
+**/.DS_Store
+*.log

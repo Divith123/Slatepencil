@@ -1,0 +1,5970 @@
+{
+  "generatedFrom": "legacy/src/access/route-policy.inventory.json",
+  "count": 561,
+  "routes": [
+    {
+      "legacy": "GET ",
+      "method": "GET",
+      "path": "/",
+      "module": "app.controller.ts",
+      "handler": "app.controller.ts#getHello",
+      "policy": "Public",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/academic-years",
+      "method": "GET",
+      "path": "/v1/academic-years",
+      "module": "academic",
+      "handler": "academic/academic.controller.ts#list",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.workspace"
+      ]
+    },
+    {
+      "legacy": "POST api/academic-years",
+      "method": "POST",
+      "path": "/v1/academic-years",
+      "module": "academic",
+      "handler": "academic/academic.controller.ts#create",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.workspace"
+      ]
+    },
+    {
+      "legacy": "GET api/academic-years/:id",
+      "method": "GET",
+      "path": "/v1/academic-years/{id}",
+      "module": "academic",
+      "handler": "academic/academic.controller.ts#detail",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.workspace"
+      ]
+    },
+    {
+      "legacy": "PATCH api/academic-years/:id",
+      "method": "PATCH",
+      "path": "/v1/academic-years/{id}",
+      "module": "academic",
+      "handler": "academic/academic.controller.ts#update",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.workspace"
+      ]
+    },
+    {
+      "legacy": "POST api/academic-years/:id/archive",
+      "method": "POST",
+      "path": "/v1/academic-years/{id}/archive",
+      "module": "academic",
+      "handler": "academic/academic.controller.ts#archive",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.workspace"
+      ]
+    },
+    {
+      "legacy": "POST api/academic-years/:id/close",
+      "method": "POST",
+      "path": "/v1/academic-years/{id}/close",
+      "module": "academic",
+      "handler": "academic/academic.controller.ts#close",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.workspace"
+      ]
+    },
+    {
+      "legacy": "GET api/academic-years/:id/closure-checks",
+      "method": "GET",
+      "path": "/v1/academic-years/{id}/closure-checks",
+      "module": "academic",
+      "handler": "academic/academic.controller.ts#closureChecks",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.workspace"
+      ]
+    },
+    {
+      "legacy": "POST api/academic-years/:id/events",
+      "method": "POST",
+      "path": "/v1/academic-years/{id}/events",
+      "module": "calendar",
+      "handler": "calendar/year-entries.controller.ts#create",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.workspace"
+      ]
+    },
+    {
+      "legacy": "DELETE api/academic-years/:id/events/:eventId",
+      "method": "DELETE",
+      "path": "/v1/academic-years/{id}/events/{eventId}",
+      "module": "calendar",
+      "handler": "calendar/year-entries.controller.ts#remove",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.workspace"
+      ]
+    },
+    {
+      "legacy": "PATCH api/academic-years/:id/events/:eventId",
+      "method": "PATCH",
+      "path": "/v1/academic-years/{id}/events/{eventId}",
+      "module": "calendar",
+      "handler": "calendar/year-entries.controller.ts#update",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.workspace"
+      ]
+    },
+    {
+      "legacy": "POST api/academic-years/:id/make-current",
+      "method": "POST",
+      "path": "/v1/academic-years/{id}/make-current",
+      "module": "academic",
+      "handler": "academic/academic.controller.ts#makeCurrent",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.workspace"
+      ]
+    },
+    {
+      "legacy": "POST api/academic-years/:id/periods",
+      "method": "POST",
+      "path": "/v1/academic-years/{id}/periods",
+      "module": "academic",
+      "handler": "academic/academic.controller.ts#createPeriod",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.workspace"
+      ]
+    },
+    {
+      "legacy": "DELETE api/academic-years/:id/periods/:periodId",
+      "method": "DELETE",
+      "path": "/v1/academic-years/{id}/periods/{periodId}",
+      "module": "academic",
+      "handler": "academic/academic.controller.ts#deletePeriod",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.workspace"
+      ]
+    },
+    {
+      "legacy": "PATCH api/academic-years/:id/periods/:periodId",
+      "method": "PATCH",
+      "path": "/v1/academic-years/{id}/periods/{periodId}",
+      "module": "academic",
+      "handler": "academic/academic.controller.ts#updatePeriod",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.workspace"
+      ]
+    },
+    {
+      "legacy": "POST api/academic-years/:id/reopen",
+      "method": "POST",
+      "path": "/v1/academic-years/{id}/reopen",
+      "module": "academic",
+      "handler": "academic/academic.controller.ts#reopen",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.workspace"
+      ]
+    },
+    {
+      "legacy": "POST api/academic-years/:id/restore",
+      "method": "POST",
+      "path": "/v1/academic-years/{id}/restore",
+      "module": "academic",
+      "handler": "academic/academic.controller.ts#restore",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.workspace"
+      ]
+    },
+    {
+      "legacy": "GET api/academic-years/suggestion",
+      "method": "GET",
+      "path": "/v1/academic-years/suggestion",
+      "module": "academic",
+      "handler": "academic/academic.controller.ts#suggestion",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.workspace"
+      ]
+    },
+    {
+      "legacy": "GET api/ai/status",
+      "method": "GET",
+      "path": "/v1/ai/status",
+      "module": "ai",
+      "handler": "ai/ai.controller.ts#status",
+      "policy": "StaffUser",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/ai/threads",
+      "method": "GET",
+      "path": "/v1/ai/threads",
+      "module": "ai",
+      "handler": "ai/ai.controller.ts#list",
+      "policy": "StaffUser",
+      "permissions": []
+    },
+    {
+      "legacy": "POST api/ai/threads",
+      "method": "POST",
+      "path": "/v1/ai/threads",
+      "module": "ai",
+      "handler": "ai/ai.controller.ts#create",
+      "policy": "StaffUser",
+      "permissions": []
+    },
+    {
+      "legacy": "DELETE api/ai/threads/:id",
+      "method": "DELETE",
+      "path": "/v1/ai/threads/{id}",
+      "module": "ai",
+      "handler": "ai/ai.controller.ts#remove",
+      "policy": "StaffUser",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/ai/threads/:id",
+      "method": "GET",
+      "path": "/v1/ai/threads/{id}",
+      "module": "ai",
+      "handler": "ai/ai.controller.ts#read",
+      "policy": "StaffUser",
+      "permissions": []
+    },
+    {
+      "legacy": "PATCH api/ai/threads/:id",
+      "method": "PATCH",
+      "path": "/v1/ai/threads/{id}",
+      "module": "ai",
+      "handler": "ai/ai.controller.ts#rename",
+      "policy": "StaffUser",
+      "permissions": []
+    },
+    {
+      "legacy": "POST api/ai/threads/:id/messages",
+      "method": "POST",
+      "path": "/v1/ai/threads/{id}/messages",
+      "module": "ai",
+      "handler": "ai/ai.controller.ts#send",
+      "policy": "StaffUser",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/certificate-checks/:code",
+      "method": "GET",
+      "path": "/v1/certificate-checks/{code}",
+      "module": "certificates",
+      "handler": "certificates/certificate-checks.controller.ts#check",
+      "policy": "Public",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/certificate-templates",
+      "method": "GET",
+      "path": "/v1/certificate-templates",
+      "module": "certificates",
+      "handler": "certificates/certificate-templates.controller.ts#list",
+      "policy": "RequirePermission",
+      "permissions": [
+        "certificates.view",
+        "settings.workspace"
+      ]
+    },
+    {
+      "legacy": "POST api/certificate-templates",
+      "method": "POST",
+      "path": "/v1/certificate-templates",
+      "module": "certificates",
+      "handler": "certificates/certificate-templates.controller.ts#create",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.workspace"
+      ]
+    },
+    {
+      "legacy": "GET api/certificate-templates/:id",
+      "method": "GET",
+      "path": "/v1/certificate-templates/{id}",
+      "module": "certificates",
+      "handler": "certificates/certificate-templates.controller.ts#get",
+      "policy": "RequirePermission",
+      "permissions": [
+        "certificates.view",
+        "settings.workspace"
+      ]
+    },
+    {
+      "legacy": "PATCH api/certificate-templates/:id",
+      "method": "PATCH",
+      "path": "/v1/certificate-templates/{id}",
+      "module": "certificates",
+      "handler": "certificates/certificate-templates.controller.ts#update",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.workspace"
+      ]
+    },
+    {
+      "legacy": "POST api/certificate-templates/:id/archive",
+      "method": "POST",
+      "path": "/v1/certificate-templates/{id}/archive",
+      "module": "certificates",
+      "handler": "certificates/certificate-templates.controller.ts#archive",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.workspace"
+      ]
+    },
+    {
+      "legacy": "GET api/certificates",
+      "method": "GET",
+      "path": "/v1/certificates",
+      "module": "certificates",
+      "handler": "certificates/certificates.controller.ts#list",
+      "policy": "RequirePermission",
+      "permissions": [
+        "certificates.view"
+      ]
+    },
+    {
+      "legacy": "POST api/certificates",
+      "method": "POST",
+      "path": "/v1/certificates",
+      "module": "certificates",
+      "handler": "certificates/certificates.controller.ts#prepare",
+      "policy": "RequirePermission",
+      "permissions": [
+        "certificates.edit"
+      ]
+    },
+    {
+      "legacy": "DELETE api/certificates/:id",
+      "method": "DELETE",
+      "path": "/v1/certificates/{id}",
+      "module": "certificates",
+      "handler": "certificates/certificates.controller.ts#discard",
+      "policy": "RequirePermission",
+      "permissions": [
+        "certificates.delete"
+      ]
+    },
+    {
+      "legacy": "GET api/certificates/:id",
+      "method": "GET",
+      "path": "/v1/certificates/{id}",
+      "module": "certificates",
+      "handler": "certificates/certificates.controller.ts#get",
+      "policy": "RequirePermission",
+      "permissions": [
+        "certificates.view"
+      ]
+    },
+    {
+      "legacy": "PATCH api/certificates/:id",
+      "method": "PATCH",
+      "path": "/v1/certificates/{id}",
+      "module": "certificates",
+      "handler": "certificates/certificates.controller.ts#change",
+      "policy": "RequirePermission",
+      "permissions": [
+        "certificates.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/certificates/:id/issue",
+      "method": "POST",
+      "path": "/v1/certificates/{id}/issue",
+      "module": "certificates",
+      "handler": "certificates/certificates.controller.ts#issue",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.signing"
+      ]
+    },
+    {
+      "legacy": "GET api/certificates/:id/paper",
+      "method": "GET",
+      "path": "/v1/certificates/{id}/paper",
+      "module": "certificates",
+      "handler": "certificates/certificates.controller.ts#paper",
+      "policy": "RequirePermission",
+      "permissions": [
+        "certificates.view"
+      ]
+    },
+    {
+      "legacy": "POST api/certificates/:id/reissue",
+      "method": "POST",
+      "path": "/v1/certificates/{id}/reissue",
+      "module": "certificates",
+      "handler": "certificates/certificates.controller.ts#reissue",
+      "policy": "RequirePermission",
+      "permissions": [
+        "certificates.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/certificates/:id/revoke",
+      "method": "POST",
+      "path": "/v1/certificates/{id}/revoke",
+      "module": "certificates",
+      "handler": "certificates/certificates.controller.ts#revoke",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.signing"
+      ]
+    },
+    {
+      "legacy": "GET api/certificates/counts",
+      "method": "GET",
+      "path": "/v1/certificates/counts",
+      "module": "certificates",
+      "handler": "certificates/certificates.controller.ts#counts",
+      "policy": "RequirePermission",
+      "permissions": [
+        "certificates.view"
+      ]
+    },
+    {
+      "legacy": "GET api/curriculum",
+      "method": "GET",
+      "path": "/v1/curriculum",
+      "module": "curriculum",
+      "handler": "curriculum/curriculum.controller.ts#list",
+      "policy": "RequirePermission",
+      "permissions": [
+        "curriculum.view"
+      ]
+    },
+    {
+      "legacy": "POST api/curriculum",
+      "method": "POST",
+      "path": "/v1/curriculum",
+      "module": "curriculum",
+      "handler": "curriculum/curriculum.controller.ts#create",
+      "policy": "RequirePermission",
+      "permissions": [
+        "curriculum.edit"
+      ]
+    },
+    {
+      "legacy": "DELETE api/curriculum/:id",
+      "method": "DELETE",
+      "path": "/v1/curriculum/{id}",
+      "module": "curriculum",
+      "handler": "curriculum/curriculum.controller.ts#remove",
+      "policy": "RequirePermission",
+      "permissions": [
+        "curriculum.delete"
+      ]
+    },
+    {
+      "legacy": "GET api/curriculum/:id",
+      "method": "GET",
+      "path": "/v1/curriculum/{id}",
+      "module": "curriculum",
+      "handler": "curriculum/curriculum.controller.ts#get",
+      "policy": "RequirePermission",
+      "permissions": [
+        "curriculum.view"
+      ]
+    },
+    {
+      "legacy": "PUT api/curriculum/:id/coverage",
+      "method": "PUT",
+      "path": "/v1/curriculum/{id}/coverage",
+      "module": "curriculum",
+      "handler": "curriculum/curriculum.controller.ts#mark",
+      "policy": "RequirePermission",
+      "permissions": [
+        "curriculum.edit"
+      ]
+    },
+    {
+      "legacy": "DELETE api/curriculum/:id/draft",
+      "method": "DELETE",
+      "path": "/v1/curriculum/{id}/draft",
+      "module": "curriculum",
+      "handler": "curriculum/curriculum.controller.ts#discardDraft",
+      "policy": "RequirePermission",
+      "permissions": [
+        "curriculum.edit"
+      ]
+    },
+    {
+      "legacy": "PUT api/curriculum/:id/draft",
+      "method": "PUT",
+      "path": "/v1/curriculum/{id}/draft",
+      "module": "curriculum",
+      "handler": "curriculum/curriculum.controller.ts#saveDraft",
+      "policy": "RequirePermission",
+      "permissions": [
+        "curriculum.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/curriculum/:id/publish",
+      "method": "POST",
+      "path": "/v1/curriculum/{id}/publish",
+      "module": "curriculum",
+      "handler": "curriculum/curriculum.controller.ts#publish",
+      "policy": "RequirePermission",
+      "permissions": [
+        "curriculum.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/curriculum/:id/versions/:version",
+      "method": "GET",
+      "path": "/v1/curriculum/{id}/versions/{version}",
+      "module": "curriculum",
+      "handler": "curriculum/curriculum.controller.ts#version",
+      "policy": "RequirePermission",
+      "permissions": [
+        "curriculum.view"
+      ]
+    },
+    {
+      "legacy": "GET api/data-records/exports",
+      "method": "GET",
+      "path": "/v1/data-records/exports",
+      "module": "data-records",
+      "handler": "data-records/data-records.controller.ts#history",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.workspace"
+      ]
+    },
+    {
+      "legacy": "POST api/data-records/exports/:dataset",
+      "method": "POST",
+      "path": "/v1/data-records/exports/{dataset}",
+      "module": "data-records",
+      "handler": "data-records/data-records.controller.ts#export",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.workspace"
+      ]
+    },
+    {
+      "legacy": "GET api/data-records/exports/datasets",
+      "method": "GET",
+      "path": "/v1/data-records/exports/datasets",
+      "module": "data-records",
+      "handler": "data-records/data-records.controller.ts#datasets",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.workspace"
+      ]
+    },
+    {
+      "legacy": "GET api/data-records/imports",
+      "method": "GET",
+      "path": "/v1/data-records/imports",
+      "module": "data-records",
+      "handler": "data-records/data-records.controller.ts#importHistory",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.workspace"
+      ]
+    },
+    {
+      "legacy": "GET api/data-records/restore-checks",
+      "method": "GET",
+      "path": "/v1/data-records/restore-checks",
+      "module": "data-records",
+      "handler": "data-records/data-records.controller.ts#restoreChecks",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.workspace"
+      ]
+    },
+    {
+      "legacy": "POST api/data-records/restore-checks/:dataset",
+      "method": "POST",
+      "path": "/v1/data-records/restore-checks/{dataset}",
+      "module": "data-records",
+      "handler": "data-records/data-records.controller.ts#checkRestore",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.workspace"
+      ]
+    },
+    {
+      "legacy": "GET api/health",
+      "method": "GET",
+      "path": "/health",
+      "module": "health",
+      "handler": "health/health.controller.ts#summary",
+      "policy": "Public",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/health/live",
+      "method": "GET",
+      "path": "/health",
+      "module": "health",
+      "handler": "health/health.controller.ts#live",
+      "policy": "Public",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/health/ready",
+      "method": "GET",
+      "path": "/ready",
+      "module": "health",
+      "handler": "health/health.controller.ts#ready",
+      "policy": "Public",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/ims/oneroster/rostering/v1p2/academicSessions",
+      "method": "GET",
+      "path": "/ims/oneroster/rostering/v1p2/academicSessions",
+      "module": "integrations",
+      "handler": "integrations/roster/roster.controller.ts#sessions",
+      "policy": "Delegated",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/ims/oneroster/rostering/v1p2/academicSessions/:id",
+      "method": "GET",
+      "path": "/ims/oneroster/rostering/v1p2/academicSessions/{id}",
+      "module": "integrations",
+      "handler": "integrations/roster/roster.controller.ts#session",
+      "policy": "Delegated",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/ims/oneroster/rostering/v1p2/classes",
+      "method": "GET",
+      "path": "/ims/oneroster/rostering/v1p2/classes",
+      "module": "integrations",
+      "handler": "integrations/roster/roster.controller.ts#classes",
+      "policy": "Delegated",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/ims/oneroster/rostering/v1p2/classes/:id",
+      "method": "GET",
+      "path": "/ims/oneroster/rostering/v1p2/classes/{id}",
+      "module": "integrations",
+      "handler": "integrations/roster/roster.controller.ts#oneClass",
+      "policy": "Delegated",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/ims/oneroster/rostering/v1p2/enrollments",
+      "method": "GET",
+      "path": "/ims/oneroster/rostering/v1p2/enrollments",
+      "module": "integrations",
+      "handler": "integrations/roster/roster.controller.ts#enrollments",
+      "policy": "Delegated",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/ims/oneroster/rostering/v1p2/enrollments/:id",
+      "method": "GET",
+      "path": "/ims/oneroster/rostering/v1p2/enrollments/{id}",
+      "module": "integrations",
+      "handler": "integrations/roster/roster.controller.ts#enrollment",
+      "policy": "Delegated",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/ims/oneroster/rostering/v1p2/orgs",
+      "method": "GET",
+      "path": "/ims/oneroster/rostering/v1p2/orgs",
+      "module": "integrations",
+      "handler": "integrations/roster/roster.controller.ts#orgs",
+      "policy": "Delegated",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/ims/oneroster/rostering/v1p2/orgs/:id",
+      "method": "GET",
+      "path": "/ims/oneroster/rostering/v1p2/orgs/{id}",
+      "module": "integrations",
+      "handler": "integrations/roster/roster.controller.ts#org",
+      "policy": "Delegated",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/ims/oneroster/rostering/v1p2/schools",
+      "method": "GET",
+      "path": "/ims/oneroster/rostering/v1p2/schools",
+      "module": "integrations",
+      "handler": "integrations/roster/roster.controller.ts#schools",
+      "policy": "Delegated",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/ims/oneroster/rostering/v1p2/students",
+      "method": "GET",
+      "path": "/ims/oneroster/rostering/v1p2/students",
+      "module": "integrations",
+      "handler": "integrations/roster/roster.controller.ts#students",
+      "policy": "Delegated",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/ims/oneroster/rostering/v1p2/teachers",
+      "method": "GET",
+      "path": "/ims/oneroster/rostering/v1p2/teachers",
+      "module": "integrations",
+      "handler": "integrations/roster/roster.controller.ts#teachers",
+      "policy": "Delegated",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/ims/oneroster/rostering/v1p2/users",
+      "method": "GET",
+      "path": "/ims/oneroster/rostering/v1p2/users",
+      "module": "integrations",
+      "handler": "integrations/roster/roster.controller.ts#users",
+      "policy": "Delegated",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/ims/oneroster/rostering/v1p2/users/:id",
+      "method": "GET",
+      "path": "/ims/oneroster/rostering/v1p2/users/{id}",
+      "module": "integrations",
+      "handler": "integrations/roster/roster.controller.ts#user",
+      "policy": "Delegated",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/invitations/:token",
+      "method": "GET",
+      "path": "/v1/invitations/{token}",
+      "module": "workspace",
+      "handler": "workspace/workspace.controller.ts#lookup",
+      "policy": "Public",
+      "permissions": []
+    },
+    {
+      "legacy": "POST api/invitations/:token/accept",
+      "method": "POST",
+      "path": "/v1/invitations/{token}/accept",
+      "module": "workspace",
+      "handler": "workspace/workspace.controller.ts#accept",
+      "policy": "Public",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/meta/auth",
+      "method": "GET",
+      "path": "/v1/meta/auth",
+      "module": "auth",
+      "handler": "auth/auth-meta.controller.ts#getAuthMeta",
+      "policy": "Public",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/meta/dev-mail",
+      "method": "GET",
+      "path": "/v1/meta/dev-mail",
+      "module": "email",
+      "handler": "email/dev-mail.controller.ts#read",
+      "policy": "Public",
+      "permissions": []
+    },
+    {
+      "legacy": "DELETE api/onboarding",
+      "method": "DELETE",
+      "path": "/v1/onboarding",
+      "module": "onboarding",
+      "handler": "onboarding/onboarding.controller.ts#discard",
+      "policy": "SignedIn",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/onboarding",
+      "method": "GET",
+      "path": "/v1/onboarding",
+      "module": "onboarding",
+      "handler": "onboarding/onboarding.controller.ts#read",
+      "policy": "SignedIn",
+      "permissions": []
+    },
+    {
+      "legacy": "PUT api/onboarding",
+      "method": "PUT",
+      "path": "/v1/onboarding",
+      "module": "onboarding",
+      "handler": "onboarding/onboarding.controller.ts#save",
+      "policy": "SignedIn",
+      "permissions": []
+    },
+    {
+      "legacy": "POST api/onboarding/setup",
+      "method": "POST",
+      "path": "/v1/onboarding/setup",
+      "module": "onboarding",
+      "handler": "onboarding/onboarding.controller.ts#chooseSetupPath",
+      "policy": "SignedIn",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/onboarding/subdomain",
+      "method": "GET",
+      "path": "/v1/onboarding/subdomain",
+      "module": "onboarding",
+      "handler": "onboarding/onboarding.controller.ts#availability",
+      "policy": "SignedIn",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/portal/children/:id",
+      "method": "GET",
+      "path": "/v1/portal/children/{id}",
+      "module": "portal",
+      "handler": "portal/portal.controller.ts#child",
+      "policy": "ParentOnly",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/portal/children/:id/attendance",
+      "method": "GET",
+      "path": "/v1/portal/children/{id}/attendance",
+      "module": "portal",
+      "handler": "portal/portal.controller.ts#attendance",
+      "policy": "ParentOnly",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/portal/children/:id/fees",
+      "method": "GET",
+      "path": "/v1/portal/children/{id}/fees",
+      "module": "portal",
+      "handler": "portal/portal.controller.ts#fees",
+      "policy": "ParentOnly",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/portal/children/:id/report-card",
+      "method": "GET",
+      "path": "/v1/portal/children/{id}/report-card",
+      "module": "portal",
+      "handler": "portal/portal.controller.ts#reportCard",
+      "policy": "ParentOnly",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/portal/children/:id/results",
+      "method": "GET",
+      "path": "/v1/portal/children/{id}/results",
+      "module": "portal",
+      "handler": "portal/portal.controller.ts#results",
+      "policy": "ParentOnly",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/portal/children/:id/timetable",
+      "method": "GET",
+      "path": "/v1/portal/children/{id}/timetable",
+      "module": "portal",
+      "handler": "portal/portal.controller.ts#timetable",
+      "policy": "ParentOnly",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/portal/forms",
+      "method": "GET",
+      "path": "/v1/portal/forms",
+      "module": "forms",
+      "handler": "forms/portal-forms.controller.ts#list",
+      "policy": "ParentOnly",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/portal/forms/:formId/children/:childId",
+      "method": "GET",
+      "path": "/v1/portal/forms/{formId}/children/{childId}",
+      "module": "forms",
+      "handler": "forms/portal-forms.controller.ts#get",
+      "policy": "ParentOnly",
+      "permissions": []
+    },
+    {
+      "legacy": "PUT api/portal/forms/:formId/children/:childId",
+      "method": "PUT",
+      "path": "/v1/portal/forms/{formId}/children/{childId}",
+      "module": "forms",
+      "handler": "forms/portal-forms.controller.ts#answer",
+      "policy": "ParentOnly",
+      "permissions": []
+    },
+    {
+      "legacy": "POST api/portal/forms/:formId/children/:childId/withdraw",
+      "method": "POST",
+      "path": "/v1/portal/forms/{formId}/children/{childId}/withdraw",
+      "module": "forms",
+      "handler": "forms/portal-forms.controller.ts#withdraw",
+      "policy": "ParentOnly",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/portal/me",
+      "method": "GET",
+      "path": "/v1/portal/me",
+      "module": "portal",
+      "handler": "portal/portal.controller.ts#me",
+      "policy": "ParentOnly",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/portal/messages",
+      "method": "GET",
+      "path": "/v1/portal/messages",
+      "module": "messages",
+      "handler": "messages/portal-messages.controller.ts#list",
+      "policy": "ParentOnly",
+      "permissions": []
+    },
+    {
+      "legacy": "POST api/portal/messages",
+      "method": "POST",
+      "path": "/v1/portal/messages",
+      "module": "messages",
+      "handler": "messages/portal-messages.controller.ts#start",
+      "policy": "ParentOnly",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/portal/messages/:id",
+      "method": "GET",
+      "path": "/v1/portal/messages/{id}",
+      "module": "messages",
+      "handler": "messages/portal-messages.controller.ts#get",
+      "policy": "ParentOnly",
+      "permissions": []
+    },
+    {
+      "legacy": "POST api/portal/messages/:id/messages",
+      "method": "POST",
+      "path": "/v1/portal/messages/{id}/messages",
+      "module": "messages",
+      "handler": "messages/portal-messages.controller.ts#reply",
+      "policy": "ParentOnly",
+      "permissions": []
+    },
+    {
+      "legacy": "POST api/portal/messages/:id/messages/:messageId/acknowledge",
+      "method": "POST",
+      "path": "/v1/portal/messages/{id}/messages/{messageId}/acknowledge",
+      "module": "messages",
+      "handler": "messages/portal-messages.controller.ts#acknowledge",
+      "policy": "ParentOnly",
+      "permissions": []
+    },
+    {
+      "legacy": "POST api/portal/messages/:id/read",
+      "method": "POST",
+      "path": "/v1/portal/messages/{id}/read",
+      "module": "messages",
+      "handler": "messages/portal-messages.controller.ts#read",
+      "policy": "ParentOnly",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/portal/notices",
+      "method": "GET",
+      "path": "/v1/portal/notices",
+      "module": "portal",
+      "handler": "portal/portal.controller.ts#notices",
+      "policy": "ParentOnly",
+      "permissions": []
+    },
+    {
+      "legacy": "POST api/portal/notices/:id/acknowledge",
+      "method": "POST",
+      "path": "/v1/portal/notices/{id}/acknowledge",
+      "module": "notices",
+      "handler": "notices/portal-notices.controller.ts#acknowledge",
+      "policy": "ParentOnly",
+      "permissions": []
+    },
+    {
+      "legacy": "POST api/portal/notices/read",
+      "method": "POST",
+      "path": "/v1/portal/notices/read",
+      "module": "notices",
+      "handler": "notices/portal-notices.controller.ts#read",
+      "policy": "ParentOnly",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/portal/overview",
+      "method": "GET",
+      "path": "/v1/portal/overview",
+      "module": "portal",
+      "handler": "portal/portal.controller.ts#overview",
+      "policy": "ParentOnly",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/portal/receipts/:id",
+      "method": "GET",
+      "path": "/v1/portal/receipts/{id}",
+      "module": "portal",
+      "handler": "portal/portal.controller.ts#receipt",
+      "policy": "ParentOnly",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/portal/requests",
+      "method": "GET",
+      "path": "/v1/portal/requests",
+      "module": "requests",
+      "handler": "requests/portal-requests.controller.ts#list",
+      "policy": "ParentOnly",
+      "permissions": []
+    },
+    {
+      "legacy": "POST api/portal/requests",
+      "method": "POST",
+      "path": "/v1/portal/requests",
+      "module": "requests",
+      "handler": "requests/portal-requests.controller.ts#create",
+      "policy": "ParentOnly",
+      "permissions": []
+    },
+    {
+      "legacy": "POST api/portal/requests/:id/comments",
+      "method": "POST",
+      "path": "/v1/portal/requests/{id}/comments",
+      "module": "requests",
+      "handler": "requests/portal-requests.controller.ts#comment",
+      "policy": "ParentOnly",
+      "permissions": []
+    },
+    {
+      "legacy": "POST api/portal/requests/:id/withdraw",
+      "method": "POST",
+      "path": "/v1/portal/requests/{id}/withdraw",
+      "module": "requests",
+      "handler": "requests/portal-requests.controller.ts#withdraw",
+      "policy": "ParentOnly",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/profile",
+      "method": "GET",
+      "path": "/v1/profile",
+      "module": "profile",
+      "handler": "profile/profile.controller.ts#profile",
+      "policy": "SignedIn",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/profile/devices",
+      "method": "GET",
+      "path": "/v1/profile/devices",
+      "module": "profile",
+      "handler": "profile/profile.controller.ts#devices",
+      "policy": "SignedIn",
+      "permissions": []
+    },
+    {
+      "legacy": "DELETE api/profile/devices/:id",
+      "method": "DELETE",
+      "path": "/v1/profile/devices/{id}",
+      "module": "profile",
+      "handler": "profile/profile.controller.ts#signOutDevice",
+      "policy": "SignedIn",
+      "permissions": []
+    },
+    {
+      "legacy": "POST api/profile/devices/sign-out-others",
+      "method": "POST",
+      "path": "/v1/profile/devices/sign-out-others",
+      "module": "profile",
+      "handler": "profile/profile.controller.ts#signOutOthers",
+      "policy": "SignedIn",
+      "permissions": []
+    },
+    {
+      "legacy": "DELETE api/profile/picture",
+      "method": "DELETE",
+      "path": "/v1/profile/picture",
+      "module": "profile",
+      "handler": "profile/profile.controller.ts#removePicture",
+      "policy": "SignedIn",
+      "permissions": []
+    },
+    {
+      "legacy": "POST api/profile/picture",
+      "method": "POST",
+      "path": "/v1/profile/picture",
+      "module": "profile",
+      "handler": "profile/profile.controller.ts#setPicture",
+      "policy": "SignedIn",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/question-blueprints",
+      "method": "GET",
+      "path": "/v1/question-blueprints",
+      "module": "questions",
+      "handler": "questions/blueprints.controller.ts#list",
+      "policy": "RequirePermission",
+      "permissions": [
+        "questions.view"
+      ]
+    },
+    {
+      "legacy": "POST api/question-blueprints",
+      "method": "POST",
+      "path": "/v1/question-blueprints",
+      "module": "questions",
+      "handler": "questions/blueprints.controller.ts#create",
+      "policy": "RequirePermission",
+      "permissions": [
+        "questions.edit"
+      ]
+    },
+    {
+      "legacy": "DELETE api/question-blueprints/:id",
+      "method": "DELETE",
+      "path": "/v1/question-blueprints/{id}",
+      "module": "questions",
+      "handler": "questions/blueprints.controller.ts#remove",
+      "policy": "RequirePermission",
+      "permissions": [
+        "questions.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/question-blueprints/:id",
+      "method": "GET",
+      "path": "/v1/question-blueprints/{id}",
+      "module": "questions",
+      "handler": "questions/blueprints.controller.ts#get",
+      "policy": "RequirePermission",
+      "permissions": [
+        "questions.view"
+      ]
+    },
+    {
+      "legacy": "PUT api/question-blueprints/:id",
+      "method": "PUT",
+      "path": "/v1/question-blueprints/{id}",
+      "module": "questions",
+      "handler": "questions/blueprints.controller.ts#update",
+      "policy": "RequirePermission",
+      "permissions": [
+        "questions.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/question-blueprints/:id/approve",
+      "method": "POST",
+      "path": "/v1/question-blueprints/{id}/approve",
+      "module": "questions",
+      "handler": "questions/blueprints.controller.ts#approve",
+      "policy": "RequirePermission",
+      "permissions": [
+        "questions.delete"
+      ]
+    },
+    {
+      "legacy": "POST api/question-blueprints/:id/copy",
+      "method": "POST",
+      "path": "/v1/question-blueprints/{id}/copy",
+      "module": "questions",
+      "handler": "questions/blueprints.controller.ts#copy",
+      "policy": "RequirePermission",
+      "permissions": [
+        "questions.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/question-blueprints/:id/exam-papers",
+      "method": "GET",
+      "path": "/v1/question-blueprints/{id}/exam-papers",
+      "module": "questions",
+      "handler": "questions/blueprints.controller.ts#examPapers",
+      "policy": "RequirePermission",
+      "permissions": [
+        "questions.view"
+      ]
+    },
+    {
+      "legacy": "GET api/question-blueprints/:id/papers",
+      "method": "GET",
+      "path": "/v1/question-blueprints/{id}/papers",
+      "module": "questions",
+      "handler": "questions/blueprints.controller.ts#papers",
+      "policy": "RequirePermission",
+      "permissions": [
+        "questions.view"
+      ]
+    },
+    {
+      "legacy": "POST api/question-blueprints/:id/papers",
+      "method": "POST",
+      "path": "/v1/question-blueprints/{id}/papers",
+      "module": "questions",
+      "handler": "questions/blueprints.controller.ts#draw",
+      "policy": "RequirePermission",
+      "permissions": [
+        "questions.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/question-blueprints/:id/retire",
+      "method": "POST",
+      "path": "/v1/question-blueprints/{id}/retire",
+      "module": "questions",
+      "handler": "questions/blueprints.controller.ts#retire",
+      "policy": "RequirePermission",
+      "permissions": [
+        "questions.delete"
+      ]
+    },
+    {
+      "legacy": "GET api/question-blueprints/papers",
+      "method": "GET",
+      "path": "/v1/question-blueprints/papers",
+      "module": "questions",
+      "handler": "questions/blueprints.controller.ts#allPapers",
+      "policy": "RequirePermission",
+      "permissions": [
+        "questions.view"
+      ]
+    },
+    {
+      "legacy": "GET api/question-blueprints/papers/:paperId",
+      "method": "GET",
+      "path": "/v1/question-blueprints/papers/{paperId}",
+      "module": "questions",
+      "handler": "questions/blueprints.controller.ts#paper",
+      "policy": "RequirePermission",
+      "permissions": [
+        "questions.view"
+      ]
+    },
+    {
+      "legacy": "GET api/questions",
+      "method": "GET",
+      "path": "/v1/questions",
+      "module": "questions",
+      "handler": "questions/questions.controller.ts#list",
+      "policy": "RequirePermission",
+      "permissions": [
+        "questions.view"
+      ]
+    },
+    {
+      "legacy": "POST api/questions",
+      "method": "POST",
+      "path": "/v1/questions",
+      "module": "questions",
+      "handler": "questions/questions.controller.ts#create",
+      "policy": "RequirePermission",
+      "permissions": [
+        "questions.edit"
+      ]
+    },
+    {
+      "legacy": "DELETE api/questions/:id",
+      "method": "DELETE",
+      "path": "/v1/questions/{id}",
+      "module": "questions",
+      "handler": "questions/questions.controller.ts#remove",
+      "policy": "RequirePermission",
+      "permissions": [
+        "questions.delete"
+      ]
+    },
+    {
+      "legacy": "GET api/questions/:id",
+      "method": "GET",
+      "path": "/v1/questions/{id}",
+      "module": "questions",
+      "handler": "questions/questions.controller.ts#get",
+      "policy": "RequirePermission",
+      "permissions": [
+        "questions.view"
+      ]
+    },
+    {
+      "legacy": "POST api/questions/:id/approve",
+      "method": "POST",
+      "path": "/v1/questions/{id}/approve",
+      "module": "questions",
+      "handler": "questions/questions.controller.ts#approve",
+      "policy": "RequirePermission",
+      "permissions": [
+        "questions.delete"
+      ]
+    },
+    {
+      "legacy": "DELETE api/questions/:id/draft",
+      "method": "DELETE",
+      "path": "/v1/questions/{id}/draft",
+      "module": "questions",
+      "handler": "questions/questions.controller.ts#discardDraft",
+      "policy": "RequirePermission",
+      "permissions": [
+        "questions.edit"
+      ]
+    },
+    {
+      "legacy": "PUT api/questions/:id/draft",
+      "method": "PUT",
+      "path": "/v1/questions/{id}/draft",
+      "module": "questions",
+      "handler": "questions/questions.controller.ts#saveDraft",
+      "policy": "RequirePermission",
+      "permissions": [
+        "questions.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/questions/:id/reinstate",
+      "method": "POST",
+      "path": "/v1/questions/{id}/reinstate",
+      "module": "questions",
+      "handler": "questions/questions.controller.ts#reinstate",
+      "policy": "RequirePermission",
+      "permissions": [
+        "questions.delete"
+      ]
+    },
+    {
+      "legacy": "POST api/questions/:id/retire",
+      "method": "POST",
+      "path": "/v1/questions/{id}/retire",
+      "module": "questions",
+      "handler": "questions/questions.controller.ts#retire",
+      "policy": "RequirePermission",
+      "permissions": [
+        "questions.delete"
+      ]
+    },
+    {
+      "legacy": "POST api/questions/:id/return",
+      "method": "POST",
+      "path": "/v1/questions/{id}/return",
+      "module": "questions",
+      "handler": "questions/questions.controller.ts#returnToDraft",
+      "policy": "RequirePermission",
+      "permissions": [
+        "questions.delete"
+      ]
+    },
+    {
+      "legacy": "POST api/questions/:id/submit",
+      "method": "POST",
+      "path": "/v1/questions/{id}/submit",
+      "module": "questions",
+      "handler": "questions/questions.controller.ts#submit",
+      "policy": "RequirePermission",
+      "permissions": [
+        "questions.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/questions/tags",
+      "method": "GET",
+      "path": "/v1/questions/tags",
+      "module": "questions",
+      "handler": "questions/questions.controller.ts#tags",
+      "policy": "RequirePermission",
+      "permissions": [
+        "questions.view"
+      ]
+    },
+    {
+      "legacy": "GET api/requests",
+      "method": "GET",
+      "path": "/v1/requests",
+      "module": "requests",
+      "handler": "requests/requests.controller.ts#list",
+      "policy": "RequirePermission",
+      "permissions": [
+        "requests.view"
+      ]
+    },
+    {
+      "legacy": "POST api/requests",
+      "method": "POST",
+      "path": "/v1/requests",
+      "module": "requests",
+      "handler": "requests/requests.controller.ts#create",
+      "policy": "RequirePermission",
+      "permissions": [
+        "requests.edit"
+      ]
+    },
+    {
+      "legacy": "DELETE api/requests/:id",
+      "method": "DELETE",
+      "path": "/v1/requests/{id}",
+      "module": "requests",
+      "handler": "requests/requests.controller.ts#remove",
+      "policy": "RequirePermission",
+      "permissions": [
+        "requests.delete"
+      ]
+    },
+    {
+      "legacy": "GET api/requests/:id",
+      "method": "GET",
+      "path": "/v1/requests/{id}",
+      "module": "requests",
+      "handler": "requests/requests.controller.ts#get",
+      "policy": "RequirePermission",
+      "permissions": [
+        "requests.view"
+      ]
+    },
+    {
+      "legacy": "PATCH api/requests/:id/assignee",
+      "method": "PATCH",
+      "path": "/v1/requests/{id}/assignee",
+      "module": "requests",
+      "handler": "requests/requests.controller.ts#assign",
+      "policy": "RequirePermission",
+      "permissions": [
+        "requests.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/requests/:id/comments",
+      "method": "POST",
+      "path": "/v1/requests/{id}/comments",
+      "module": "requests",
+      "handler": "requests/requests.controller.ts#comment",
+      "policy": "RequirePermission",
+      "permissions": [
+        "requests.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/requests/:id/decision",
+      "method": "POST",
+      "path": "/v1/requests/{id}/decision",
+      "module": "requests",
+      "handler": "requests/requests.controller.ts#decide",
+      "policy": "RequirePermission",
+      "permissions": [
+        "requests.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/requests/:id/escalate",
+      "method": "POST",
+      "path": "/v1/requests/{id}/escalate",
+      "module": "requests",
+      "handler": "requests/requests.controller.ts#escalate",
+      "policy": "RequirePermission",
+      "permissions": [
+        "requests.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/requests/:id/reopen",
+      "method": "POST",
+      "path": "/v1/requests/{id}/reopen",
+      "module": "requests",
+      "handler": "requests/requests.controller.ts#reopen",
+      "policy": "RequirePermission",
+      "permissions": [
+        "requests.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/requests/:id/withdraw",
+      "method": "POST",
+      "path": "/v1/requests/{id}/withdraw",
+      "module": "requests",
+      "handler": "requests/requests.controller.ts#withdraw",
+      "policy": "RequirePermission",
+      "permissions": [
+        "requests.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/requests/counts",
+      "method": "GET",
+      "path": "/v1/requests/counts",
+      "module": "requests",
+      "handler": "requests/requests.controller.ts#counts",
+      "policy": "RequirePermission",
+      "permissions": [
+        "requests.view"
+      ]
+    },
+    {
+      "legacy": "GET api/requests/handlers",
+      "method": "GET",
+      "path": "/v1/requests/handlers",
+      "module": "requests",
+      "handler": "requests/requests.controller.ts#handlers",
+      "policy": "RequirePermission",
+      "permissions": [
+        "requests.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/accounting/adjustments",
+      "method": "GET",
+      "path": "/v1/accounting/adjustments",
+      "module": "accounting",
+      "handler": "accounting/accounting.controller.ts#adjustments",
+      "policy": "RequirePermission",
+      "permissions": [
+        "accounting.view"
+      ]
+    },
+    {
+      "legacy": "GET api/school/accounting/journal",
+      "method": "GET",
+      "path": "/v1/accounting/journal",
+      "module": "accounting",
+      "handler": "accounting/accounting.controller.ts#journal",
+      "policy": "RequirePermission",
+      "permissions": [
+        "accounting.view"
+      ]
+    },
+    {
+      "legacy": "GET api/school/accounting/journal.csv",
+      "method": "GET",
+      "path": "/v1/accounting/journal.csv",
+      "module": "accounting",
+      "handler": "accounting/accounting.controller.ts#journalCsv",
+      "policy": "RequirePermission",
+      "permissions": [
+        "accounting.view"
+      ]
+    },
+    {
+      "legacy": "GET api/school/accounting/summary",
+      "method": "GET",
+      "path": "/v1/accounting/summary",
+      "module": "accounting",
+      "handler": "accounting/accounting.controller.ts#summary",
+      "policy": "RequirePermission",
+      "permissions": [
+        "accounting.view"
+      ]
+    },
+    {
+      "legacy": "GET api/school/admissions",
+      "method": "GET",
+      "path": "/v1/admissions",
+      "module": "admissions",
+      "handler": "admissions/admissions.controller.ts#list",
+      "policy": "RequirePermission",
+      "permissions": [
+        "admissions.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/admissions",
+      "method": "POST",
+      "path": "/v1/admissions",
+      "module": "admissions",
+      "handler": "admissions/admissions.controller.ts#create",
+      "policy": "RequirePermission",
+      "permissions": [
+        "admissions.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/admissions/:id",
+      "method": "GET",
+      "path": "/v1/admissions/{id}",
+      "module": "admissions",
+      "handler": "admissions/admissions.controller.ts#one",
+      "policy": "RequirePermission",
+      "permissions": [
+        "admissions.view"
+      ]
+    },
+    {
+      "legacy": "PATCH api/school/admissions/:id",
+      "method": "PATCH",
+      "path": "/v1/admissions/{id}",
+      "module": "admissions",
+      "handler": "admissions/admissions.controller.ts#update",
+      "policy": "RequirePermission",
+      "permissions": [
+        "admissions.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/admissions/:id/enroll",
+      "method": "POST",
+      "path": "/v1/admissions/{id}/enroll",
+      "module": "admissions",
+      "handler": "admissions/admissions.controller.ts#enroll",
+      "policy": "RequirePermission",
+      "permissions": [
+        "admissions.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/admissions/:id/move",
+      "method": "POST",
+      "path": "/v1/admissions/{id}/move",
+      "module": "admissions",
+      "handler": "admissions/admissions.controller.ts#move",
+      "policy": "RequirePermission",
+      "permissions": [
+        "admissions.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/admissions/:id/papers",
+      "method": "POST",
+      "path": "/v1/admissions/{id}/papers",
+      "module": "admissions",
+      "handler": "admissions/admissions.controller.ts#addPaper",
+      "policy": "RequirePermission",
+      "permissions": [
+        "admissions.edit"
+      ]
+    },
+    {
+      "legacy": "DELETE api/school/admissions/:id/papers/:paperId",
+      "method": "DELETE",
+      "path": "/v1/admissions/{id}/papers/{paperId}",
+      "module": "admissions",
+      "handler": "admissions/admissions.controller.ts#removePaper",
+      "policy": "RequirePermission",
+      "permissions": [
+        "admissions.edit"
+      ]
+    },
+    {
+      "legacy": "PATCH api/school/admissions/:id/papers/:paperId",
+      "method": "PATCH",
+      "path": "/v1/admissions/{id}/papers/{paperId}",
+      "module": "admissions",
+      "handler": "admissions/admissions.controller.ts#setPaper",
+      "policy": "RequirePermission",
+      "permissions": [
+        "admissions.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/admissions/:id/seats",
+      "method": "GET",
+      "path": "/v1/admissions/{id}/seats",
+      "module": "admissions",
+      "handler": "admissions/admissions.controller.ts#seats",
+      "policy": "RequirePermission",
+      "permissions": [
+        "admissions.view"
+      ]
+    },
+    {
+      "legacy": "GET api/school/admissions/board",
+      "method": "GET",
+      "path": "/v1/admissions/board",
+      "module": "admissions",
+      "handler": "admissions/admissions.controller.ts#board",
+      "policy": "RequirePermission",
+      "permissions": [
+        "admissions.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/admissions/delete",
+      "method": "POST",
+      "path": "/v1/admissions/delete",
+      "module": "admissions",
+      "handler": "admissions/admissions.controller.ts#removeMany",
+      "policy": "RequirePermission",
+      "permissions": [
+        "admissions.delete"
+      ]
+    },
+    {
+      "legacy": "GET api/school/approvals",
+      "method": "GET",
+      "path": "/v1/approvals",
+      "module": "workflows",
+      "handler": "workflows/approvals.controller.ts#queue",
+      "policy": "Staff",
+      "permissions": []
+    },
+    {
+      "legacy": "POST api/school/approvals",
+      "method": "POST",
+      "path": "/v1/approvals",
+      "module": "workflows",
+      "handler": "workflows/approvals.controller.ts#start",
+      "policy": "Staff",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/school/approvals/:id",
+      "method": "GET",
+      "path": "/v1/approvals/{id}",
+      "module": "workflows",
+      "handler": "workflows/approvals.controller.ts#get",
+      "policy": "Staff",
+      "permissions": []
+    },
+    {
+      "legacy": "POST api/school/approvals/:id/cancel",
+      "method": "POST",
+      "path": "/v1/approvals/{id}/cancel",
+      "module": "workflows",
+      "handler": "workflows/approvals.controller.ts#cancel",
+      "policy": "Staff",
+      "permissions": []
+    },
+    {
+      "legacy": "POST api/school/approvals/:id/decision",
+      "method": "POST",
+      "path": "/v1/approvals/{id}/decision",
+      "module": "workflows",
+      "handler": "workflows/approvals.controller.ts#decide",
+      "policy": "Staff",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/school/approvals/flows",
+      "method": "GET",
+      "path": "/v1/approvals/flows",
+      "module": "workflows",
+      "handler": "workflows/approvals.controller.ts#startable",
+      "policy": "Staff",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/school/attendance/overview",
+      "method": "GET",
+      "path": "/v1/attendance/overview",
+      "module": "attendance",
+      "handler": "attendance/attendance.controller.ts#overview",
+      "policy": "RequirePermission",
+      "permissions": [
+        "attendance.view"
+      ]
+    },
+    {
+      "legacy": "GET api/school/attendance/period-register",
+      "method": "GET",
+      "path": "/v1/attendance/period-register",
+      "module": "attendance",
+      "handler": "attendance/attendance.controller.ts#periodRegister",
+      "policy": "RequirePermission",
+      "permissions": [
+        "attendance.view"
+      ]
+    },
+    {
+      "legacy": "PUT api/school/attendance/period-register",
+      "method": "PUT",
+      "path": "/v1/attendance/period-register",
+      "module": "attendance",
+      "handler": "attendance/attendance.controller.ts#savePeriodRegister",
+      "policy": "RequirePermission",
+      "permissions": [
+        "attendance.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/attendance/periods",
+      "method": "GET",
+      "path": "/v1/attendance/periods",
+      "module": "attendance",
+      "handler": "attendance/attendance.controller.ts#periods",
+      "policy": "RequirePermission",
+      "permissions": [
+        "attendance.view"
+      ]
+    },
+    {
+      "legacy": "GET api/school/attendance/posting",
+      "method": "GET",
+      "path": "/v1/attendance/posting",
+      "module": "attendance",
+      "handler": "attendance/attendance.controller.ts#posting",
+      "policy": "RequirePermission",
+      "permissions": [
+        "attendance.view"
+      ]
+    },
+    {
+      "legacy": "GET api/school/attendance/register",
+      "method": "GET",
+      "path": "/v1/attendance/register",
+      "module": "attendance",
+      "handler": "attendance/attendance.controller.ts#register",
+      "policy": "RequirePermission",
+      "permissions": [
+        "attendance.view"
+      ]
+    },
+    {
+      "legacy": "PUT api/school/attendance/register",
+      "method": "PUT",
+      "path": "/v1/attendance/register",
+      "module": "attendance",
+      "handler": "attendance/attendance.controller.ts#saveRegister",
+      "policy": "RequirePermission",
+      "permissions": [
+        "attendance.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/attendance/report",
+      "method": "GET",
+      "path": "/v1/attendance/report",
+      "module": "attendance",
+      "handler": "attendance/attendance.controller.ts#report",
+      "policy": "RequirePermission",
+      "permissions": [
+        "attendance.view"
+      ]
+    },
+    {
+      "legacy": "GET api/school/attendance/students/:studentId",
+      "method": "GET",
+      "path": "/v1/attendance/students/{studentId}",
+      "module": "attendance",
+      "handler": "attendance/attendance.controller.ts#history",
+      "policy": "RequirePermission",
+      "permissions": [
+        "attendance.view"
+      ]
+    },
+    {
+      "legacy": "GET api/school/calendar",
+      "method": "GET",
+      "path": "/v1/calendar",
+      "module": "calendar",
+      "handler": "calendar/calendar.controller.ts#range",
+      "policy": "RequirePermission",
+      "permissions": [
+        "calendar.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/calendar/entries",
+      "method": "POST",
+      "path": "/v1/calendar/entries",
+      "module": "calendar",
+      "handler": "calendar/calendar.controller.ts#create",
+      "policy": "RequirePermission",
+      "permissions": [
+        "calendar.edit"
+      ]
+    },
+    {
+      "legacy": "DELETE api/school/calendar/entries/:id",
+      "method": "DELETE",
+      "path": "/v1/calendar/entries/{id}",
+      "module": "calendar",
+      "handler": "calendar/calendar.controller.ts#remove",
+      "policy": "RequirePermission",
+      "permissions": [
+        "calendar.delete"
+      ]
+    },
+    {
+      "legacy": "GET api/school/calendar/entries/:id",
+      "method": "GET",
+      "path": "/v1/calendar/entries/{id}",
+      "module": "calendar",
+      "handler": "calendar/calendar.controller.ts#one",
+      "policy": "RequirePermission",
+      "permissions": [
+        "calendar.view"
+      ]
+    },
+    {
+      "legacy": "PATCH api/school/calendar/entries/:id",
+      "method": "PATCH",
+      "path": "/v1/calendar/entries/{id}",
+      "module": "calendar",
+      "handler": "calendar/calendar.controller.ts#update",
+      "policy": "RequirePermission",
+      "permissions": [
+        "calendar.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/canteen/enrolments",
+      "method": "GET",
+      "path": "/v1/canteen/enrolments",
+      "module": "canteen",
+      "handler": "canteen/canteen.controller.ts#enrolments",
+      "policy": "RequirePermission",
+      "permissions": [
+        "canteen.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/canteen/enrolments",
+      "method": "POST",
+      "path": "/v1/canteen/enrolments",
+      "module": "canteen",
+      "handler": "canteen/canteen.controller.ts#enrol",
+      "policy": "RequirePermission",
+      "permissions": [
+        "canteen.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/canteen/ledger",
+      "method": "GET",
+      "path": "/v1/canteen/ledger",
+      "module": "canteen",
+      "handler": "canteen/canteen.controller.ts#ledger",
+      "policy": "RequirePermission",
+      "permissions": [
+        "canteen.view"
+      ]
+    },
+    {
+      "legacy": "GET api/school/canteen/menu",
+      "method": "GET",
+      "path": "/v1/canteen/menu",
+      "module": "canteen",
+      "handler": "canteen/canteen.controller.ts#menu",
+      "policy": "RequirePermission",
+      "permissions": [
+        "canteen.view"
+      ]
+    },
+    {
+      "legacy": "GET api/school/canteen/orders",
+      "method": "GET",
+      "path": "/v1/canteen/orders",
+      "module": "canteen",
+      "handler": "canteen/canteen.controller.ts#orderList",
+      "policy": "RequirePermission",
+      "permissions": [
+        "canteen.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/canteen/orders",
+      "method": "POST",
+      "path": "/v1/canteen/orders",
+      "module": "canteen",
+      "handler": "canteen/canteen.controller.ts#place",
+      "policy": "RequirePermission",
+      "permissions": [
+        "canteen.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/canteen/pupils",
+      "method": "GET",
+      "path": "/v1/canteen/pupils",
+      "module": "canteen",
+      "handler": "canteen/canteen.controller.ts#pupils",
+      "policy": "RequirePermission",
+      "permissions": [
+        "canteen.view"
+      ]
+    },
+    {
+      "legacy": "GET api/school/canteen/today",
+      "method": "GET",
+      "path": "/v1/canteen/today",
+      "module": "canteen",
+      "handler": "canteen/canteen.controller.ts#today",
+      "policy": "RequirePermission",
+      "permissions": [
+        "canteen.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/canteen/topups",
+      "method": "POST",
+      "path": "/v1/canteen/topups",
+      "module": "canteen",
+      "handler": "canteen/canteen.controller.ts#topup",
+      "policy": "RequirePermission",
+      "permissions": [
+        "canteen.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/canteen/wallets",
+      "method": "GET",
+      "path": "/v1/canteen/wallets",
+      "module": "canteen",
+      "handler": "canteen/canteen.controller.ts#walletList",
+      "policy": "RequirePermission",
+      "permissions": [
+        "canteen.view"
+      ]
+    },
+    {
+      "legacy": "GET api/school/cards",
+      "method": "GET",
+      "path": "/v1/cards",
+      "module": "cards",
+      "handler": "cards/cards.controller.ts#list",
+      "policy": "RequirePermission",
+      "permissions": [
+        "cards.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/cards",
+      "method": "POST",
+      "path": "/v1/cards",
+      "module": "cards",
+      "handler": "cards/cards.controller.ts#issue",
+      "policy": "RequirePermission",
+      "permissions": [
+        "cards.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/cards/:id",
+      "method": "GET",
+      "path": "/v1/cards/{id}",
+      "module": "cards",
+      "handler": "cards/cards.controller.ts#one",
+      "policy": "RequirePermission",
+      "permissions": [
+        "cards.view"
+      ]
+    },
+    {
+      "legacy": "PUT api/school/cards/:id/access",
+      "method": "PUT",
+      "path": "/v1/cards/{id}/access",
+      "module": "cards",
+      "handler": "cards/cards.controller.ts#setAccess",
+      "policy": "RequirePermission",
+      "permissions": [
+        "cards.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/cards/:id/replace",
+      "method": "POST",
+      "path": "/v1/cards/{id}/replace",
+      "module": "cards",
+      "handler": "cards/cards.controller.ts#replace",
+      "policy": "RequirePermission",
+      "permissions": [
+        "cards.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/cards/:id/withdraw",
+      "method": "POST",
+      "path": "/v1/cards/{id}/withdraw",
+      "module": "cards",
+      "handler": "cards/cards.controller.ts#withdraw",
+      "policy": "RequirePermission",
+      "permissions": [
+        "cards.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/cards/holders",
+      "method": "GET",
+      "path": "/v1/cards/holders",
+      "module": "cards",
+      "handler": "cards/cards.controller.ts#holders",
+      "policy": "RequirePermission",
+      "permissions": [
+        "cards.view"
+      ]
+    },
+    {
+      "legacy": "GET api/school/cards/log",
+      "method": "GET",
+      "path": "/v1/cards/log",
+      "module": "cards",
+      "handler": "cards/card-setup.controller.ts#log",
+      "policy": "RequirePermission",
+      "permissions": [
+        "cards.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/cards/print",
+      "method": "POST",
+      "path": "/v1/cards/print",
+      "module": "cards",
+      "handler": "cards/cards.controller.ts#print",
+      "policy": "RequirePermission",
+      "permissions": [
+        "cards.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/cards/templates",
+      "method": "GET",
+      "path": "/v1/cards/templates",
+      "module": "cards",
+      "handler": "cards/card-setup.controller.ts#templates",
+      "policy": "RequirePermission",
+      "permissions": [
+        "cards.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/cards/templates",
+      "method": "POST",
+      "path": "/v1/cards/templates",
+      "module": "cards",
+      "handler": "cards/card-setup.controller.ts#addTemplate",
+      "policy": "RequirePermission",
+      "permissions": [
+        "cards.edit"
+      ]
+    },
+    {
+      "legacy": "PUT api/school/cards/templates/:id",
+      "method": "PUT",
+      "path": "/v1/cards/templates/{id}",
+      "module": "cards",
+      "handler": "cards/card-setup.controller.ts#saveTemplate",
+      "policy": "RequirePermission",
+      "permissions": [
+        "cards.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/cards/templates/:id/restore",
+      "method": "POST",
+      "path": "/v1/cards/templates/{id}/restore",
+      "module": "cards",
+      "handler": "cards/card-setup.controller.ts#restoreTemplate",
+      "policy": "RequirePermission",
+      "permissions": [
+        "cards.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/cards/templates/:id/retire",
+      "method": "POST",
+      "path": "/v1/cards/templates/{id}/retire",
+      "module": "cards",
+      "handler": "cards/card-setup.controller.ts#retireTemplate",
+      "policy": "RequirePermission",
+      "permissions": [
+        "cards.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/cards/zones",
+      "method": "GET",
+      "path": "/v1/cards/zones",
+      "module": "cards",
+      "handler": "cards/card-setup.controller.ts#zones",
+      "policy": "RequirePermission",
+      "permissions": [
+        "cards.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/cards/zones",
+      "method": "POST",
+      "path": "/v1/cards/zones",
+      "module": "cards",
+      "handler": "cards/card-setup.controller.ts#addZone",
+      "policy": "RequirePermission",
+      "permissions": [
+        "cards.edit"
+      ]
+    },
+    {
+      "legacy": "PUT api/school/cards/zones/:id",
+      "method": "PUT",
+      "path": "/v1/cards/zones/{id}",
+      "module": "cards",
+      "handler": "cards/card-setup.controller.ts#saveZone",
+      "policy": "RequirePermission",
+      "permissions": [
+        "cards.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/cards/zones/:id/restore",
+      "method": "POST",
+      "path": "/v1/cards/zones/{id}/restore",
+      "module": "cards",
+      "handler": "cards/card-setup.controller.ts#restoreZone",
+      "policy": "RequirePermission",
+      "permissions": [
+        "cards.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/cards/zones/:id/retire",
+      "method": "POST",
+      "path": "/v1/cards/zones/{id}/retire",
+      "module": "cards",
+      "handler": "cards/card-setup.controller.ts#retireZone",
+      "policy": "RequirePermission",
+      "permissions": [
+        "cards.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/classes",
+      "method": "GET",
+      "path": "/v1/classes",
+      "module": "classes",
+      "handler": "classes/classes.controller.ts#list",
+      "policy": "RequirePermission",
+      "permissions": [
+        "students.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/classes",
+      "method": "POST",
+      "path": "/v1/classes",
+      "module": "classes",
+      "handler": "classes/classes.controller.ts#create",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.workspace"
+      ]
+    },
+    {
+      "legacy": "DELETE api/school/classes/:id",
+      "method": "DELETE",
+      "path": "/v1/classes/{id}",
+      "module": "classes",
+      "handler": "classes/classes.controller.ts#remove",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.workspace"
+      ]
+    },
+    {
+      "legacy": "GET api/school/classes/:id",
+      "method": "GET",
+      "path": "/v1/classes/{id}",
+      "module": "classes",
+      "handler": "classes/classes.controller.ts#one",
+      "policy": "RequirePermission",
+      "permissions": [
+        "students.view"
+      ]
+    },
+    {
+      "legacy": "PATCH api/school/classes/:id",
+      "method": "PATCH",
+      "path": "/v1/classes/{id}",
+      "module": "classes",
+      "handler": "classes/classes.controller.ts#update",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.workspace"
+      ]
+    },
+    {
+      "legacy": "POST api/school/classes/:id/sections",
+      "method": "POST",
+      "path": "/v1/classes/{id}/sections",
+      "module": "classes",
+      "handler": "classes/classes.controller.ts#addSection",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.workspace"
+      ]
+    },
+    {
+      "legacy": "POST api/school/classes/delete",
+      "method": "POST",
+      "path": "/v1/classes/delete",
+      "module": "classes",
+      "handler": "classes/classes.controller.ts#removeMany",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.workspace"
+      ]
+    },
+    {
+      "legacy": "DELETE api/school/classes/sections/:sectionId",
+      "method": "DELETE",
+      "path": "/v1/classes/sections/{sectionId}",
+      "module": "classes",
+      "handler": "classes/classes.controller.ts#removeSection",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.workspace"
+      ]
+    },
+    {
+      "legacy": "PATCH api/school/classes/sections/:sectionId",
+      "method": "PATCH",
+      "path": "/v1/classes/sections/{sectionId}",
+      "module": "classes",
+      "handler": "classes/classes.controller.ts#updateSection",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.workspace"
+      ]
+    },
+    {
+      "legacy": "GET api/school/diets",
+      "method": "GET",
+      "path": "/v1/diets",
+      "module": "canteen",
+      "handler": "canteen/diets.controller.ts#list",
+      "policy": "RequirePermission",
+      "permissions": [
+        "diets.view"
+      ]
+    },
+    {
+      "legacy": "PUT api/school/diets/:studentId",
+      "method": "PUT",
+      "path": "/v1/diets/{studentId}",
+      "module": "canteen",
+      "handler": "canteen/diets.controller.ts#save",
+      "policy": "RequirePermission",
+      "permissions": [
+        "diets.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/exams",
+      "method": "GET",
+      "path": "/v1/exams",
+      "module": "exams",
+      "handler": "exams/exams.controller.ts#list",
+      "policy": "RequirePermission",
+      "permissions": [
+        "exams.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/exams",
+      "method": "POST",
+      "path": "/v1/exams",
+      "module": "exams",
+      "handler": "exams/exams.controller.ts#create",
+      "policy": "RequirePermission",
+      "permissions": [
+        "exams.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/exams/:id",
+      "method": "GET",
+      "path": "/v1/exams/{id}",
+      "module": "exams",
+      "handler": "exams/exams.controller.ts#one",
+      "policy": "RequirePermission",
+      "permissions": [
+        "exams.view"
+      ]
+    },
+    {
+      "legacy": "PATCH api/school/exams/:id",
+      "method": "PATCH",
+      "path": "/v1/exams/{id}",
+      "module": "exams",
+      "handler": "exams/exams.controller.ts#update",
+      "policy": "RequirePermission",
+      "permissions": [
+        "exams.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/exams/:id/marks",
+      "method": "GET",
+      "path": "/v1/exams/{id}/marks",
+      "module": "exams",
+      "handler": "exams/exams.controller.ts#marks",
+      "policy": "RequirePermission",
+      "permissions": [
+        "exams.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/exams/:id/marks",
+      "method": "POST",
+      "path": "/v1/exams/{id}/marks",
+      "module": "exams",
+      "handler": "exams/exams.controller.ts#setMarks",
+      "policy": "RequirePermission",
+      "permissions": [
+        "exams.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/exams/:id/papers",
+      "method": "POST",
+      "path": "/v1/exams/{id}/papers",
+      "module": "exams",
+      "handler": "exams/exams.controller.ts#addPaper",
+      "policy": "RequirePermission",
+      "permissions": [
+        "exams.edit"
+      ]
+    },
+    {
+      "legacy": "PATCH api/school/exams/:id/papers/:paperId",
+      "method": "PATCH",
+      "path": "/v1/exams/{id}/papers/{paperId}",
+      "module": "exams",
+      "handler": "exams/exams.controller.ts#updatePaper",
+      "policy": "RequirePermission",
+      "permissions": [
+        "exams.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/exams/:id/papers/delete",
+      "method": "POST",
+      "path": "/v1/exams/{id}/papers/delete",
+      "module": "exams",
+      "handler": "exams/exams.controller.ts#removePapers",
+      "policy": "RequirePermission",
+      "permissions": [
+        "exams.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/exams/:id/publish",
+      "method": "POST",
+      "path": "/v1/exams/{id}/publish",
+      "module": "exams",
+      "handler": "exams/exams.controller.ts#publish",
+      "policy": "RequirePermission",
+      "permissions": [
+        "exams.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/exams/:id/results",
+      "method": "GET",
+      "path": "/v1/exams/{id}/results",
+      "module": "exams",
+      "handler": "exams/exams.controller.ts#results",
+      "policy": "RequirePermission",
+      "permissions": [
+        "exams.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/exams/:id/unpublish",
+      "method": "POST",
+      "path": "/v1/exams/{id}/unpublish",
+      "module": "exams",
+      "handler": "exams/exams.controller.ts#unpublish",
+      "policy": "RequirePermission",
+      "permissions": [
+        "exams.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/exams/delete",
+      "method": "POST",
+      "path": "/v1/exams/delete",
+      "module": "exams",
+      "handler": "exams/exams.controller.ts#removeMany",
+      "policy": "RequirePermission",
+      "permissions": [
+        "exams.delete"
+      ]
+    },
+    {
+      "legacy": "GET api/school/exams/scales",
+      "method": "GET",
+      "path": "/v1/exams/scales",
+      "module": "exams",
+      "handler": "exams/exams.controller.ts#scales",
+      "policy": "RequirePermission",
+      "permissions": [
+        "exams.view"
+      ]
+    },
+    {
+      "legacy": "GET api/school/exams/subjects",
+      "method": "GET",
+      "path": "/v1/exams/subjects",
+      "module": "exams",
+      "handler": "exams/exams.controller.ts#subjects",
+      "policy": "RequirePermission",
+      "permissions": [
+        "exams.view"
+      ]
+    },
+    {
+      "legacy": "GET api/school/exams/years",
+      "method": "GET",
+      "path": "/v1/exams/years",
+      "module": "exams",
+      "handler": "exams/exams.controller.ts#years",
+      "policy": "RequirePermission",
+      "permissions": [
+        "exams.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/fees/charges",
+      "method": "POST",
+      "path": "/v1/fees/charges",
+      "module": "fees",
+      "handler": "fees/fees.controller.ts#createCharges",
+      "policy": "RequirePermission",
+      "permissions": [
+        "fees.edit"
+      ]
+    },
+    {
+      "legacy": "DELETE api/school/fees/charges/:id",
+      "method": "DELETE",
+      "path": "/v1/fees/charges/{id}",
+      "module": "fees",
+      "handler": "fees/fees.controller.ts#removeCharge",
+      "policy": "RequirePermission",
+      "permissions": [
+        "fees.delete"
+      ]
+    },
+    {
+      "legacy": "PATCH api/school/fees/charges/:id",
+      "method": "PATCH",
+      "path": "/v1/fees/charges/{id}",
+      "module": "fees",
+      "handler": "fees/fees.controller.ts#updateCharge",
+      "policy": "RequirePermission",
+      "permissions": [
+        "fees.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/fees/dues",
+      "method": "GET",
+      "path": "/v1/fees/dues",
+      "module": "fees",
+      "handler": "fees/fees.controller.ts#dues",
+      "policy": "RequirePermission",
+      "permissions": [
+        "fees.view"
+      ]
+    },
+    {
+      "legacy": "GET api/school/fees/items",
+      "method": "GET",
+      "path": "/v1/fees/items",
+      "module": "fees",
+      "handler": "fees/fee-items.controller.ts#list",
+      "policy": "RequirePermission",
+      "permissions": [
+        "fees.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/fees/items",
+      "method": "POST",
+      "path": "/v1/fees/items",
+      "module": "fees",
+      "handler": "fees/fee-items.controller.ts#create",
+      "policy": "RequirePermission",
+      "permissions": [
+        "fees.edit"
+      ]
+    },
+    {
+      "legacy": "DELETE api/school/fees/items/:id",
+      "method": "DELETE",
+      "path": "/v1/fees/items/{id}",
+      "module": "fees",
+      "handler": "fees/fee-items.controller.ts#remove",
+      "policy": "RequirePermission",
+      "permissions": [
+        "fees.delete"
+      ]
+    },
+    {
+      "legacy": "PATCH api/school/fees/items/:id",
+      "method": "PATCH",
+      "path": "/v1/fees/items/{id}",
+      "module": "fees",
+      "handler": "fees/fee-items.controller.ts#update",
+      "policy": "RequirePermission",
+      "permissions": [
+        "fees.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/fees/items/:id/charge",
+      "method": "POST",
+      "path": "/v1/fees/items/{id}/charge",
+      "module": "fees",
+      "handler": "fees/fee-items.controller.ts#charge",
+      "policy": "RequirePermission",
+      "permissions": [
+        "fees.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/fees/payments",
+      "method": "GET",
+      "path": "/v1/fees/payments",
+      "module": "fees",
+      "handler": "fees/payments.controller.ts#list",
+      "policy": "RequirePermission",
+      "permissions": [
+        "fees.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/fees/payments",
+      "method": "POST",
+      "path": "/v1/fees/payments",
+      "module": "fees",
+      "handler": "fees/payments.controller.ts#record",
+      "policy": "RequirePermission",
+      "permissions": [
+        "fees.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/fees/payments/:id",
+      "method": "GET",
+      "path": "/v1/fees/payments/{id}",
+      "module": "fees",
+      "handler": "fees/payments.controller.ts#receipt",
+      "policy": "RequirePermission",
+      "permissions": [
+        "fees.view"
+      ]
+    },
+    {
+      "legacy": "DELETE api/school/fees/payments/:id/reconcile",
+      "method": "DELETE",
+      "path": "/v1/fees/payments/{id}/reconcile",
+      "module": "fees",
+      "handler": "fees/payments.controller.ts#unreconcile",
+      "policy": "RequirePermission",
+      "permissions": [
+        "fees.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/fees/payments/:id/reconcile",
+      "method": "POST",
+      "path": "/v1/fees/payments/{id}/reconcile",
+      "module": "fees",
+      "handler": "fees/payments.controller.ts#reconcile",
+      "policy": "RequirePermission",
+      "permissions": [
+        "fees.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/fees/payments/:id/refunds",
+      "method": "POST",
+      "path": "/v1/fees/payments/{id}/refunds",
+      "module": "fees",
+      "handler": "fees/payments.controller.ts#raiseRefund",
+      "policy": "RequirePermission",
+      "permissions": [
+        "fees.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/fees/payments/:id/void",
+      "method": "POST",
+      "path": "/v1/fees/payments/{id}/void",
+      "module": "fees",
+      "handler": "fees/payments.controller.ts#voidPayment",
+      "policy": "RequirePermission",
+      "permissions": [
+        "fees.delete"
+      ]
+    },
+    {
+      "legacy": "GET api/school/fees/reconciliation",
+      "method": "GET",
+      "path": "/v1/fees/reconciliation",
+      "module": "fees",
+      "handler": "fees/fees.controller.ts#reconciliationSummary",
+      "policy": "RequirePermission",
+      "permissions": [
+        "fees.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/fees/refunds/:id/decision",
+      "method": "POST",
+      "path": "/v1/fees/refunds/{id}/decision",
+      "module": "fees",
+      "handler": "fees/refunds.controller.ts#decide",
+      "policy": "RequirePermission",
+      "permissions": [
+        "fees.delete"
+      ]
+    },
+    {
+      "legacy": "GET api/school/fees/students/:studentId",
+      "method": "GET",
+      "path": "/v1/fees/students/{studentId}",
+      "module": "fees",
+      "handler": "fees/fees.controller.ts#ledger",
+      "policy": "RequirePermission",
+      "permissions": [
+        "fees.view"
+      ]
+    },
+    {
+      "legacy": "GET api/school/fees/summary",
+      "method": "GET",
+      "path": "/v1/fees/summary",
+      "module": "fees",
+      "handler": "fees/fees.controller.ts#summary",
+      "policy": "RequirePermission",
+      "permissions": [
+        "fees.view"
+      ]
+    },
+    {
+      "legacy": "GET api/school/forms",
+      "method": "GET",
+      "path": "/v1/forms",
+      "module": "forms",
+      "handler": "forms/forms.controller.ts#list",
+      "policy": "RequirePermission",
+      "permissions": [
+        "forms.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/forms",
+      "method": "POST",
+      "path": "/v1/forms",
+      "module": "forms",
+      "handler": "forms/forms.controller.ts#create",
+      "policy": "RequirePermission",
+      "permissions": [
+        "forms.edit"
+      ]
+    },
+    {
+      "legacy": "DELETE api/school/forms/:id",
+      "method": "DELETE",
+      "path": "/v1/forms/{id}",
+      "module": "forms",
+      "handler": "forms/forms.controller.ts#remove",
+      "policy": "RequirePermission",
+      "permissions": [
+        "forms.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/forms/:id",
+      "method": "GET",
+      "path": "/v1/forms/{id}",
+      "module": "forms",
+      "handler": "forms/forms.controller.ts#get",
+      "policy": "RequirePermission",
+      "permissions": [
+        "forms.view"
+      ]
+    },
+    {
+      "legacy": "PUT api/school/forms/:id",
+      "method": "PUT",
+      "path": "/v1/forms/{id}",
+      "module": "forms",
+      "handler": "forms/forms.controller.ts#update",
+      "policy": "RequirePermission",
+      "permissions": [
+        "forms.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/forms/:id/close",
+      "method": "POST",
+      "path": "/v1/forms/{id}/close",
+      "module": "forms",
+      "handler": "forms/forms.controller.ts#close",
+      "policy": "RequirePermission",
+      "permissions": [
+        "forms.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/forms/:id/erase",
+      "method": "POST",
+      "path": "/v1/forms/{id}/erase",
+      "module": "forms",
+      "handler": "forms/forms.controller.ts#erase",
+      "policy": "RequirePermission",
+      "permissions": [
+        "forms.delete"
+      ]
+    },
+    {
+      "legacy": "POST api/school/forms/:id/publish",
+      "method": "POST",
+      "path": "/v1/forms/{id}/publish",
+      "module": "forms",
+      "handler": "forms/forms.controller.ts#publish",
+      "policy": "RequirePermission",
+      "permissions": [
+        "forms.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/forms/:id/recipients",
+      "method": "GET",
+      "path": "/v1/forms/{id}/recipients",
+      "module": "forms",
+      "handler": "forms/forms.controller.ts#recipientList",
+      "policy": "RequirePermission",
+      "permissions": [
+        "forms.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/forms/:id/recipients/sync",
+      "method": "POST",
+      "path": "/v1/forms/{id}/recipients/sync",
+      "module": "forms",
+      "handler": "forms/forms.controller.ts#sync",
+      "policy": "RequirePermission",
+      "permissions": [
+        "forms.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/forms/:id/reopen",
+      "method": "POST",
+      "path": "/v1/forms/{id}/reopen",
+      "module": "forms",
+      "handler": "forms/forms.controller.ts#reopen",
+      "policy": "RequirePermission",
+      "permissions": [
+        "forms.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/forms/:id/responses",
+      "method": "GET",
+      "path": "/v1/forms/{id}/responses",
+      "module": "forms",
+      "handler": "forms/forms.controller.ts#responseList",
+      "policy": "RequirePermission",
+      "permissions": [
+        "forms.view"
+      ]
+    },
+    {
+      "legacy": "GET api/school/forms/:id/responses.csv",
+      "method": "GET",
+      "path": "/v1/forms/{id}/responses.csv",
+      "module": "forms",
+      "handler": "forms/forms.controller.ts#csv",
+      "policy": "RequirePermission",
+      "permissions": [
+        "forms.view"
+      ]
+    },
+    {
+      "legacy": "GET api/school/forms/:id/summary",
+      "method": "GET",
+      "path": "/v1/forms/{id}/summary",
+      "module": "forms",
+      "handler": "forms/forms.controller.ts#summary",
+      "policy": "RequirePermission",
+      "permissions": [
+        "forms.view"
+      ]
+    },
+    {
+      "legacy": "GET api/school/gate/appointments",
+      "method": "GET",
+      "path": "/v1/gate/appointments",
+      "module": "gate",
+      "handler": "gate/gate.controller.ts#appointments",
+      "policy": "RequirePermission",
+      "permissions": [
+        "gate.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/gate/appointments",
+      "method": "POST",
+      "path": "/v1/gate/appointments",
+      "module": "gate",
+      "handler": "gate/gate.controller.ts#issue",
+      "policy": "RequirePermission",
+      "permissions": [
+        "gate.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/gate/appointments/:id/cancel",
+      "method": "POST",
+      "path": "/v1/gate/appointments/{id}/cancel",
+      "module": "gate",
+      "handler": "gate/gate.controller.ts#cancel",
+      "policy": "RequirePermission",
+      "permissions": [
+        "gate.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/gate/log",
+      "method": "GET",
+      "path": "/v1/gate/log",
+      "module": "gate",
+      "handler": "gate/gate.controller.ts#events",
+      "policy": "RequirePermission",
+      "permissions": [
+        "gate.view"
+      ]
+    },
+    {
+      "legacy": "GET api/school/gate/pickup/lookup",
+      "method": "GET",
+      "path": "/v1/gate/pickup/lookup",
+      "module": "gate",
+      "handler": "gate/gate.controller.ts#lookup",
+      "policy": "RequirePermission",
+      "permissions": [
+        "gate.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/gate/pickup/release",
+      "method": "POST",
+      "path": "/v1/gate/pickup/release",
+      "module": "gate",
+      "handler": "gate/gate.controller.ts#release",
+      "policy": "RequirePermission",
+      "permissions": [
+        "gate.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/gate/releases",
+      "method": "GET",
+      "path": "/v1/gate/releases",
+      "module": "gate",
+      "handler": "gate/gate.controller.ts#releaseList",
+      "policy": "RequirePermission",
+      "permissions": [
+        "gate.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/gate/releases/:id/resolve",
+      "method": "POST",
+      "path": "/v1/gate/releases/{id}/resolve",
+      "module": "gate",
+      "handler": "gate/gate.controller.ts#resolve",
+      "policy": "RequirePermission",
+      "permissions": [
+        "pickups.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/gate/releases/:id/return",
+      "method": "POST",
+      "path": "/v1/gate/releases/{id}/return",
+      "module": "gate",
+      "handler": "gate/gate.controller.ts#returned",
+      "policy": "RequirePermission",
+      "permissions": [
+        "gate.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/gate/today",
+      "method": "GET",
+      "path": "/v1/gate/today",
+      "module": "gate",
+      "handler": "gate/gate.controller.ts#today",
+      "policy": "RequirePermission",
+      "permissions": [
+        "gate.view"
+      ]
+    },
+    {
+      "legacy": "GET api/school/gate/visits",
+      "method": "GET",
+      "path": "/v1/gate/visits",
+      "module": "gate",
+      "handler": "gate/gate.controller.ts#visitList",
+      "policy": "RequirePermission",
+      "permissions": [
+        "gate.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/gate/visits",
+      "method": "POST",
+      "path": "/v1/gate/visits",
+      "module": "gate",
+      "handler": "gate/gate.controller.ts#walkIn",
+      "policy": "RequirePermission",
+      "permissions": [
+        "gate.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/gate/visits/:id/leave",
+      "method": "POST",
+      "path": "/v1/gate/visits/{id}/leave",
+      "module": "gate",
+      "handler": "gate/gate.controller.ts#leave",
+      "policy": "RequirePermission",
+      "permissions": [
+        "gate.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/gate/visits/arrive",
+      "method": "POST",
+      "path": "/v1/gate/visits/arrive",
+      "module": "gate",
+      "handler": "gate/gate.controller.ts#arrive",
+      "policy": "RequirePermission",
+      "permissions": [
+        "gate.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/homework",
+      "method": "GET",
+      "path": "/v1/homework",
+      "module": "homework",
+      "handler": "homework/homework.controller.ts#list",
+      "policy": "RequirePermission",
+      "permissions": [
+        "homework.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/homework",
+      "method": "POST",
+      "path": "/v1/homework",
+      "module": "homework",
+      "handler": "homework/homework.controller.ts#create",
+      "policy": "RequirePermission",
+      "permissions": [
+        "homework.edit"
+      ]
+    },
+    {
+      "legacy": "DELETE api/school/homework/:id",
+      "method": "DELETE",
+      "path": "/v1/homework/{id}",
+      "module": "homework",
+      "handler": "homework/homework.controller.ts#remove",
+      "policy": "RequirePermission",
+      "permissions": [
+        "homework.delete"
+      ]
+    },
+    {
+      "legacy": "GET api/school/homework/:id",
+      "method": "GET",
+      "path": "/v1/homework/{id}",
+      "module": "homework",
+      "handler": "homework/homework.controller.ts#detail",
+      "policy": "RequirePermission",
+      "permissions": [
+        "homework.view"
+      ]
+    },
+    {
+      "legacy": "PATCH api/school/homework/:id",
+      "method": "PATCH",
+      "path": "/v1/homework/{id}",
+      "module": "homework",
+      "handler": "homework/homework.controller.ts#update",
+      "policy": "RequirePermission",
+      "permissions": [
+        "homework.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/homework/:id/marks",
+      "method": "POST",
+      "path": "/v1/homework/{id}/marks",
+      "module": "homework",
+      "handler": "homework/homework.controller.ts#marks",
+      "policy": "RequirePermission",
+      "permissions": [
+        "homework.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/homework/counts",
+      "method": "GET",
+      "path": "/v1/homework/counts",
+      "module": "homework",
+      "handler": "homework/homework.controller.ts#counts",
+      "policy": "RequirePermission",
+      "permissions": [
+        "homework.view"
+      ]
+    },
+    {
+      "legacy": "GET api/school/homework/subjects",
+      "method": "GET",
+      "path": "/v1/homework/subjects",
+      "module": "homework",
+      "handler": "homework/homework.controller.ts#subjects",
+      "policy": "RequirePermission",
+      "permissions": [
+        "homework.view"
+      ]
+    },
+    {
+      "legacy": "GET api/school/hostel/allocations",
+      "method": "GET",
+      "path": "/v1/hostel/allocations",
+      "module": "hostel",
+      "handler": "hostel/hostel.controller.ts#allocations",
+      "policy": "RequirePermission",
+      "permissions": [
+        "hostel.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/hostel/allocations",
+      "method": "POST",
+      "path": "/v1/hostel/allocations",
+      "module": "hostel",
+      "handler": "hostel/hostel.controller.ts#checkIn",
+      "policy": "RequirePermission",
+      "permissions": [
+        "hostel.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/hostel/allocations/:id/end",
+      "method": "POST",
+      "path": "/v1/hostel/allocations/{id}/end",
+      "module": "hostel",
+      "handler": "hostel/hostel.controller.ts#checkOut",
+      "policy": "RequirePermission",
+      "permissions": [
+        "hostel.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/hostel/allocations/:id/move",
+      "method": "POST",
+      "path": "/v1/hostel/allocations/{id}/move",
+      "module": "hostel",
+      "handler": "hostel/hostel.controller.ts#move",
+      "policy": "RequirePermission",
+      "permissions": [
+        "hostel.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/hostel/beds",
+      "method": "POST",
+      "path": "/v1/hostel/beds",
+      "module": "hostel",
+      "handler": "hostel/hostel.controller.ts#addBed",
+      "policy": "RequirePermission",
+      "permissions": [
+        "hostel.edit"
+      ]
+    },
+    {
+      "legacy": "PATCH api/school/hostel/beds/:id",
+      "method": "PATCH",
+      "path": "/v1/hostel/beds/{id}",
+      "module": "hostel",
+      "handler": "hostel/hostel.controller.ts#changeBed",
+      "policy": "RequirePermission",
+      "permissions": [
+        "hostel.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/hostel/beds/delete",
+      "method": "POST",
+      "path": "/v1/hostel/beds/delete",
+      "module": "hostel",
+      "handler": "hostel/hostel.controller.ts#deleteBed",
+      "policy": "RequirePermission",
+      "permissions": [
+        "hostel.delete"
+      ]
+    },
+    {
+      "legacy": "GET api/school/hostel/buildings",
+      "method": "GET",
+      "path": "/v1/hostel/buildings",
+      "module": "hostel",
+      "handler": "hostel/hostel.controller.ts#buildings",
+      "policy": "RequirePermission",
+      "permissions": [
+        "hostel.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/hostel/buildings",
+      "method": "POST",
+      "path": "/v1/hostel/buildings",
+      "module": "hostel",
+      "handler": "hostel/hostel.controller.ts#addBuilding",
+      "policy": "RequirePermission",
+      "permissions": [
+        "hostel.edit"
+      ]
+    },
+    {
+      "legacy": "PATCH api/school/hostel/buildings/:id",
+      "method": "PATCH",
+      "path": "/v1/hostel/buildings/{id}",
+      "module": "hostel",
+      "handler": "hostel/hostel.controller.ts#changeBuilding",
+      "policy": "RequirePermission",
+      "permissions": [
+        "hostel.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/hostel/buildings/delete",
+      "method": "POST",
+      "path": "/v1/hostel/buildings/delete",
+      "module": "hostel",
+      "handler": "hostel/hostel.controller.ts#deleteBuilding",
+      "policy": "RequirePermission",
+      "permissions": [
+        "hostel.delete"
+      ]
+    },
+    {
+      "legacy": "GET api/school/hostel/candidates",
+      "method": "GET",
+      "path": "/v1/hostel/candidates",
+      "module": "hostel",
+      "handler": "hostel/hostel.controller.ts#candidates",
+      "policy": "RequirePermission",
+      "permissions": [
+        "hostel.view"
+      ]
+    },
+    {
+      "legacy": "GET api/school/hostel/leaves",
+      "method": "GET",
+      "path": "/v1/hostel/leaves",
+      "module": "hostel",
+      "handler": "hostel/hostel.controller.ts#leaveList",
+      "policy": "RequirePermission",
+      "permissions": [
+        "hostel.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/hostel/leaves",
+      "method": "POST",
+      "path": "/v1/hostel/leaves",
+      "module": "hostel",
+      "handler": "hostel/hostel.controller.ts#requestLeave",
+      "policy": "RequirePermission",
+      "permissions": [
+        "hostel.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/hostel/leaves/:id/cancel",
+      "method": "POST",
+      "path": "/v1/hostel/leaves/{id}/cancel",
+      "module": "hostel",
+      "handler": "hostel/hostel.controller.ts#cancelLeave",
+      "policy": "RequirePermission",
+      "permissions": [
+        "hostel.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/hostel/leaves/:id/decision",
+      "method": "POST",
+      "path": "/v1/hostel/leaves/{id}/decision",
+      "module": "hostel",
+      "handler": "hostel/hostel.controller.ts#decideLeave",
+      "policy": "RequirePermission",
+      "permissions": [
+        "hostel.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/hostel/roll-call",
+      "method": "GET",
+      "path": "/v1/hostel/roll-call",
+      "module": "hostel",
+      "handler": "hostel/hostel.controller.ts#rollCall",
+      "policy": "RequirePermission",
+      "permissions": [
+        "hostel.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/hostel/roll-call",
+      "method": "POST",
+      "path": "/v1/hostel/roll-call",
+      "module": "hostel",
+      "handler": "hostel/hostel.controller.ts#mark",
+      "policy": "RequirePermission",
+      "permissions": [
+        "hostel.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/hostel/rooms",
+      "method": "POST",
+      "path": "/v1/hostel/rooms",
+      "module": "hostel",
+      "handler": "hostel/hostel.controller.ts#addRoom",
+      "policy": "RequirePermission",
+      "permissions": [
+        "hostel.edit"
+      ]
+    },
+    {
+      "legacy": "PATCH api/school/hostel/rooms/:id",
+      "method": "PATCH",
+      "path": "/v1/hostel/rooms/{id}",
+      "module": "hostel",
+      "handler": "hostel/hostel.controller.ts#changeRoom",
+      "policy": "RequirePermission",
+      "permissions": [
+        "hostel.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/hostel/rooms/delete",
+      "method": "POST",
+      "path": "/v1/hostel/rooms/delete",
+      "module": "hostel",
+      "handler": "hostel/hostel.controller.ts#deleteRoom",
+      "policy": "RequirePermission",
+      "permissions": [
+        "hostel.delete"
+      ]
+    },
+    {
+      "legacy": "POST api/school/import/applicants",
+      "method": "POST",
+      "path": "/v1/import/applicants",
+      "module": "bulk",
+      "handler": "bulk/bulk.controller.ts#applicantRows",
+      "policy": "RequirePermission",
+      "permissions": [
+        "admissions.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/import/books",
+      "method": "POST",
+      "path": "/v1/import/books",
+      "module": "bulk",
+      "handler": "bulk/bulk.controller.ts#bookRows",
+      "policy": "RequirePermission",
+      "permissions": [
+        "library.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/import/classes",
+      "method": "POST",
+      "path": "/v1/import/classes",
+      "module": "bulk",
+      "handler": "bulk/bulk.controller.ts#classRows",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.workspace"
+      ]
+    },
+    {
+      "legacy": "POST api/school/import/dues",
+      "method": "POST",
+      "path": "/v1/import/dues",
+      "module": "bulk",
+      "handler": "bulk/bulk.controller.ts#dueRows",
+      "policy": "RequirePermission",
+      "permissions": [
+        "fees.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/import/fees",
+      "method": "POST",
+      "path": "/v1/import/fees",
+      "module": "bulk",
+      "handler": "bulk/bulk.controller.ts#feeRows",
+      "policy": "RequirePermission",
+      "permissions": [
+        "fees.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/import/guardians",
+      "method": "POST",
+      "path": "/v1/import/guardians",
+      "module": "bulk",
+      "handler": "bulk/bulk.controller.ts#guardianRows",
+      "policy": "RequirePermission",
+      "permissions": [
+        "students.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/import/members",
+      "method": "POST",
+      "path": "/v1/import/members",
+      "module": "bulk",
+      "handler": "bulk/bulk.controller.ts#memberRows",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.members"
+      ]
+    },
+    {
+      "legacy": "POST api/school/import/subjects",
+      "method": "POST",
+      "path": "/v1/import/subjects",
+      "module": "bulk",
+      "handler": "bulk/bulk.controller.ts#subjectRows",
+      "policy": "RequirePermission",
+      "permissions": [
+        "timetable.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/import/transport",
+      "method": "POST",
+      "path": "/v1/import/transport",
+      "module": "bulk",
+      "handler": "bulk/bulk.controller.ts#transportRows",
+      "policy": "RequirePermission",
+      "permissions": [
+        "transport.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/integrations/audit",
+      "method": "GET",
+      "path": "/v1/integrations/audit",
+      "module": "integrations",
+      "handler": "integrations/integrations-admin.controller.ts#history",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.security"
+      ]
+    },
+    {
+      "legacy": "GET api/school/integrations/clients",
+      "method": "GET",
+      "path": "/v1/integrations/clients",
+      "module": "integrations",
+      "handler": "integrations/integrations-admin.controller.ts#listClients",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.security"
+      ]
+    },
+    {
+      "legacy": "POST api/school/integrations/clients",
+      "method": "POST",
+      "path": "/v1/integrations/clients",
+      "module": "integrations",
+      "handler": "integrations/integrations-admin.controller.ts#createClient",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.security"
+      ]
+    },
+    {
+      "legacy": "PATCH api/school/integrations/clients/:id",
+      "method": "PATCH",
+      "path": "/v1/integrations/clients/{id}",
+      "module": "integrations",
+      "handler": "integrations/integrations-admin.controller.ts#updateClient",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.security"
+      ]
+    },
+    {
+      "legacy": "POST api/school/integrations/clients/:id/revoke",
+      "method": "POST",
+      "path": "/v1/integrations/clients/{id}/revoke",
+      "module": "integrations",
+      "handler": "integrations/integrations-admin.controller.ts#revokeClient",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.security"
+      ]
+    },
+    {
+      "legacy": "POST api/school/integrations/clients/:id/rotate",
+      "method": "POST",
+      "path": "/v1/integrations/clients/{id}/rotate",
+      "module": "integrations",
+      "handler": "integrations/integrations-admin.controller.ts#rotateClient",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.security"
+      ]
+    },
+    {
+      "legacy": "GET api/school/integrations/overview",
+      "method": "GET",
+      "path": "/v1/integrations/overview",
+      "module": "integrations",
+      "handler": "integrations/integrations-admin.controller.ts#overview",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.security"
+      ]
+    },
+    {
+      "legacy": "GET api/school/integrations/webhooks",
+      "method": "GET",
+      "path": "/v1/integrations/webhooks",
+      "module": "integrations",
+      "handler": "integrations/integrations-admin.controller.ts#listWebhooks",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.security"
+      ]
+    },
+    {
+      "legacy": "POST api/school/integrations/webhooks",
+      "method": "POST",
+      "path": "/v1/integrations/webhooks",
+      "module": "integrations",
+      "handler": "integrations/integrations-admin.controller.ts#createWebhook",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.security"
+      ]
+    },
+    {
+      "legacy": "DELETE api/school/integrations/webhooks/:id",
+      "method": "DELETE",
+      "path": "/v1/integrations/webhooks/{id}",
+      "module": "integrations",
+      "handler": "integrations/integrations-admin.controller.ts#removeWebhook",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.security"
+      ]
+    },
+    {
+      "legacy": "GET api/school/integrations/webhooks/:id",
+      "method": "GET",
+      "path": "/v1/integrations/webhooks/{id}",
+      "module": "integrations",
+      "handler": "integrations/integrations-admin.controller.ts#getWebhook",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.security"
+      ]
+    },
+    {
+      "legacy": "PATCH api/school/integrations/webhooks/:id",
+      "method": "PATCH",
+      "path": "/v1/integrations/webhooks/{id}",
+      "module": "integrations",
+      "handler": "integrations/integrations-admin.controller.ts#updateWebhook",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.security"
+      ]
+    },
+    {
+      "legacy": "GET api/school/integrations/webhooks/:id/deliveries",
+      "method": "GET",
+      "path": "/v1/integrations/webhooks/{id}/deliveries",
+      "module": "integrations",
+      "handler": "integrations/integrations-admin.controller.ts#deliveriesOf",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.security"
+      ]
+    },
+    {
+      "legacy": "POST api/school/integrations/webhooks/:id/deliveries/:deliveryId/resend",
+      "method": "POST",
+      "path": "/v1/integrations/webhooks/{id}/deliveries/{deliveryId}/resend",
+      "module": "integrations",
+      "handler": "integrations/integrations-admin.controller.ts#resend",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.security"
+      ]
+    },
+    {
+      "legacy": "POST api/school/integrations/webhooks/:id/pause",
+      "method": "POST",
+      "path": "/v1/integrations/webhooks/{id}/pause",
+      "module": "integrations",
+      "handler": "integrations/integrations-admin.controller.ts#pauseWebhook",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.security"
+      ]
+    },
+    {
+      "legacy": "POST api/school/integrations/webhooks/:id/resume",
+      "method": "POST",
+      "path": "/v1/integrations/webhooks/{id}/resume",
+      "module": "integrations",
+      "handler": "integrations/integrations-admin.controller.ts#resumeWebhook",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.security"
+      ]
+    },
+    {
+      "legacy": "POST api/school/integrations/webhooks/:id/rotate-secret",
+      "method": "POST",
+      "path": "/v1/integrations/webhooks/{id}/rotate-secret",
+      "module": "integrations",
+      "handler": "integrations/integrations-admin.controller.ts#rotateSecret",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.security"
+      ]
+    },
+    {
+      "legacy": "POST api/school/integrations/webhooks/:id/test",
+      "method": "POST",
+      "path": "/v1/integrations/webhooks/{id}/test",
+      "module": "integrations",
+      "handler": "integrations/integrations-admin.controller.ts#testWebhook",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.security"
+      ]
+    },
+    {
+      "legacy": "GET api/school/leads",
+      "method": "GET",
+      "path": "/v1/leads",
+      "module": "admissions",
+      "handler": "admissions/leads.controller.ts#list",
+      "policy": "RequirePermission",
+      "permissions": [
+        "admissions.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/leads/:id/contact",
+      "method": "POST",
+      "path": "/v1/leads/{id}/contact",
+      "module": "admissions",
+      "handler": "admissions/leads.controller.ts#contact",
+      "policy": "RequirePermission",
+      "permissions": [
+        "admissions.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/leads/matches",
+      "method": "GET",
+      "path": "/v1/leads/matches",
+      "module": "admissions",
+      "handler": "admissions/leads.controller.ts#matches",
+      "policy": "RequirePermission",
+      "permissions": [
+        "admissions.view"
+      ]
+    },
+    {
+      "legacy": "GET api/school/library/books",
+      "method": "GET",
+      "path": "/v1/library/books",
+      "module": "library",
+      "handler": "library/library.controller.ts#books",
+      "policy": "RequirePermission",
+      "permissions": [
+        "library.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/library/books",
+      "method": "POST",
+      "path": "/v1/library/books",
+      "module": "library",
+      "handler": "library/library.controller.ts#addBook",
+      "policy": "RequirePermission",
+      "permissions": [
+        "library.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/library/books/:id",
+      "method": "GET",
+      "path": "/v1/library/books/{id}",
+      "module": "library",
+      "handler": "library/library.controller.ts#book",
+      "policy": "RequirePermission",
+      "permissions": [
+        "library.view"
+      ]
+    },
+    {
+      "legacy": "PATCH api/school/library/books/:id",
+      "method": "PATCH",
+      "path": "/v1/library/books/{id}",
+      "module": "library",
+      "handler": "library/library.controller.ts#changeBook",
+      "policy": "RequirePermission",
+      "permissions": [
+        "library.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/library/books/delete",
+      "method": "POST",
+      "path": "/v1/library/books/delete",
+      "module": "library",
+      "handler": "library/library.controller.ts#deleteBook",
+      "policy": "RequirePermission",
+      "permissions": [
+        "library.delete"
+      ]
+    },
+    {
+      "legacy": "GET api/school/library/borrowers",
+      "method": "GET",
+      "path": "/v1/library/borrowers",
+      "module": "library",
+      "handler": "library/library.controller.ts#borrowers",
+      "policy": "RequirePermission",
+      "permissions": [
+        "library.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/library/loans",
+      "method": "GET",
+      "path": "/v1/library/loans",
+      "module": "library",
+      "handler": "library/library.controller.ts#loans",
+      "policy": "RequirePermission",
+      "permissions": [
+        "library.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/library/loans",
+      "method": "POST",
+      "path": "/v1/library/loans",
+      "module": "library",
+      "handler": "library/library.controller.ts#issue",
+      "policy": "RequirePermission",
+      "permissions": [
+        "library.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/library/loans/:id/renew",
+      "method": "POST",
+      "path": "/v1/library/loans/{id}/renew",
+      "module": "library",
+      "handler": "library/library.controller.ts#renew",
+      "policy": "RequirePermission",
+      "permissions": [
+        "library.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/library/loans/:id/return",
+      "method": "POST",
+      "path": "/v1/library/loans/{id}/return",
+      "module": "library",
+      "handler": "library/library.controller.ts#giveBack",
+      "policy": "RequirePermission",
+      "permissions": [
+        "library.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/library/rules",
+      "method": "GET",
+      "path": "/v1/library/rules",
+      "module": "library",
+      "handler": "library/library.controller.ts#rules",
+      "policy": "RequirePermission",
+      "permissions": [
+        "library.view"
+      ]
+    },
+    {
+      "legacy": "PATCH api/school/library/rules",
+      "method": "PATCH",
+      "path": "/v1/library/rules",
+      "module": "library",
+      "handler": "library/library.controller.ts#saveRules",
+      "policy": "RequirePermission",
+      "permissions": [
+        "library.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/menus/items",
+      "method": "GET",
+      "path": "/v1/menus/items",
+      "module": "canteen",
+      "handler": "canteen/menus.controller.ts#items",
+      "policy": "RequirePermission",
+      "permissions": [
+        "menus.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/menus/items",
+      "method": "POST",
+      "path": "/v1/menus/items",
+      "module": "canteen",
+      "handler": "canteen/menus.controller.ts#addItem",
+      "policy": "RequirePermission",
+      "permissions": [
+        "menus.edit"
+      ]
+    },
+    {
+      "legacy": "PUT api/school/menus/items/:id",
+      "method": "PUT",
+      "path": "/v1/menus/items/{id}",
+      "module": "canteen",
+      "handler": "canteen/menus.controller.ts#saveItem",
+      "policy": "RequirePermission",
+      "permissions": [
+        "menus.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/menus/items/:id/restore",
+      "method": "POST",
+      "path": "/v1/menus/items/{id}/restore",
+      "module": "canteen",
+      "handler": "canteen/menus.controller.ts#restoreItem",
+      "policy": "RequirePermission",
+      "permissions": [
+        "menus.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/menus/items/:id/retire",
+      "method": "POST",
+      "path": "/v1/menus/items/{id}/retire",
+      "module": "canteen",
+      "handler": "canteen/menus.controller.ts#retireItem",
+      "policy": "RequirePermission",
+      "permissions": [
+        "menus.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/menus/plans",
+      "method": "GET",
+      "path": "/v1/menus/plans",
+      "module": "canteen",
+      "handler": "canteen/menus.controller.ts#plans",
+      "policy": "RequirePermission",
+      "permissions": [
+        "menus.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/menus/plans",
+      "method": "POST",
+      "path": "/v1/menus/plans",
+      "module": "canteen",
+      "handler": "canteen/menus.controller.ts#addPlan",
+      "policy": "RequirePermission",
+      "permissions": [
+        "menus.edit"
+      ]
+    },
+    {
+      "legacy": "PUT api/school/menus/plans/:id",
+      "method": "PUT",
+      "path": "/v1/menus/plans/{id}",
+      "module": "canteen",
+      "handler": "canteen/menus.controller.ts#savePlan",
+      "policy": "RequirePermission",
+      "permissions": [
+        "menus.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/menus/plans/:id/restore",
+      "method": "POST",
+      "path": "/v1/menus/plans/{id}/restore",
+      "module": "canteen",
+      "handler": "canteen/menus.controller.ts#restorePlan",
+      "policy": "RequirePermission",
+      "permissions": [
+        "menus.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/menus/plans/:id/retire",
+      "method": "POST",
+      "path": "/v1/menus/plans/{id}/retire",
+      "module": "canteen",
+      "handler": "canteen/menus.controller.ts#retirePlan",
+      "policy": "RequirePermission",
+      "permissions": [
+        "menus.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/messages",
+      "method": "GET",
+      "path": "/v1/messages",
+      "module": "messages",
+      "handler": "messages/messages.controller.ts#list",
+      "policy": "RequirePermission",
+      "permissions": [
+        "messages.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/messages",
+      "method": "POST",
+      "path": "/v1/messages",
+      "module": "messages",
+      "handler": "messages/messages.controller.ts#start",
+      "policy": "RequirePermission",
+      "permissions": [
+        "messages.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/messages/:id",
+      "method": "GET",
+      "path": "/v1/messages/{id}",
+      "module": "messages",
+      "handler": "messages/messages.controller.ts#get",
+      "policy": "RequirePermission",
+      "permissions": [
+        "messages.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/messages/:id/close",
+      "method": "POST",
+      "path": "/v1/messages/{id}/close",
+      "module": "messages",
+      "handler": "messages/messages.controller.ts#close",
+      "policy": "RequirePermission",
+      "permissions": [
+        "messages.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/messages/:id/messages",
+      "method": "POST",
+      "path": "/v1/messages/{id}/messages",
+      "module": "messages",
+      "handler": "messages/messages.controller.ts#reply",
+      "policy": "RequirePermission",
+      "permissions": [
+        "messages.edit"
+      ]
+    },
+    {
+      "legacy": "PUT api/school/messages/:id/participants",
+      "method": "PUT",
+      "path": "/v1/messages/{id}/participants",
+      "module": "messages",
+      "handler": "messages/messages.controller.ts#participants",
+      "policy": "RequirePermission",
+      "permissions": [
+        "messages.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/messages/:id/read",
+      "method": "POST",
+      "path": "/v1/messages/{id}/read",
+      "module": "messages",
+      "handler": "messages/messages.controller.ts#read",
+      "policy": "RequirePermission",
+      "permissions": [
+        "messages.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/messages/:id/reopen",
+      "method": "POST",
+      "path": "/v1/messages/{id}/reopen",
+      "module": "messages",
+      "handler": "messages/messages.controller.ts#reopen",
+      "policy": "RequirePermission",
+      "permissions": [
+        "messages.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/messages/:id/take",
+      "method": "POST",
+      "path": "/v1/messages/{id}/take",
+      "module": "messages",
+      "handler": "messages/messages.controller.ts#take",
+      "policy": "RequirePermission",
+      "permissions": [
+        "messages.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/notices",
+      "method": "GET",
+      "path": "/v1/notices",
+      "module": "notices",
+      "handler": "notices/notices.controller.ts#list",
+      "policy": "RequirePermission",
+      "permissions": [
+        "communication.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/notices",
+      "method": "POST",
+      "path": "/v1/notices",
+      "module": "notices",
+      "handler": "notices/notices.controller.ts#create",
+      "policy": "RequirePermission",
+      "permissions": [
+        "communication.edit"
+      ]
+    },
+    {
+      "legacy": "DELETE api/school/notices/:id",
+      "method": "DELETE",
+      "path": "/v1/notices/{id}",
+      "module": "notices",
+      "handler": "notices/notices.controller.ts#remove",
+      "policy": "RequirePermission",
+      "permissions": [
+        "communication.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/notices/:id",
+      "method": "GET",
+      "path": "/v1/notices/{id}",
+      "module": "notices",
+      "handler": "notices/notices.controller.ts#one",
+      "policy": "RequirePermission",
+      "permissions": [
+        "communication.view"
+      ]
+    },
+    {
+      "legacy": "PATCH api/school/notices/:id",
+      "method": "PATCH",
+      "path": "/v1/notices/{id}",
+      "module": "notices",
+      "handler": "notices/notices.controller.ts#update",
+      "policy": "RequirePermission",
+      "permissions": [
+        "communication.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/notices/:id/acknowledge",
+      "method": "POST",
+      "path": "/v1/notices/{id}/acknowledge",
+      "module": "notices",
+      "handler": "notices/notices.controller.ts#acknowledge",
+      "policy": "Staff",
+      "permissions": []
+    },
+    {
+      "legacy": "POST api/school/notices/:id/publish",
+      "method": "POST",
+      "path": "/v1/notices/{id}/publish",
+      "module": "notices",
+      "handler": "notices/notices.controller.ts#publish",
+      "policy": "RequirePermission",
+      "permissions": [
+        "communication.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/notices/:id/reach",
+      "method": "GET",
+      "path": "/v1/notices/{id}/reach",
+      "module": "notices",
+      "handler": "notices/notices.controller.ts#reach",
+      "policy": "RequirePermission",
+      "permissions": [
+        "communication.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/notices/:id/read",
+      "method": "POST",
+      "path": "/v1/notices/{id}/read",
+      "module": "notices",
+      "handler": "notices/notices.controller.ts#read",
+      "policy": "Staff",
+      "permissions": []
+    },
+    {
+      "legacy": "POST api/school/notices/:id/remind",
+      "method": "POST",
+      "path": "/v1/notices/{id}/remind",
+      "module": "notices",
+      "handler": "notices/notices.controller.ts#remind",
+      "policy": "RequirePermission",
+      "permissions": [
+        "communication.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/notices/:id/unpublish",
+      "method": "POST",
+      "path": "/v1/notices/{id}/unpublish",
+      "module": "notices",
+      "handler": "notices/notices.controller.ts#unpublish",
+      "policy": "RequirePermission",
+      "permissions": [
+        "communication.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/payroll/claims",
+      "method": "GET",
+      "path": "/v1/payroll/claims",
+      "module": "payroll",
+      "handler": "payroll/payroll.controller.ts#claims",
+      "policy": "RequirePermission",
+      "permissions": [
+        "payroll.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/payroll/claims",
+      "method": "POST",
+      "path": "/v1/payroll/claims",
+      "module": "payroll",
+      "handler": "payroll/payroll.controller.ts#createClaim",
+      "policy": "RequirePermission",
+      "permissions": [
+        "payroll.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/payroll/claims/:id/cancel",
+      "method": "POST",
+      "path": "/v1/payroll/claims/{id}/cancel",
+      "module": "payroll",
+      "handler": "payroll/payroll.controller.ts#cancelClaim",
+      "policy": "RequirePermission",
+      "permissions": [
+        "payroll.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/payroll/claims/:id/decision",
+      "method": "POST",
+      "path": "/v1/payroll/claims/{id}/decision",
+      "module": "payroll",
+      "handler": "payroll/payroll.controller.ts#decideClaim",
+      "policy": "RequirePermission",
+      "permissions": [
+        "payroll.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/payroll/leave/balances",
+      "method": "GET",
+      "path": "/v1/payroll/leave/balances",
+      "module": "payroll",
+      "handler": "payroll/payroll.controller.ts#balances",
+      "policy": "RequirePermission",
+      "permissions": [
+        "payroll.view"
+      ]
+    },
+    {
+      "legacy": "PUT api/school/payroll/leave/balances",
+      "method": "PUT",
+      "path": "/v1/payroll/leave/balances",
+      "module": "payroll",
+      "handler": "payroll/payroll.controller.ts#setBalances",
+      "policy": "RequirePermission",
+      "permissions": [
+        "payroll.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/payroll/leave/requests",
+      "method": "GET",
+      "path": "/v1/payroll/leave/requests",
+      "module": "payroll",
+      "handler": "payroll/payroll.controller.ts#leaveRequests",
+      "policy": "RequirePermission",
+      "permissions": [
+        "payroll.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/payroll/leave/requests",
+      "method": "POST",
+      "path": "/v1/payroll/leave/requests",
+      "module": "payroll",
+      "handler": "payroll/payroll.controller.ts#createLeaveRequest",
+      "policy": "RequirePermission",
+      "permissions": [
+        "payroll.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/payroll/leave/requests/:id/cancel",
+      "method": "POST",
+      "path": "/v1/payroll/leave/requests/{id}/cancel",
+      "module": "payroll",
+      "handler": "payroll/payroll.controller.ts#cancelLeaveRequest",
+      "policy": "RequirePermission",
+      "permissions": [
+        "payroll.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/payroll/leave/requests/:id/decision",
+      "method": "POST",
+      "path": "/v1/payroll/leave/requests/{id}/decision",
+      "module": "payroll",
+      "handler": "payroll/payroll.controller.ts#decideLeaveRequest",
+      "policy": "RequirePermission",
+      "permissions": [
+        "payroll.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/payroll/leave/types",
+      "method": "GET",
+      "path": "/v1/payroll/leave/types",
+      "module": "payroll",
+      "handler": "payroll/payroll.controller.ts#leaveTypes",
+      "policy": "RequirePermission",
+      "permissions": [
+        "payroll.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/payroll/leave/types",
+      "method": "POST",
+      "path": "/v1/payroll/leave/types",
+      "module": "payroll",
+      "handler": "payroll/payroll.controller.ts#createLeaveType",
+      "policy": "RequirePermission",
+      "permissions": [
+        "payroll.edit"
+      ]
+    },
+    {
+      "legacy": "PATCH api/school/payroll/leave/types/:id",
+      "method": "PATCH",
+      "path": "/v1/payroll/leave/types/{id}",
+      "module": "payroll",
+      "handler": "payroll/payroll.controller.ts#updateLeaveType",
+      "policy": "RequirePermission",
+      "permissions": [
+        "payroll.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/payroll/my/claims",
+      "method": "POST",
+      "path": "/v1/payroll/my/claims",
+      "module": "payroll",
+      "handler": "payroll/payroll-self.controller.ts#createClaim",
+      "policy": "Staff",
+      "permissions": []
+    },
+    {
+      "legacy": "POST api/school/payroll/my/claims/:id/cancel",
+      "method": "POST",
+      "path": "/v1/payroll/my/claims/{id}/cancel",
+      "module": "payroll",
+      "handler": "payroll/payroll-self.controller.ts#cancelClaim",
+      "policy": "Staff",
+      "permissions": []
+    },
+    {
+      "legacy": "POST api/school/payroll/my/leave",
+      "method": "POST",
+      "path": "/v1/payroll/my/leave",
+      "module": "payroll",
+      "handler": "payroll/payroll-self.controller.ts#createLeave",
+      "policy": "Staff",
+      "permissions": []
+    },
+    {
+      "legacy": "POST api/school/payroll/my/leave/:id/cancel",
+      "method": "POST",
+      "path": "/v1/payroll/my/leave/{id}/cancel",
+      "module": "payroll",
+      "handler": "payroll/payroll-self.controller.ts#cancelLeave",
+      "policy": "Staff",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/school/payroll/my/summary",
+      "method": "GET",
+      "path": "/v1/payroll/my/summary",
+      "module": "payroll",
+      "handler": "payroll/payroll-self.controller.ts#summary",
+      "policy": "Staff",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/school/payroll/runs",
+      "method": "GET",
+      "path": "/v1/payroll/runs",
+      "module": "payroll",
+      "handler": "payroll/payroll.controller.ts#runs",
+      "policy": "RequirePermission",
+      "permissions": [
+        "payroll.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/payroll/runs",
+      "method": "POST",
+      "path": "/v1/payroll/runs",
+      "module": "payroll",
+      "handler": "payroll/payroll.controller.ts#prepareRun",
+      "policy": "RequirePermission",
+      "permissions": [
+        "payroll.edit"
+      ]
+    },
+    {
+      "legacy": "DELETE api/school/payroll/runs/:id",
+      "method": "DELETE",
+      "path": "/v1/payroll/runs/{id}",
+      "module": "payroll",
+      "handler": "payroll/payroll.controller.ts#deleteRun",
+      "policy": "RequirePermission",
+      "permissions": [
+        "payroll.delete"
+      ]
+    },
+    {
+      "legacy": "GET api/school/payroll/runs/:id",
+      "method": "GET",
+      "path": "/v1/payroll/runs/{id}",
+      "module": "payroll",
+      "handler": "payroll/payroll.controller.ts#run",
+      "policy": "RequirePermission",
+      "permissions": [
+        "payroll.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/payroll/runs/:id/approve",
+      "method": "POST",
+      "path": "/v1/payroll/runs/{id}/approve",
+      "module": "payroll",
+      "handler": "payroll/payroll.controller.ts#approveRun",
+      "policy": "RequirePermission",
+      "permissions": [
+        "payroll.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/payroll/runs/:id/lines",
+      "method": "POST",
+      "path": "/v1/payroll/runs/{id}/lines",
+      "module": "payroll",
+      "handler": "payroll/payroll.controller.ts#addLine",
+      "policy": "RequirePermission",
+      "permissions": [
+        "payroll.edit"
+      ]
+    },
+    {
+      "legacy": "DELETE api/school/payroll/runs/:id/lines/:lineId",
+      "method": "DELETE",
+      "path": "/v1/payroll/runs/{id}/lines/{lineId}",
+      "module": "payroll",
+      "handler": "payroll/payroll.controller.ts#removeLine",
+      "policy": "RequirePermission",
+      "permissions": [
+        "payroll.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/payroll/runs/:id/post",
+      "method": "POST",
+      "path": "/v1/payroll/runs/{id}/post",
+      "module": "payroll",
+      "handler": "payroll/payroll.controller.ts#postRun",
+      "policy": "RequirePermission",
+      "permissions": [
+        "payroll.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/payroll/runs/:id/review",
+      "method": "POST",
+      "path": "/v1/payroll/runs/{id}/review",
+      "module": "payroll",
+      "handler": "payroll/payroll.controller.ts#reviewRun",
+      "policy": "RequirePermission",
+      "permissions": [
+        "payroll.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/payroll/shifts",
+      "method": "GET",
+      "path": "/v1/payroll/shifts",
+      "module": "payroll",
+      "handler": "payroll/payroll.controller.ts#shifts",
+      "policy": "RequirePermission",
+      "permissions": [
+        "payroll.view"
+      ]
+    },
+    {
+      "legacy": "PUT api/school/payroll/shifts",
+      "method": "PUT",
+      "path": "/v1/payroll/shifts",
+      "module": "payroll",
+      "handler": "payroll/payroll.controller.ts#saveShifts",
+      "policy": "RequirePermission",
+      "permissions": [
+        "payroll.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/payroll/structures",
+      "method": "GET",
+      "path": "/v1/payroll/structures",
+      "module": "payroll",
+      "handler": "payroll/payroll.controller.ts#structures",
+      "policy": "RequirePermission",
+      "permissions": [
+        "payroll.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/payroll/structures",
+      "method": "POST",
+      "path": "/v1/payroll/structures",
+      "module": "payroll",
+      "handler": "payroll/payroll.controller.ts#createStructure",
+      "policy": "RequirePermission",
+      "permissions": [
+        "payroll.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/payroll/structures/:staffId",
+      "method": "GET",
+      "path": "/v1/payroll/structures/{staffId}",
+      "module": "payroll",
+      "handler": "payroll/payroll.controller.ts#salaryVersions",
+      "policy": "RequirePermission",
+      "permissions": [
+        "payroll.view"
+      ]
+    },
+    {
+      "legacy": "GET api/school/payroll/time",
+      "method": "GET",
+      "path": "/v1/payroll/time",
+      "module": "payroll",
+      "handler": "payroll/payroll.controller.ts#time",
+      "policy": "RequirePermission",
+      "permissions": [
+        "payroll.view"
+      ]
+    },
+    {
+      "legacy": "PUT api/school/payroll/time",
+      "method": "PUT",
+      "path": "/v1/payroll/time",
+      "module": "payroll",
+      "handler": "payroll/payroll.controller.ts#saveTime",
+      "policy": "RequirePermission",
+      "permissions": [
+        "payroll.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/pickups/children",
+      "method": "GET",
+      "path": "/v1/pickups/children",
+      "module": "gate",
+      "handler": "gate/pickups.controller.ts#children",
+      "policy": "RequirePermission",
+      "permissions": [
+        "pickups.view"
+      ]
+    },
+    {
+      "legacy": "GET api/school/pickups/permissions",
+      "method": "GET",
+      "path": "/v1/pickups/permissions",
+      "module": "gate",
+      "handler": "gate/pickups.controller.ts#permissions",
+      "policy": "RequirePermission",
+      "permissions": [
+        "pickups.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/pickups/permissions",
+      "method": "POST",
+      "path": "/v1/pickups/permissions",
+      "module": "gate",
+      "handler": "gate/pickups.controller.ts#add",
+      "policy": "RequirePermission",
+      "permissions": [
+        "pickups.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/pickups/permissions/:id/revoke",
+      "method": "POST",
+      "path": "/v1/pickups/permissions/{id}/revoke",
+      "module": "gate",
+      "handler": "gate/pickups.controller.ts#revoke",
+      "policy": "RequirePermission",
+      "permissions": [
+        "pickups.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/pickups/permissions/guardians",
+      "method": "POST",
+      "path": "/v1/pickups/permissions/guardians",
+      "module": "gate",
+      "handler": "gate/pickups.controller.ts#authoriseGuardians",
+      "policy": "RequirePermission",
+      "permissions": [
+        "pickups.edit"
+      ]
+    },
+    {
+      "legacy": "DELETE api/school/portal-access/guardians/:guardianId",
+      "method": "DELETE",
+      "path": "/v1/portal-access/guardians/{guardianId}",
+      "module": "portal",
+      "handler": "portal/guardian-access.controller.ts#revoke",
+      "policy": "RequirePermission",
+      "permissions": [
+        "students.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/portal-access/invitations",
+      "method": "POST",
+      "path": "/v1/portal-access/invitations",
+      "module": "portal",
+      "handler": "portal/guardian-access.controller.ts#invite",
+      "policy": "RequirePermission",
+      "permissions": [
+        "students.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/portal-access/students/:studentId",
+      "method": "GET",
+      "path": "/v1/portal-access/students/{studentId}",
+      "module": "portal",
+      "handler": "portal/guardian-access.controller.ts#forStudent",
+      "policy": "RequirePermission",
+      "permissions": [
+        "students.view"
+      ]
+    },
+    {
+      "legacy": "GET api/school/records/:target/:id/files",
+      "method": "GET",
+      "path": "/v1/records/{target}/{id}/files",
+      "module": "records",
+      "handler": "records/records.controller.ts#listFiles",
+      "policy": "Delegated",
+      "permissions": []
+    },
+    {
+      "legacy": "POST api/school/records/:target/:id/files",
+      "method": "POST",
+      "path": "/v1/records/{target}/{id}/files",
+      "module": "records",
+      "handler": "records/records.controller.ts#addFile",
+      "policy": "Delegated",
+      "permissions": []
+    },
+    {
+      "legacy": "DELETE api/school/records/:target/:id/files/:fileId",
+      "method": "DELETE",
+      "path": "/v1/records/{target}/{id}/files/{fileId}",
+      "module": "records",
+      "handler": "records/records.controller.ts#deleteFile",
+      "policy": "Delegated",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/school/records/:target/:id/files/:fileId/download",
+      "method": "GET",
+      "path": "/v1/records/{target}/{id}/files/{fileId}/download",
+      "module": "records",
+      "handler": "records/records.controller.ts#downloadFile",
+      "policy": "Delegated",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/school/records/:target/:id/meetings",
+      "method": "GET",
+      "path": "/v1/records/{target}/{id}/meetings",
+      "module": "records",
+      "handler": "records/records.controller.ts#listMeetings",
+      "policy": "Delegated",
+      "permissions": []
+    },
+    {
+      "legacy": "POST api/school/records/:target/:id/meetings",
+      "method": "POST",
+      "path": "/v1/records/{target}/{id}/meetings",
+      "module": "records",
+      "handler": "records/records.controller.ts#addMeeting",
+      "policy": "Delegated",
+      "permissions": []
+    },
+    {
+      "legacy": "DELETE api/school/records/:target/:id/meetings/:meetingId",
+      "method": "DELETE",
+      "path": "/v1/records/{target}/{id}/meetings/{meetingId}",
+      "module": "records",
+      "handler": "records/records.controller.ts#deleteMeeting",
+      "policy": "Delegated",
+      "permissions": []
+    },
+    {
+      "legacy": "PATCH api/school/records/:target/:id/meetings/:meetingId",
+      "method": "PATCH",
+      "path": "/v1/records/{target}/{id}/meetings/{meetingId}",
+      "module": "records",
+      "handler": "records/records.controller.ts#changeMeeting",
+      "policy": "Delegated",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/school/records/:target/:id/notes",
+      "method": "GET",
+      "path": "/v1/records/{target}/{id}/notes",
+      "module": "records",
+      "handler": "records/records.controller.ts#listNotes",
+      "policy": "Delegated",
+      "permissions": []
+    },
+    {
+      "legacy": "POST api/school/records/:target/:id/notes",
+      "method": "POST",
+      "path": "/v1/records/{target}/{id}/notes",
+      "module": "records",
+      "handler": "records/records.controller.ts#addNote",
+      "policy": "Delegated",
+      "permissions": []
+    },
+    {
+      "legacy": "DELETE api/school/records/:target/:id/notes/:noteId",
+      "method": "DELETE",
+      "path": "/v1/records/{target}/{id}/notes/{noteId}",
+      "module": "records",
+      "handler": "records/records.controller.ts#deleteNote",
+      "policy": "Delegated",
+      "permissions": []
+    },
+    {
+      "legacy": "PATCH api/school/records/:target/:id/notes/:noteId",
+      "method": "PATCH",
+      "path": "/v1/records/{target}/{id}/notes/{noteId}",
+      "module": "records",
+      "handler": "records/records.controller.ts#changeNote",
+      "policy": "Delegated",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/school/records/:target/:id/summary",
+      "method": "GET",
+      "path": "/v1/records/{target}/{id}/summary",
+      "module": "records",
+      "handler": "records/records.controller.ts#summary",
+      "policy": "Delegated",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/school/records/:target/:id/tasks",
+      "method": "GET",
+      "path": "/v1/records/{target}/{id}/tasks",
+      "module": "records",
+      "handler": "records/records.controller.ts#listTasks",
+      "policy": "Delegated",
+      "permissions": []
+    },
+    {
+      "legacy": "POST api/school/records/:target/:id/tasks",
+      "method": "POST",
+      "path": "/v1/records/{target}/{id}/tasks",
+      "module": "records",
+      "handler": "records/records.controller.ts#addTask",
+      "policy": "Delegated",
+      "permissions": []
+    },
+    {
+      "legacy": "DELETE api/school/records/:target/:id/tasks/:taskId",
+      "method": "DELETE",
+      "path": "/v1/records/{target}/{id}/tasks/{taskId}",
+      "module": "records",
+      "handler": "records/records.controller.ts#deleteTask",
+      "policy": "Delegated",
+      "permissions": []
+    },
+    {
+      "legacy": "PATCH api/school/records/:target/:id/tasks/:taskId",
+      "method": "PATCH",
+      "path": "/v1/records/{target}/{id}/tasks/{taskId}",
+      "module": "records",
+      "handler": "records/records.controller.ts#changeTask",
+      "policy": "Delegated",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/school/records/:target/:id/timeline",
+      "method": "GET",
+      "path": "/v1/records/{target}/{id}/timeline",
+      "module": "records",
+      "handler": "records/records.controller.ts#timeline",
+      "policy": "Delegated",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/school/report-cards",
+      "method": "GET",
+      "path": "/v1/report-cards",
+      "module": "report-cards",
+      "handler": "report-cards/report-cards.controller.ts#overview",
+      "policy": "RequirePermission",
+      "permissions": [
+        "exams.view"
+      ]
+    },
+    {
+      "legacy": "GET api/school/report-cards/cards",
+      "method": "GET",
+      "path": "/v1/report-cards/cards",
+      "module": "report-cards",
+      "handler": "report-cards/report-cards.controller.ts#cards",
+      "policy": "RequirePermission",
+      "permissions": [
+        "exams.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/report-cards/release",
+      "method": "POST",
+      "path": "/v1/report-cards/release",
+      "module": "report-cards",
+      "handler": "report-cards/report-cards.controller.ts#release",
+      "policy": "RequirePermission",
+      "permissions": [
+        "exams.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/report-cards/students/:id",
+      "method": "GET",
+      "path": "/v1/report-cards/students/{id}",
+      "module": "report-cards",
+      "handler": "report-cards/report-cards.controller.ts#card",
+      "policy": "RequirePermission",
+      "permissions": [
+        "exams.view"
+      ]
+    },
+    {
+      "legacy": "PATCH api/school/report-cards/students/:id/remarks",
+      "method": "PATCH",
+      "path": "/v1/report-cards/students/{id}/remarks",
+      "module": "report-cards",
+      "handler": "report-cards/report-cards.controller.ts#remarks",
+      "policy": "RequirePermission",
+      "permissions": [
+        "exams.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/report-cards/unrelease",
+      "method": "POST",
+      "path": "/v1/report-cards/unrelease",
+      "module": "report-cards",
+      "handler": "report-cards/report-cards.controller.ts#unrelease",
+      "policy": "RequirePermission",
+      "permissions": [
+        "exams.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/rollover",
+      "method": "GET",
+      "path": "/v1/rollover",
+      "module": "rollover",
+      "handler": "rollover/rollover.controller.ts#setup",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.workspace"
+      ]
+    },
+    {
+      "legacy": "POST api/school/rollover",
+      "method": "POST",
+      "path": "/v1/rollover",
+      "module": "rollover",
+      "handler": "rollover/rollover.controller.ts#commit",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.workspace"
+      ]
+    },
+    {
+      "legacy": "POST api/school/rollover/preview",
+      "method": "POST",
+      "path": "/v1/rollover/preview",
+      "module": "rollover",
+      "handler": "rollover/rollover.controller.ts#preview",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.workspace"
+      ]
+    },
+    {
+      "legacy": "GET api/school/scans",
+      "method": "GET",
+      "path": "/v1/scans",
+      "module": "cards",
+      "handler": "cards/scans.controller.ts#list",
+      "policy": "RequirePermission",
+      "permissions": [
+        "scans.view"
+      ]
+    },
+    {
+      "legacy": "GET api/school/scans/today",
+      "method": "GET",
+      "path": "/v1/scans/today",
+      "module": "cards",
+      "handler": "cards/scans.controller.ts#today",
+      "policy": "RequirePermission",
+      "permissions": [
+        "scans.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/scans/verify",
+      "method": "POST",
+      "path": "/v1/scans/verify",
+      "module": "cards",
+      "handler": "cards/scans.controller.ts#verify",
+      "policy": "RequirePermission",
+      "permissions": [
+        "scans.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/scans/zones",
+      "method": "GET",
+      "path": "/v1/scans/zones",
+      "module": "cards",
+      "handler": "cards/scans.controller.ts#zones",
+      "policy": "RequirePermission",
+      "permissions": [
+        "scans.view"
+      ]
+    },
+    {
+      "legacy": "GET api/school/scholarships/awards",
+      "method": "GET",
+      "path": "/v1/scholarships/awards",
+      "module": "scholarships",
+      "handler": "scholarships/scholarships.controller.ts#listAwards",
+      "policy": "RequirePermission",
+      "permissions": [
+        "scholarships.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/scholarships/awards",
+      "method": "POST",
+      "path": "/v1/scholarships/awards",
+      "module": "scholarships",
+      "handler": "scholarships/scholarships.controller.ts#raise",
+      "policy": "RequirePermission",
+      "permissions": [
+        "scholarships.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/scholarships/awards/:id",
+      "method": "GET",
+      "path": "/v1/scholarships/awards/{id}",
+      "module": "scholarships",
+      "handler": "scholarships/scholarships.controller.ts#getAward",
+      "policy": "RequirePermission",
+      "permissions": [
+        "scholarships.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/scholarships/awards/:id/decision",
+      "method": "POST",
+      "path": "/v1/scholarships/awards/{id}/decision",
+      "module": "scholarships",
+      "handler": "scholarships/scholarships.controller.ts#decide",
+      "policy": "RequirePermission",
+      "permissions": [
+        "scholarships.delete"
+      ]
+    },
+    {
+      "legacy": "POST api/school/scholarships/awards/:id/revoke",
+      "method": "POST",
+      "path": "/v1/scholarships/awards/{id}/revoke",
+      "module": "scholarships",
+      "handler": "scholarships/scholarships.controller.ts#revoke",
+      "policy": "RequirePermission",
+      "permissions": [
+        "scholarships.delete"
+      ]
+    },
+    {
+      "legacy": "POST api/school/scholarships/awards/:id/sync",
+      "method": "POST",
+      "path": "/v1/scholarships/awards/{id}/sync",
+      "module": "scholarships",
+      "handler": "scholarships/scholarships.controller.ts#sync",
+      "policy": "RequirePermission",
+      "permissions": [
+        "scholarships.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/scholarships/schemes",
+      "method": "GET",
+      "path": "/v1/scholarships/schemes",
+      "module": "scholarships",
+      "handler": "scholarships/scholarships.controller.ts#listSchemes",
+      "policy": "RequirePermission",
+      "permissions": [
+        "scholarships.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/scholarships/schemes",
+      "method": "POST",
+      "path": "/v1/scholarships/schemes",
+      "module": "scholarships",
+      "handler": "scholarships/scholarships.controller.ts#createScheme",
+      "policy": "RequirePermission",
+      "permissions": [
+        "scholarships.edit"
+      ]
+    },
+    {
+      "legacy": "DELETE api/school/scholarships/schemes/:id",
+      "method": "DELETE",
+      "path": "/v1/scholarships/schemes/{id}",
+      "module": "scholarships",
+      "handler": "scholarships/scholarships.controller.ts#removeScheme",
+      "policy": "RequirePermission",
+      "permissions": [
+        "scholarships.delete"
+      ]
+    },
+    {
+      "legacy": "GET api/school/scholarships/schemes/:id",
+      "method": "GET",
+      "path": "/v1/scholarships/schemes/{id}",
+      "module": "scholarships",
+      "handler": "scholarships/scholarships.controller.ts#getScheme",
+      "policy": "RequirePermission",
+      "permissions": [
+        "scholarships.view"
+      ]
+    },
+    {
+      "legacy": "PUT api/school/scholarships/schemes/:id",
+      "method": "PUT",
+      "path": "/v1/scholarships/schemes/{id}",
+      "module": "scholarships",
+      "handler": "scholarships/scholarships.controller.ts#updateScheme",
+      "policy": "RequirePermission",
+      "permissions": [
+        "scholarships.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/scholarships/schemes/:id/close",
+      "method": "POST",
+      "path": "/v1/scholarships/schemes/{id}/close",
+      "module": "scholarships",
+      "handler": "scholarships/scholarships.controller.ts#closeScheme",
+      "policy": "RequirePermission",
+      "permissions": [
+        "scholarships.delete"
+      ]
+    },
+    {
+      "legacy": "POST api/school/scholarships/schemes/:id/reopen",
+      "method": "POST",
+      "path": "/v1/scholarships/schemes/{id}/reopen",
+      "module": "scholarships",
+      "handler": "scholarships/scholarships.controller.ts#reopenScheme",
+      "policy": "RequirePermission",
+      "permissions": [
+        "scholarships.delete"
+      ]
+    },
+    {
+      "legacy": "GET api/school/staff",
+      "method": "GET",
+      "path": "/v1/staff",
+      "module": "staff",
+      "handler": "staff/staff.controller.ts#list",
+      "policy": "RequirePermission",
+      "permissions": [
+        "staff.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/staff",
+      "method": "POST",
+      "path": "/v1/staff",
+      "module": "staff",
+      "handler": "staff/staff.controller.ts#create",
+      "policy": "RequirePermission",
+      "permissions": [
+        "staff.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/staff/:id",
+      "method": "GET",
+      "path": "/v1/staff/{id}",
+      "module": "staff",
+      "handler": "staff/staff.controller.ts#one",
+      "policy": "RequirePermission",
+      "permissions": [
+        "staff.view"
+      ]
+    },
+    {
+      "legacy": "PATCH api/school/staff/:id",
+      "method": "PATCH",
+      "path": "/v1/staff/{id}",
+      "module": "staff",
+      "handler": "staff/staff.controller.ts#update",
+      "policy": "RequirePermission",
+      "permissions": [
+        "staff.edit"
+      ]
+    },
+    {
+      "legacy": "DELETE api/school/staff/:id/invitation",
+      "method": "DELETE",
+      "path": "/v1/staff/{id}/invitation",
+      "module": "staff",
+      "handler": "staff/staff.controller.ts#cancelInvitation",
+      "policy": "RequirePermission",
+      "permissions": [
+        "staff.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/staff/:id/invitation",
+      "method": "POST",
+      "path": "/v1/staff/{id}/invitation",
+      "module": "staff",
+      "handler": "staff/staff.controller.ts#invite",
+      "policy": "RequirePermission",
+      "permissions": [
+        "staff.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/staff/delete",
+      "method": "POST",
+      "path": "/v1/staff/delete",
+      "module": "staff",
+      "handler": "staff/staff.controller.ts#removeMany",
+      "policy": "RequirePermission",
+      "permissions": [
+        "staff.delete"
+      ]
+    },
+    {
+      "legacy": "POST api/school/staff/import",
+      "method": "POST",
+      "path": "/v1/staff/import",
+      "module": "staff",
+      "handler": "staff/staff.controller.ts#importRows",
+      "policy": "RequirePermission",
+      "permissions": [
+        "staff.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/students",
+      "method": "GET",
+      "path": "/v1/students",
+      "module": "students",
+      "handler": "students/students.controller.ts#list",
+      "policy": "RequirePermission",
+      "permissions": [
+        "students.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/students",
+      "method": "POST",
+      "path": "/v1/students",
+      "module": "students",
+      "handler": "students/students.controller.ts#create",
+      "policy": "RequirePermission",
+      "permissions": [
+        "students.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/students/:id",
+      "method": "GET",
+      "path": "/v1/students/{id}",
+      "module": "students",
+      "handler": "students/students.controller.ts#one",
+      "policy": "RequirePermission",
+      "permissions": [
+        "students.view"
+      ]
+    },
+    {
+      "legacy": "PATCH api/school/students/:id",
+      "method": "PATCH",
+      "path": "/v1/students/{id}",
+      "module": "students",
+      "handler": "students/students.controller.ts#update",
+      "policy": "RequirePermission",
+      "permissions": [
+        "students.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/students/:id/guardians",
+      "method": "POST",
+      "path": "/v1/students/{id}/guardians",
+      "module": "students",
+      "handler": "students/students.controller.ts#addGuardian",
+      "policy": "RequirePermission",
+      "permissions": [
+        "students.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/students/delete",
+      "method": "POST",
+      "path": "/v1/students/delete",
+      "module": "students",
+      "handler": "students/students.controller.ts#removeMany",
+      "policy": "RequirePermission",
+      "permissions": [
+        "students.delete"
+      ]
+    },
+    {
+      "legacy": "DELETE api/school/students/guardians/:guardianId",
+      "method": "DELETE",
+      "path": "/v1/students/guardians/{guardianId}",
+      "module": "students",
+      "handler": "students/students.controller.ts#removeGuardian",
+      "policy": "RequirePermission",
+      "permissions": [
+        "students.edit"
+      ]
+    },
+    {
+      "legacy": "PATCH api/school/students/guardians/:guardianId",
+      "method": "PATCH",
+      "path": "/v1/students/guardians/{guardianId}",
+      "module": "students",
+      "handler": "students/students.controller.ts#updateGuardian",
+      "policy": "RequirePermission",
+      "permissions": [
+        "students.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/students/import",
+      "method": "POST",
+      "path": "/v1/students/import",
+      "module": "students",
+      "handler": "students/students.controller.ts#importRows",
+      "policy": "RequirePermission",
+      "permissions": [
+        "students.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/tasks",
+      "method": "GET",
+      "path": "/v1/tasks",
+      "module": "records",
+      "handler": "records/tasks.controller.ts#mine",
+      "policy": "Staff",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/school/timetable/clashes",
+      "method": "GET",
+      "path": "/v1/timetable/clashes",
+      "module": "timetable",
+      "handler": "timetable/timetable.controller.ts#clashes",
+      "policy": "RequirePermission",
+      "permissions": [
+        "timetable.view"
+      ]
+    },
+    {
+      "legacy": "GET api/school/timetable/class",
+      "method": "GET",
+      "path": "/v1/timetable/class",
+      "module": "timetable",
+      "handler": "timetable/timetable.controller.ts#classGrid",
+      "policy": "RequirePermission",
+      "permissions": [
+        "timetable.view"
+      ]
+    },
+    {
+      "legacy": "GET api/school/timetable/cover",
+      "method": "GET",
+      "path": "/v1/timetable/cover",
+      "module": "timetable",
+      "handler": "timetable/cover.controller.ts#day",
+      "policy": "RequirePermission",
+      "permissions": [
+        "timetable.view"
+      ]
+    },
+    {
+      "legacy": "PUT api/school/timetable/cover",
+      "method": "PUT",
+      "path": "/v1/timetable/cover",
+      "module": "timetable",
+      "handler": "timetable/cover.controller.ts#arrange",
+      "policy": "RequirePermission",
+      "permissions": [
+        "timetable.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/timetable/cover/clear",
+      "method": "POST",
+      "path": "/v1/timetable/cover/clear",
+      "module": "timetable",
+      "handler": "timetable/cover.controller.ts#clear",
+      "policy": "RequirePermission",
+      "permissions": [
+        "timetable.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/timetable/periods",
+      "method": "GET",
+      "path": "/v1/timetable/periods",
+      "module": "timetable",
+      "handler": "timetable/periods.controller.ts#list",
+      "policy": "RequirePermission",
+      "permissions": [
+        "timetable.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/timetable/periods",
+      "method": "POST",
+      "path": "/v1/timetable/periods",
+      "module": "timetable",
+      "handler": "timetable/periods.controller.ts#create",
+      "policy": "RequirePermission",
+      "permissions": [
+        "timetable.edit"
+      ]
+    },
+    {
+      "legacy": "DELETE api/school/timetable/periods/:id",
+      "method": "DELETE",
+      "path": "/v1/timetable/periods/{id}",
+      "module": "timetable",
+      "handler": "timetable/periods.controller.ts#remove",
+      "policy": "RequirePermission",
+      "permissions": [
+        "timetable.delete"
+      ]
+    },
+    {
+      "legacy": "PATCH api/school/timetable/periods/:id",
+      "method": "PATCH",
+      "path": "/v1/timetable/periods/{id}",
+      "module": "timetable",
+      "handler": "timetable/periods.controller.ts#update",
+      "policy": "RequirePermission",
+      "permissions": [
+        "timetable.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/timetable/periods/generate",
+      "method": "POST",
+      "path": "/v1/timetable/periods/generate",
+      "module": "timetable",
+      "handler": "timetable/periods.controller.ts#generate",
+      "policy": "RequirePermission",
+      "permissions": [
+        "timetable.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/timetable/setup",
+      "method": "GET",
+      "path": "/v1/timetable/setup",
+      "module": "timetable",
+      "handler": "timetable/timetable.controller.ts#setup",
+      "policy": "RequirePermission",
+      "permissions": [
+        "timetable.view"
+      ]
+    },
+    {
+      "legacy": "GET api/school/timetable/slot",
+      "method": "GET",
+      "path": "/v1/timetable/slot",
+      "module": "timetable",
+      "handler": "timetable/timetable.controller.ts#slot",
+      "policy": "RequirePermission",
+      "permissions": [
+        "timetable.view"
+      ]
+    },
+    {
+      "legacy": "PUT api/school/timetable/slot",
+      "method": "PUT",
+      "path": "/v1/timetable/slot",
+      "module": "timetable",
+      "handler": "timetable/timetable.controller.ts#saveSlot",
+      "policy": "RequirePermission",
+      "permissions": [
+        "timetable.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/timetable/slot/clear",
+      "method": "POST",
+      "path": "/v1/timetable/slot/clear",
+      "module": "timetable",
+      "handler": "timetable/timetable.controller.ts#clearSlot",
+      "policy": "RequirePermission",
+      "permissions": [
+        "timetable.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/timetable/subjects",
+      "method": "GET",
+      "path": "/v1/timetable/subjects",
+      "module": "timetable",
+      "handler": "timetable/subjects.controller.ts#list",
+      "policy": "RequirePermission",
+      "permissions": [
+        "timetable.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/timetable/subjects",
+      "method": "POST",
+      "path": "/v1/timetable/subjects",
+      "module": "timetable",
+      "handler": "timetable/subjects.controller.ts#create",
+      "policy": "RequirePermission",
+      "permissions": [
+        "timetable.edit"
+      ]
+    },
+    {
+      "legacy": "DELETE api/school/timetable/subjects/:id",
+      "method": "DELETE",
+      "path": "/v1/timetable/subjects/{id}",
+      "module": "timetable",
+      "handler": "timetable/subjects.controller.ts#remove",
+      "policy": "RequirePermission",
+      "permissions": [
+        "timetable.delete"
+      ]
+    },
+    {
+      "legacy": "PATCH api/school/timetable/subjects/:id",
+      "method": "PATCH",
+      "path": "/v1/timetable/subjects/{id}",
+      "module": "timetable",
+      "handler": "timetable/subjects.controller.ts#update",
+      "policy": "RequirePermission",
+      "permissions": [
+        "timetable.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/timetable/teachers",
+      "method": "GET",
+      "path": "/v1/timetable/teachers",
+      "module": "timetable",
+      "handler": "timetable/timetable.controller.ts#teachers",
+      "policy": "RequirePermission",
+      "permissions": [
+        "timetable.view"
+      ]
+    },
+    {
+      "legacy": "GET api/school/timetable/teachers/:memberId",
+      "method": "GET",
+      "path": "/v1/timetable/teachers/{memberId}",
+      "module": "timetable",
+      "handler": "timetable/timetable.controller.ts#teacherGrid",
+      "policy": "RequirePermission",
+      "permissions": [
+        "timetable.view"
+      ]
+    },
+    {
+      "legacy": "GET api/school/transport/allocations",
+      "method": "GET",
+      "path": "/v1/transport/allocations",
+      "module": "transport",
+      "handler": "transport/transport.controller.ts#allocations",
+      "policy": "RequirePermission",
+      "permissions": [
+        "transport.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/transport/allocations",
+      "method": "POST",
+      "path": "/v1/transport/allocations",
+      "module": "transport",
+      "handler": "transport/transport.controller.ts#attach",
+      "policy": "RequirePermission",
+      "permissions": [
+        "transport.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/transport/allocations/:id/detach",
+      "method": "POST",
+      "path": "/v1/transport/allocations/{id}/detach",
+      "module": "transport",
+      "handler": "transport/transport.controller.ts#detach",
+      "policy": "RequirePermission",
+      "permissions": [
+        "transport.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/transport/routes",
+      "method": "GET",
+      "path": "/v1/transport/routes",
+      "module": "transport",
+      "handler": "transport/transport.controller.ts#routes",
+      "policy": "RequirePermission",
+      "permissions": [
+        "transport.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/transport/routes",
+      "method": "POST",
+      "path": "/v1/transport/routes",
+      "module": "transport",
+      "handler": "transport/transport.controller.ts#addRoute",
+      "policy": "RequirePermission",
+      "permissions": [
+        "transport.edit"
+      ]
+    },
+    {
+      "legacy": "PATCH api/school/transport/routes/:id",
+      "method": "PATCH",
+      "path": "/v1/transport/routes/{id}",
+      "module": "transport",
+      "handler": "transport/transport.controller.ts#changeRoute",
+      "policy": "RequirePermission",
+      "permissions": [
+        "transport.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/transport/routes/:id/roster",
+      "method": "GET",
+      "path": "/v1/transport/routes/{id}/roster",
+      "module": "transport",
+      "handler": "transport/transport.controller.ts#roster",
+      "policy": "RequirePermission",
+      "permissions": [
+        "transport.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/transport/routes/:id/roster",
+      "method": "POST",
+      "path": "/v1/transport/routes/{id}/roster",
+      "module": "transport",
+      "handler": "transport/transport.controller.ts#mark",
+      "policy": "RequirePermission",
+      "permissions": [
+        "transport.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/transport/routes/delete",
+      "method": "POST",
+      "path": "/v1/transport/routes/delete",
+      "module": "transport",
+      "handler": "transport/transport.controller.ts#deleteRoute",
+      "policy": "RequirePermission",
+      "permissions": [
+        "transport.delete"
+      ]
+    },
+    {
+      "legacy": "GET api/school/transport/vehicles",
+      "method": "GET",
+      "path": "/v1/transport/vehicles",
+      "module": "transport",
+      "handler": "transport/transport.controller.ts#vehicles",
+      "policy": "RequirePermission",
+      "permissions": [
+        "transport.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/transport/vehicles",
+      "method": "POST",
+      "path": "/v1/transport/vehicles",
+      "module": "transport",
+      "handler": "transport/transport.controller.ts#addVehicle",
+      "policy": "RequirePermission",
+      "permissions": [
+        "transport.edit"
+      ]
+    },
+    {
+      "legacy": "PATCH api/school/transport/vehicles/:id",
+      "method": "PATCH",
+      "path": "/v1/transport/vehicles/{id}",
+      "module": "transport",
+      "handler": "transport/transport.controller.ts#changeVehicle",
+      "policy": "RequirePermission",
+      "permissions": [
+        "transport.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/transport/vehicles/delete",
+      "method": "POST",
+      "path": "/v1/transport/vehicles/delete",
+      "module": "transport",
+      "handler": "transport/transport.controller.ts#deleteVehicle",
+      "policy": "RequirePermission",
+      "permissions": [
+        "transport.delete"
+      ]
+    },
+    {
+      "legacy": "PUT api/school/wallets/:studentId/limit",
+      "method": "PUT",
+      "path": "/v1/wallets/{studentId}/limit",
+      "module": "canteen",
+      "handler": "canteen/wallets.controller.ts#limit",
+      "policy": "RequirePermission",
+      "permissions": [
+        "wallets.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/wallets/adjustments",
+      "method": "POST",
+      "path": "/v1/wallets/adjustments",
+      "module": "canteen",
+      "handler": "canteen/wallets.controller.ts#adjust",
+      "policy": "RequirePermission",
+      "permissions": [
+        "wallets.edit"
+      ]
+    },
+    {
+      "legacy": "POST api/school/wallets/enrolments/:id/cancel",
+      "method": "POST",
+      "path": "/v1/wallets/enrolments/{id}/cancel",
+      "module": "canteen",
+      "handler": "canteen/wallets.controller.ts#cancelPlan",
+      "policy": "RequirePermission",
+      "permissions": [
+        "wallets.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/wallets/log",
+      "method": "GET",
+      "path": "/v1/wallets/log",
+      "module": "canteen",
+      "handler": "canteen/wallets.controller.ts#log",
+      "policy": "RequirePermission",
+      "permissions": [
+        "wallets.view"
+      ]
+    },
+    {
+      "legacy": "POST api/school/wallets/orders/:id/refund",
+      "method": "POST",
+      "path": "/v1/wallets/orders/{id}/refund",
+      "module": "canteen",
+      "handler": "canteen/wallets.controller.ts#refund",
+      "policy": "RequirePermission",
+      "permissions": [
+        "wallets.edit"
+      ]
+    },
+    {
+      "legacy": "GET api/school/wallets/reconciliation",
+      "method": "GET",
+      "path": "/v1/wallets/reconciliation",
+      "module": "canteen",
+      "handler": "canteen/wallets.controller.ts#reconciliation",
+      "policy": "RequirePermission",
+      "permissions": [
+        "wallets.view"
+      ]
+    },
+    {
+      "legacy": "GET api/school/workflows/cases",
+      "method": "GET",
+      "path": "/v1/workflows/cases",
+      "module": "workflows",
+      "handler": "workflows/workflows-admin.controller.ts#cases_",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.workspace"
+      ]
+    },
+    {
+      "legacy": "POST api/school/workflows/cases/:id/reassign",
+      "method": "POST",
+      "path": "/v1/workflows/cases/{id}/reassign",
+      "module": "workflows",
+      "handler": "workflows/workflows-admin.controller.ts#reassign",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.workspace"
+      ]
+    },
+    {
+      "legacy": "POST api/school/workflows/cases/:id/retry",
+      "method": "POST",
+      "path": "/v1/workflows/cases/{id}/retry",
+      "module": "workflows",
+      "handler": "workflows/workflows-admin.controller.ts#retry",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.workspace"
+      ]
+    },
+    {
+      "legacy": "GET api/school/workflows/flows",
+      "method": "GET",
+      "path": "/v1/workflows/flows",
+      "module": "workflows",
+      "handler": "workflows/workflows-admin.controller.ts#list",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.workspace"
+      ]
+    },
+    {
+      "legacy": "POST api/school/workflows/flows",
+      "method": "POST",
+      "path": "/v1/workflows/flows",
+      "module": "workflows",
+      "handler": "workflows/workflows-admin.controller.ts#create",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.workspace"
+      ]
+    },
+    {
+      "legacy": "DELETE api/school/workflows/flows/:id",
+      "method": "DELETE",
+      "path": "/v1/workflows/flows/{id}",
+      "module": "workflows",
+      "handler": "workflows/workflows-admin.controller.ts#remove",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.workspace"
+      ]
+    },
+    {
+      "legacy": "GET api/school/workflows/flows/:id",
+      "method": "GET",
+      "path": "/v1/workflows/flows/{id}",
+      "module": "workflows",
+      "handler": "workflows/workflows-admin.controller.ts#get",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.workspace"
+      ]
+    },
+    {
+      "legacy": "PUT api/school/workflows/flows/:id",
+      "method": "PUT",
+      "path": "/v1/workflows/flows/{id}",
+      "module": "workflows",
+      "handler": "workflows/workflows-admin.controller.ts#update",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.workspace"
+      ]
+    },
+    {
+      "legacy": "POST api/school/workflows/flows/:id/activate",
+      "method": "POST",
+      "path": "/v1/workflows/flows/{id}/activate",
+      "module": "workflows",
+      "handler": "workflows/workflows-admin.controller.ts#activate",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.workspace"
+      ]
+    },
+    {
+      "legacy": "POST api/school/workflows/flows/:id/pause",
+      "method": "POST",
+      "path": "/v1/workflows/flows/{id}/pause",
+      "module": "workflows",
+      "handler": "workflows/workflows-admin.controller.ts#pause",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.workspace"
+      ]
+    },
+    {
+      "legacy": "POST api/school/workflows/flows/:id/simulate",
+      "method": "POST",
+      "path": "/v1/workflows/flows/{id}/simulate",
+      "module": "workflows",
+      "handler": "workflows/workflows-admin.controller.ts#simulate",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.workspace"
+      ]
+    },
+    {
+      "legacy": "POST api/school/workflows/flows/simulate",
+      "method": "POST",
+      "path": "/v1/workflows/flows/simulate",
+      "module": "workflows",
+      "handler": "workflows/workflows-admin.controller.ts#trial",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.workspace"
+      ]
+    },
+    {
+      "legacy": "GET api/security/events",
+      "method": "GET",
+      "path": "/v1/security/events",
+      "module": "security",
+      "handler": "security/security.controller.ts#list",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.security"
+      ]
+    },
+    {
+      "legacy": "POST api/storage/upload",
+      "method": "POST",
+      "path": "/v1/storage/upload",
+      "module": "storage",
+      "handler": "storage/storage.controller.ts#upload",
+      "policy": "StaffUser",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/workspace/access",
+      "method": "GET",
+      "path": "/v1/workspace/access",
+      "module": "workspace",
+      "handler": "workspace/workspace.controller.ts#access",
+      "policy": "Member",
+      "permissions": []
+    },
+    {
+      "legacy": "GET api/workspace/invitations",
+      "method": "GET",
+      "path": "/v1/workspace/invitations",
+      "module": "workspace",
+      "handler": "workspace/workspace.controller.ts#invitations",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.members"
+      ]
+    },
+    {
+      "legacy": "POST api/workspace/invitations",
+      "method": "POST",
+      "path": "/v1/workspace/invitations",
+      "module": "workspace",
+      "handler": "workspace/workspace.controller.ts#invite",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.members"
+      ]
+    },
+    {
+      "legacy": "DELETE api/workspace/invitations/:id",
+      "method": "DELETE",
+      "path": "/v1/workspace/invitations/{id}",
+      "module": "workspace",
+      "handler": "workspace/workspace.controller.ts#revoke",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.members"
+      ]
+    },
+    {
+      "legacy": "POST api/workspace/invitations/:id/resend",
+      "method": "POST",
+      "path": "/v1/workspace/invitations/{id}/resend",
+      "module": "workspace",
+      "handler": "workspace/workspace.controller.ts#resend",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.members"
+      ]
+    },
+    {
+      "legacy": "GET api/workspace/members",
+      "method": "GET",
+      "path": "/v1/workspace/members",
+      "module": "workspace",
+      "handler": "workspace/workspace.controller.ts#members",
+      "policy": "Staff",
+      "permissions": []
+    },
+    {
+      "legacy": "DELETE api/workspace/members/:id",
+      "method": "DELETE",
+      "path": "/v1/workspace/members/{id}",
+      "module": "workspace",
+      "handler": "workspace/workspace.controller.ts#remove",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.members"
+      ]
+    },
+    {
+      "legacy": "GET api/workspace/members/:id",
+      "method": "GET",
+      "path": "/v1/workspace/members/{id}",
+      "module": "workspace",
+      "handler": "workspace/workspace.controller.ts#member",
+      "policy": "Staff",
+      "permissions": []
+    },
+    {
+      "legacy": "PATCH api/workspace/members/:id",
+      "method": "PATCH",
+      "path": "/v1/workspace/members/{id}",
+      "module": "workspace",
+      "handler": "workspace/workspace.controller.ts#changeRole",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.members"
+      ]
+    },
+    {
+      "legacy": "GET api/workspace/roles",
+      "method": "GET",
+      "path": "/v1/workspace/roles",
+      "module": "workspace",
+      "handler": "workspace/workspace.controller.ts#roles",
+      "policy": "RequirePermission",
+      "permissions": [
+        "settings.members",
+        "settings.roles"
+      ]
+    },
+    {
+      "legacy": "GET api/workspaces",
+      "method": "GET",
+      "path": "/v1/workspaces",
+      "module": "workspace",
+      "handler": "workspace/workspaces.controller.ts#list",
+      "policy": "SignedIn",
+      "permissions": []
+    },
+    {
+      "legacy": "POST api/workspaces",
+      "method": "POST",
+      "path": "/v1/workspaces",
+      "module": "workspace",
+      "handler": "workspace/workspaces.controller.ts#create",
+      "policy": "SignedIn",
+      "permissions": []
+    },
+    {
+      "legacy": "POST api/workspaces/:id/activate",
+      "method": "POST",
+      "path": "/v1/workspaces/{id}/activate",
+      "module": "workspace",
+      "handler": "workspace/workspaces.controller.ts#activate",
+      "policy": "SignedIn",
+      "permissions": []
+    }
+  ]
+}

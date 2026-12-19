@@ -1,0 +1,21 @@
+/*
+ * Chrome paints autofill on the field itself and forces that colour on top of
+ * any inset shadow, so the filled control can disagree with the rest of the
+ * row. Two things are needed, both documented in the browser's long-standing
+ * workaround:
+ *
+ *   1. a very long transition holds Chrome's forced background colour back, and
+ *   2. an inset shadow supplies a @ui surface colour so the field reads as
+ *      part of the control it sits in.
+ *
+ * Scoped to the web app; component appearance itself is owned by @ui.
+ */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  box-shadow: 0 0 0 1000px var(--t-background-tertiary) inset;
+  caret-color: var(--t-font-color-primary);
+  -webkit-text-fill-color: var(--t-font-color-primary);
+  transition: background-color 5000s ease-in-out 0s;
+}

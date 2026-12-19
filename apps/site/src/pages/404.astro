@@ -1,0 +1,28 @@
+---
+import Base from "@/layouts/Base.astro";
+import { GITHUB_URL, LOGIN_URL } from "@/lib/site";
+---
+
+<Base title="Page not found — Slatepencil" canonical="/404" noindex>
+  <main id="main" class="not-found" tabindex="-1">
+    <a class="not-found-brand" href="/">
+      <img src="/brand/logo-lockup-light.svg" alt="Slatepencil" width="227" height="48" />
+    </a>
+    <p class="kicker">404</p>
+    <h1>This page doesn’t exist.</h1>
+    <p class="section-lead">
+      There is only one page here — the letter about why Slatepencil is open source.
+    </p>
+    <div class="letter-actions">
+      <a class="button button-primary" href="/">
+        Read the letter
+      </a>
+      <a class="button button-secondary" href={LOGIN_URL}>
+        Sign in
+      </a>
+      <a class="text-link" href={GITHUB_URL}>
+        GitHub
+      </a>
+    </div>
+  </main>
+</Base>

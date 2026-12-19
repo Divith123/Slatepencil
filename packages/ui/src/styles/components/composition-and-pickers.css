@@ -1,0 +1,1085 @@
+@layer base, ui;
+@layer ui.reset, ui.base, ui.tokens, ui.recipes, ui.utilities;
+@layer ui.recipes.base, ui.recipes.slots, ui.recipes.variants, ui.recipes.compound_variants;
+@layer ui.recipes.slots.base, ui.recipes.slots.variants, ui.recipes.slots.compound_variants;
+
+@layer ui.recipes.slots {
+  @layer base {
+    .slatepencil-chatComposer__box {
+      border: var(--t-border-width-default) solid var(--t-border-color-medium);
+      padding: var(--t-spacing-2);
+      border-radius: calc(var(--t-border-radius-md) + var(--t-spacing-1));
+      gap: var(--t-spacing-2);
+      min-block-size: 140px;
+      background-color: var(--t-background-transparent-lighter);
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      inline-size: 100%;
+    }
+    .slatepencil-chatComposer__box:focus-within {
+      border-color: var(--t-accent-accent9);
+      box-shadow: 0 0 0 3px var(--t-background-transparent-accent-light);
+    }
+    .slatepencil-chatComposer__editor {
+      background: transparent;
+      border: 0;
+      padding: var(--t-spacing-0);
+      flex: 1 1 0%;
+      max-block-size: 320px;
+      min-block-size: 48px;
+      -webkit-appearance: none;
+      appearance: none;
+      box-shadow: none;
+      color: var(--t-font-color-primary);
+      font-family: inherit;
+      font-size: var(--t-font-size-md);
+      font-weight: var(--t-font-weight-regular);
+      inline-size: 100%;
+      line-height: var(--t-text-line-height-body-md);
+      outline-color: currentColor;
+      outline-style: none;
+      outline-width: medium;
+      resize: none;
+      overflow-y: auto;
+    }
+    .slatepencil-chatComposer__editor::placeholder {
+      color: var(--t-font-color-light);
+      font-weight: var(--t-font-weight-regular);
+    }
+    .slatepencil-chatComposer__editor:disabled {
+      cursor: not-allowed;
+    }
+    .slatepencil-chatComposer__row {
+      align-items: center;
+      display: flex;
+      justify-content: space-between;
+      inline-size: 100%;
+    }
+    .slatepencil-chatComposer__actions {
+      gap: calc(var(--t-spacing-1) / 2);
+      align-items: center;
+      display: flex;
+    }
+    .slatepencil-chatMessage__root {
+      align-items: flex-start;
+      display: flex;
+      flex-direction: column;
+      inline-size: 100%;
+      position: relative;
+    }
+    .slatepencil-chatMessage__root[data-author="user"] {
+      align-items: flex-end;
+    }
+    .slatepencil-chatMessage__text {
+      background: transparent;
+      padding: var(--t-spacing-0);
+      border-radius: 0;
+      max-inline-size: 100%;
+      color: var(--t-font-color-primary);
+      font-family: var(--t-font-family);
+      font-size: var(--t-font-size-md);
+      font-weight: var(--t-font-weight-regular);
+      inline-size: 100%;
+      line-height: var(--t-text-line-height-body-md);
+      overflow-wrap: break-word;
+    }
+    .slatepencil-chatMessage__root[data-author="user"] .slatepencil-chatMessage__text {
+      background: var(--t-background-tertiary);
+      padding: 0 var(--t-spacing-2);
+      border-radius: var(--t-border-radius-lg);
+      font-weight: var(--t-font-weight-medium);
+      inline-size: fit-content;
+      white-space: pre-wrap;
+    }
+    .slatepencil-chatMessage__text code {
+      background: var(--t-background-tertiary);
+      padding: 1px 3px;
+      border-radius: var(--t-border-radius-sm);
+      overflow: auto;
+      max-inline-size: 100%;
+      font-family: var(--t-code-font-family);
+      font-variant-ligatures: none;
+      line-height: inherit;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+    .slatepencil-chatMessage__text pre {
+      background: var(--t-background-tertiary);
+      padding: var(--t-spacing-2);
+      border-radius: var(--t-border-radius-sm);
+      max-inline-size: 100%;
+      overflow-x: auto;
+    }
+    .slatepencil-chatMessage__text pre code {
+      background: none;
+      padding: var(--t-spacing-0);
+      border-radius: 0;
+    }
+    .slatepencil-chatMessage__text p {
+      margin-block: var(--t-spacing-1);
+      line-height: var(--t-text-line-height-body-md);
+    }
+    .slatepencil-chatMessage__root[data-author="user"] .slatepencil-chatMessage__text p {
+      margin-block: var(--t-spacing-0);
+    }
+    .slatepencil-chatMessage__text ul {
+      margin: var(--t-spacing-1) 0;
+      padding-inline-start: var(--t-spacing-4);
+      line-height: var(--t-text-line-height-body-md);
+      list-style-type: disc;
+    }
+    .slatepencil-chatMessage__text ol {
+      margin: var(--t-spacing-1) 0;
+      padding-inline-start: var(--t-spacing-4);
+      line-height: var(--t-text-line-height-body-md);
+      list-style-type: decimal;
+    }
+    .slatepencil-chatMessage__text li {
+      margin: calc(var(--t-spacing-1) / 2) 0;
+      padding-block: calc(var(--t-spacing-1) / 2);
+      line-height: var(--t-text-line-height-body-md);
+    }
+    .slatepencil-chatMessage__text blockquote {
+      margin: var(--t-spacing-2) 0;
+      border-inline-start: 3px solid var(--t-border-color-medium);
+      padding-inline-start: var(--t-spacing-2);
+      color: var(--t-font-color-secondary);
+    }
+    .slatepencil-chatMessage__pending {
+      border: var(--t-border-width-default) solid var(--t-border-color-light);
+      padding-inline: var(--t-spacing-1);
+      border-radius: var(--t-border-radius-md);
+      align-items: center;
+      display: flex;
+      inline-size: fit-content;
+      justify-content: center;
+    }
+    .slatepencil-chatMessage__pendingIcon {
+      color: var(--t-font-color-light);
+      display: flex;
+      transform: rotate(90deg);
+    }
+    .slatepencil-checkboxGroup__group {
+      gap: var(--t-spacing-3);
+      display: flex;
+      flex-wrap: wrap;
+    }
+    .slatepencil-checkbox__root {
+      --tw-checkbox-box-size: 10px;
+      --tw-checkbox-icon-size: 10px;
+      --tw-checkbox-border-width: 1px;
+      --tw-checkbox-bg: transparent;
+      --tw-checkbox-border-color: var(--t-border-color-secondary-inverted);
+      --tw-checkbox-box-radius: var(--t-border-radius-sm);
+      padding: var(--t-spacing-0);
+      border-radius: var(--t-border-radius-md);
+      gap: var(--t-spacing-2);
+      align-items: center;
+      cursor: pointer;
+      display: inline-flex;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .slatepencil-checkbox__root:focus-visible {
+      outline: var(--t-border-width-focused) solid var(--t-accent-accent9);
+      outline-offset: 1px;
+    }
+    .slatepencil-checkbox__root[data-disabled] {
+      cursor: not-allowed;
+    }
+    .slatepencil-checkbox__root[data-checked],
+    .slatepencil-checkbox__root[data-indeterminate] {
+      --tw-checkbox-bg: var(--tw-checkbox-accent);
+      --tw-checkbox-border-color: var(--tw-checkbox-accent);
+    }
+    .slatepencil-checkbox__root[data-disabled][data-checked],
+    .slatepencil-checkbox__root[data-disabled][data-indeterminate] {
+      --tw-checkbox-bg: var(--tw-checkbox-accent-disabled);
+      --tw-checkbox-border-color: var(--tw-checkbox-accent-disabled);
+    }
+    .slatepencil-checkbox__root[data-disabled]:where(:not([data-checked])) {
+      --tw-checkbox-border-color: var(--t-border-color-strong);
+    }
+    .slatepencil-checkbox__solid,
+    .slatepencil-checkbox__outline {
+      --tw-checkbox-border-color: var(--t-border-color-secondary-inverted);
+    }
+    .slatepencil-checkbox__soft {
+      --tw-checkbox-border-color: var(--t-border-color-medium);
+      --tw-checkbox-border-width: 1.43px;
+    }
+    .slatepencil-checkbox__sm {
+      --tw-checkbox-box-size: 10px;
+      --tw-checkbox-icon-size: 10px;
+    }
+    .slatepencil-checkbox__md {
+      --tw-checkbox-box-size: 16px;
+      --tw-checkbox-icon-size: 16px;
+      --tw-checkbox-border-width: 1.43px;
+    }
+    .slatepencil-checkbox__square {
+      --tw-checkbox-box-radius: var(--t-border-radius-sm);
+      border-radius: var(--t-border-radius-md);
+    }
+    .slatepencil-checkbox__round {
+      --tw-checkbox-box-radius: var(--t-border-radius-rounded);
+      border-radius: var(--t-border-radius-rounded);
+      corner-shape: round;
+    }
+    .slatepencil-checkbox__accent {
+      --tw-checkbox-accent: var(--t-accent-accent9);
+      --tw-checkbox-accent-disabled: var(--t-accent-accent7);
+      --tw-checkbox-accent-hover: var(--t-background-transparent-accent);
+    }
+    .slatepencil-checkbox__success {
+      --tw-checkbox-accent: var(--t-color-green);
+      --tw-checkbox-accent-disabled: var(--t-color-green7);
+      --tw-checkbox-accent-hover: var(--t-background-transparent-success);
+    }
+    .slatepencil-checkbox__warning {
+      --tw-checkbox-accent: var(--t-color-orange);
+      --tw-checkbox-accent-disabled: var(--t-color-orange7);
+      --tw-checkbox-accent-hover: var(--t-background-transparent-orange);
+    }
+    .slatepencil-checkbox__hoverable {
+      padding: 5px;
+    }
+    .slatepencil-checkbox__hoverable.slatepencil-checkbox__md {
+      padding: var(--t-spacing-1_5);
+    }
+    .slatepencil-checkbox__hoverable[data-disabled]:hover {
+      background-color: transparent;
+    }
+    .slatepencil-checkbox__box {
+      padding: var(--t-spacing-0);
+      align-items: center;
+      block-size: var(--tw-checkbox-box-size);
+      display: inline-flex;
+      inline-size: var(--tw-checkbox-box-size);
+      justify-content: center;
+      position: relative;
+    }
+    .slatepencil-checkbox__box::before {
+      background: var(--tw-checkbox-bg);
+      border-color: var(--tw-checkbox-border-color);
+      border-radius: var(--tw-checkbox-box-radius);
+      border-style: solid;
+      border-width: var(--tw-checkbox-border-width);
+      inset-inline-start: var(--t-spacing-0);
+      inset-block-start: var(--t-spacing-0);
+      box-sizing: border-box;
+      content: "";
+      display: inline-block;
+      position: absolute;
+      block-size: 100%;
+      inline-size: 100%;
+    }
+    .slatepencil-checkbox__indicator {
+      block-size: var(--tw-checkbox-icon-size);
+      display: block;
+      inline-size: var(--tw-checkbox-icon-size);
+      position: relative;
+    }
+    .slatepencil-checkbox__indicator svg {
+      display: block;
+      block-size: 100%;
+      stroke: var(--t-font-color-inverted);
+      inline-size: 100%;
+    }
+    .slatepencil-checkbox__indicator[data-indeterminate] .slatepencil-checkbox__check,
+    .slatepencil-checkbox__indicator:not([data-indeterminate]) .slatepencil-checkbox__minus {
+      display: none;
+    }
+    .slatepencil-chip__chip {
+      --tw-chip-padding: var(--t-spacing-1);
+      padding: var(--t-spacing-1) var(--tw-chip-padding);
+      font: inherit;
+      background: inherit;
+      border: none;
+      gap: var(--t-spacing-1);
+      overflow: hidden;
+      border-radius: var(--t-border-radius-sm-round);
+      text-decoration: none;
+      max-inline-size: var(--tw-chip-max-width, 100%);
+      box-sizing: content-box;
+      align-items: center;
+      display: inline-flex;
+      block-size: var(--t-spacing-3);
+      -webkit-user-select: none;
+      user-select: none;
+      color: var(--t-font-color-primary);
+      corner-shape: round;
+    }
+    .slatepencil-chip__chip:focus-visible {
+      outline: var(--t-border-width-focused) solid var(--t-accent-accent9);
+      outline-offset: 1px;
+    }
+    .slatepencil-chip__chip > svg {
+      flex-shrink: 0;
+    }
+    .slatepencil-chip__chip[data-size="md"] {
+      block-size: var(--t-spacing-4);
+    }
+    .slatepencil-chip__chip[data-shape="round"] {
+      border-radius: var(--t-border-radius-pill);
+    }
+    .slatepencil-chip__chip[data-color="secondary"] {
+      color: var(--t-font-color-secondary);
+    }
+    .slatepencil-chip__chip[data-weight="medium"] {
+      font-weight: var(--t-font-weight-medium);
+    }
+    .slatepencil-chip__chip[data-variant="soft"] {
+      background: var(--t-background-transparent-light);
+    }
+    .slatepencil-chip__chip[data-variant="solid"] {
+      background: var(--t-background-transparent-medium);
+    }
+    .slatepencil-chip__chip[data-disabled] {
+      color: var(--t-font-color-light);
+      cursor: not-allowed;
+    }
+    .slatepencil-chip__chip[data-clickable]:not([data-disabled]) {
+      cursor: pointer;
+    }
+    .slatepencil-chip__chip[data-clickable]:not([data-disabled]):active {
+      background: var(--t-background-transparent-medium);
+    }
+    .slatepencil-chip__chip[data-clickable]:not([data-disabled])[data-variant="soft"]:active {
+      background: var(--t-background-transparent-strong);
+    }
+    .slatepencil-chip__chip[data-clickable]:not([data-disabled])[data-variant="solid"]:active {
+      background: var(--t-color-transparent-gray8);
+    }
+    .slatepencil-chip__content {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .slatepencil-chip__emptyLabel {
+      color: var(--t-font-color-tertiary);
+    }
+    .slatepencil-chip__endElementDivider {
+      border-inline-start: var(--t-border-width-default) solid var(--t-border-color-light);
+      align-self: stretch;
+    }
+    .slatepencil-collapsible__panel {
+      --collapsible-opacity-duration: var(--t-animation-duration-long);
+      --collapsible-size-duration: var(--t-animation-duration-long);
+      transition: opacity var(--collapsible-opacity-duration) var(--t-animation-easing-inout-bold);
+      opacity: 1;
+    }
+    .slatepencil-collapsible__panel[data-dimension="height"] {
+      transition:
+        height var(--collapsible-size-duration) var(--t-animation-easing-inout-bold),
+        opacity var(--collapsible-opacity-duration) var(--t-animation-easing-inout-bold);
+      height: var(--collapsible-panel-height);
+    }
+    .slatepencil-collapsible__panel[data-dimension="width"] {
+      transition:
+        width var(--collapsible-size-duration) var(--t-animation-easing-inout-bold),
+        opacity var(--collapsible-opacity-duration) var(--t-animation-easing-inout-bold);
+      width: var(--collapsible-panel-width);
+    }
+    .slatepencil-collapsible__panel[data-starting-style],
+    .slatepencil-collapsible__panel[data-ending-style] {
+      opacity: 0;
+    }
+    .slatepencil-collapsible__panel[data-dimension="height"][data-starting-style],
+    .slatepencil-collapsible__panel[data-dimension="height"][data-ending-style] {
+      height: 0;
+    }
+    .slatepencil-collapsible__panel[data-dimension="width"][data-starting-style],
+    .slatepencil-collapsible__panel[data-dimension="width"][data-ending-style] {
+      width: 0;
+    }
+    .slatepencil-collapsible__panel[data-duration="instant"] {
+      --collapsible-opacity-duration: var(--t-animation-duration-xxshort);
+      --collapsible-size-duration: var(--t-animation-duration-xxshort);
+    }
+    .slatepencil-collapsible__panel[data-duration="fast"] {
+      --collapsible-opacity-duration: var(--t-animation-duration-short);
+      --collapsible-size-duration: var(--t-animation-duration-short);
+    }
+    .slatepencil-collapsible__panel[data-duration="normal"] {
+      --collapsible-opacity-duration: var(--t-animation-duration-long);
+      --collapsible-size-duration: var(--t-animation-duration-long);
+    }
+    .slatepencil-collapsible__panel[data-duration="slow"] {
+      --collapsible-opacity-duration: var(--t-animation-duration-xxlong);
+      --collapsible-size-duration: var(--t-animation-duration-xxlong);
+    }
+    .slatepencil-collapsible__contained {
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .slatepencil-collapsible__contained[data-dimension="height"] {
+      width: 100%;
+    }
+    .slatepencil-colorPicker__popup {
+      inline-size: 220px;
+    }
+    .slatepencil-colorPicker__popup.slatepencil-colorPicker__popup {
+      gap: var(--t-spacing-3);
+      max-inline-size: var(--available-width);
+      display: flex;
+      flex-direction: column;
+    }
+    .slatepencil-colorPicker__title {
+      font-size: var(--t-font-size-md);
+    }
+    .slatepencil-colorPicker__swatches {
+      gap: var(--t-spacing-1);
+      display: flex;
+      flex-wrap: wrap;
+    }
+    .slatepencil-colorPicker__swatch {
+      border: var(--t-border-width-default) solid var(--t-border-color-medium);
+      padding: var(--t-spacing-0);
+      border-radius: var(--t-border-radius-sm);
+      -webkit-appearance: none;
+      appearance: none;
+      cursor: pointer;
+      block-size: var(--t-spacing-6);
+      inline-size: var(--t-spacing-6);
+    }
+    .slatepencil-colorPicker__swatch[data-selected] {
+      outline: var(--t-border-width-focused) solid var(--t-font-color-primary);
+      outline-offset: 2px;
+    }
+    .slatepencil-colorPicker__swatch:disabled {
+      cursor: not-allowed;
+      opacity: var(--t-opacity-disabled);
+    }
+    .slatepencil-colorPicker__swatch:focus-visible {
+      outline: var(--t-border-width-focused) solid var(--t-accent-accent9);
+      outline-offset: 2px;
+    }
+    .slatepencil-colorPicker__custom {
+      border-block-start: var(--t-border-width-default) solid var(--t-border-color-light);
+      gap: var(--t-spacing-3);
+      padding-block-start: var(--t-spacing-3);
+      display: flex;
+      flex-direction: column;
+    }
+    .slatepencil-colorPicker__area {
+      background:
+        linear-gradient(to top, black, transparent),
+        linear-gradient(to right, white, hsl(calc(var(--tw-color-picker-hue) * 1deg) 100% 50%));
+      border-radius: var(--t-border-radius-sm);
+      block-size: 120px;
+      cursor: crosshair;
+      position: relative;
+      touch-action: none;
+    }
+    .slatepencil-colorPicker__area:focus-visible {
+      outline: var(--t-border-width-focused) solid var(--t-accent-accent9);
+      outline-offset: 2px;
+    }
+    .slatepencil-colorPicker__area[aria-disabled="true"] {
+      cursor: not-allowed;
+      opacity: var(--t-opacity-disabled);
+    }
+    .slatepencil-colorPicker__hue {
+      background: linear-gradient(
+        to right,
+        hsl(0 100% 50%),
+        hsl(60 100% 50%),
+        hsl(120 100% 50%),
+        hsl(180 100% 50%),
+        hsl(240 100% 50%),
+        hsl(300 100% 50%),
+        hsl(360 100% 50%)
+      );
+      border-radius: var(--t-border-radius-pill);
+      block-size: var(--t-spacing-3);
+      cursor: pointer;
+      position: relative;
+      touch-action: none;
+    }
+    .slatepencil-colorPicker__hue:focus-visible {
+      outline: var(--t-border-width-focused) solid var(--t-accent-accent9);
+      outline-offset: 2px;
+    }
+    .slatepencil-colorPicker__hue[aria-disabled="true"] {
+      cursor: not-allowed;
+      opacity: var(--t-opacity-disabled);
+    }
+    .slatepencil-colorPicker__areaThumb {
+      border: var(--t-border-width-selected) solid white;
+      border-radius: 50%;
+      box-shadow: 0 0 0 1px rgb(0 0 0 / 0.3);
+      box-sizing: border-box;
+      block-size: var(--t-spacing-3);
+      inline-size: var(--t-spacing-3);
+      pointer-events: none;
+      position: absolute;
+      transform: translate(-50%, -50%);
+    }
+    .slatepencil-colorPicker__area:dir(rtl) .slatepencil-colorPicker__areaThumb {
+      transform: translate(50%, -50%);
+    }
+    .slatepencil-colorPicker__hueThumb {
+      border: var(--t-border-width-selected) solid white;
+      border-radius: 50%;
+      inset-block-start: 50%;
+      box-shadow: 0 0 0 1px rgb(0 0 0 / 0.3);
+      box-sizing: border-box;
+      block-size: var(--t-spacing-3);
+      inline-size: var(--t-spacing-3);
+      pointer-events: none;
+      position: absolute;
+      transform: translate(-50%, -50%);
+    }
+    .slatepencil-colorPicker__hue:dir(rtl) .slatepencil-colorPicker__hueThumb {
+      transform: translate(50%, -50%);
+    }
+    .slatepencil-colorPicker__hexRow {
+      gap: var(--t-spacing-2);
+      align-items: center;
+      display: flex;
+    }
+    .slatepencil-colorPicker__preview {
+      border: var(--t-border-width-default) solid var(--t-border-color-medium);
+      border-radius: var(--t-border-radius-sm);
+      block-size: var(--t-spacing-6);
+      flex-shrink: 0;
+      inline-size: var(--t-spacing-6);
+    }
+    .slatepencil-colorSample__root {
+      border: var(--t-border-width-default) solid var(--color-sample-border-color);
+      border-radius: var(--t-border-radius-pill);
+      box-sizing: content-box;
+      display: block;
+      flex-shrink: 0;
+      corner-shape: round;
+      background-color: var(--color-sample-color);
+      width: var(--t-spacing-3);
+      height: var(--t-spacing-4);
+    }
+    .slatepencil-colorSample__circle {
+      border-radius: 50%;
+      corner-shape: round;
+      width: var(--t-spacing-4);
+    }
+    .slatepencil-commandBlock__container {
+      border: var(--t-border-width-default) solid var(--t-border-color-medium);
+      background: var(--t-background-secondary);
+      padding: var(--t-spacing-3);
+      border-radius: var(--t-border-radius-sm);
+      gap: var(--t-spacing-3);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .slatepencil-commandBlock__commandContain {
+      font-family: var(--t-code-font-family);
+      font-variant-ligatures: none;
+    }
+    .slatepencil-commandBlock__buttonContainer {
+      display: flex;
+    }
+    .slatepencil-commandBlock__lineStartSpan {
+      color: var(--t-code-text-orange);
+    }
+    .slatepencil-commandBlock__lineSpan {
+      color: var(--t-code-text-green);
+    }
+    .slatepencil-commandPalette__popup {
+      block-size: min(440px, 100%);
+    }
+    .slatepencil-commandPalette__popup.slatepencil-commandPalette__popup {
+      padding: var(--t-spacing-0);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .slatepencil-commandPalette__title {
+      overflow: hidden;
+      block-size: 1px;
+      -webkit-clip-path: inset(50%);
+      clip-path: inset(50%);
+      inline-size: 1px;
+      position: absolute;
+      white-space: nowrap;
+    }
+    .slatepencil-commandPalette__title.slatepencil-commandPalette__title {
+      margin: -1px;
+    }
+    .slatepencil-commandPalette__search {
+      padding-inline: var(--t-spacing-4);
+      border-block-end: var(--t-border-width-default) solid var(--t-border-color-medium);
+      gap: var(--t-spacing-3);
+      align-items: center;
+      block-size: calc(var(--t-spacing-6) * 2);
+      box-sizing: border-box;
+      display: flex;
+      flex-shrink: 0;
+    }
+    .slatepencil-commandPalette__search:focus-within {
+      border-block-end-color: var(--t-accent-accent9);
+    }
+    .slatepencil-commandPalette__searchIcon {
+      block-size: calc(var(--t-icon-size-md) * 1px);
+      color: var(--t-font-color-tertiary);
+      flex-shrink: 0;
+      inline-size: calc(var(--t-icon-size-md) * 1px);
+    }
+    .slatepencil-commandPalette__search:focus-within .slatepencil-commandPalette__searchIcon {
+      color: var(--t-font-color-secondary);
+    }
+    .slatepencil-commandPalette__input {
+      background: transparent;
+      border: 0;
+      padding: var(--t-spacing-0);
+      flex: 1 1 0%;
+      outline: 0;
+      min-inline-size: 0;
+      -webkit-appearance: none;
+      appearance: none;
+      color: var(--t-font-color-primary);
+      font-family: var(--t-font-family);
+      font-size: var(--t-font-size-lg);
+      line-height: var(--t-text-line-height-solid);
+    }
+    .slatepencil-commandPalette__input::placeholder {
+      color: var(--t-font-color-light);
+    }
+    .slatepencil-commandPalette__list {
+      padding: var(--t-spacing-2);
+      flex: 1 1 0%;
+      min-block-size: 0;
+      box-sizing: border-box;
+      overflow-y: auto;
+    }
+    .slatepencil-commandPalette__group + .slatepencil-commandPalette__group {
+      margin-block-start: var(--t-spacing-2);
+    }
+    .slatepencil-commandPalette__groupLabel {
+      padding: var(--t-spacing-1) var(--t-spacing-2);
+      color: var(--t-font-color-light);
+      font-family: var(--t-font-family);
+      font-size: var(--t-font-size-xs);
+      font-weight: var(--t-font-weight-semi-bold);
+    }
+    .slatepencil-commandPalette__empty {
+      margin: var(--t-spacing-0);
+      padding: var(--t-spacing-6);
+      color: var(--t-font-color-tertiary);
+      font-family: var(--t-font-family);
+      font-size: var(--t-font-size-md);
+      text-align: center;
+    }
+    .slatepencil-commandPalette__footer {
+      padding-inline: var(--t-spacing-4);
+      border-block-start: var(--t-border-width-default) solid var(--t-border-color-medium);
+      padding-block: var(--t-spacing-2);
+      gap: var(--t-spacing-4);
+      align-items: center;
+      box-sizing: border-box;
+      display: flex;
+      flex-shrink: 0;
+      justify-content: space-between;
+    }
+    .slatepencil-commandPalette__hints {
+      gap: var(--t-spacing-4);
+      align-items: center;
+      display: flex;
+    }
+    .slatepencil-commandPalette__hint {
+      gap: var(--t-spacing-2);
+      align-items: center;
+      color: var(--t-font-color-light);
+      display: flex;
+      font-size: var(--t-font-size-xs);
+    }
+    .slatepencil-countrySelect__root {
+      min-inline-size: 0;
+      inline-size: 100%;
+    }
+    .slatepencil-countrySelect__label {
+      margin-block-end: var(--t-spacing-1);
+      color: var(--t-font-color-light);
+      display: block;
+      font-size: var(--t-font-size-xs);
+      font-weight: var(--t-font-weight-semi-bold);
+    }
+    .slatepencil-countrySelect__flag {
+      flex: none;
+      align-items: center;
+      display: inline-flex;
+      justify-content: center;
+      inline-size: calc(var(--t-icon-size-md) * 1px);
+      block-size: calc(var(--t-icon-size-md) * 1px);
+    }
+    .slatepencil-countrySelect__flag > svg {
+      max-inline-size: 100%;
+      max-block-size: 100%;
+    }
+    .slatepencil-coverCard__root {
+      background: var(--t-background-secondary);
+      border: var(--t-border-width-default) solid var(--t-border-color-medium);
+      border-radius: var(--t-border-radius-md);
+      overflow: hidden;
+      box-sizing: border-box;
+      inline-size: 100%;
+      position: relative;
+    }
+    .slatepencil-coverCard__image {
+      inset: var(--t-spacing-0);
+      block-size: 100%;
+      display: block;
+      inline-size: 100%;
+      object-fit: cover;
+      object-position: center top;
+      position: absolute;
+    }
+    .slatepencil-currencyPicker__trigger {
+      background: transparent;
+      border: 0;
+      border-inline-end: var(--t-border-width-default) solid var(--t-border-color-medium);
+      padding-inline: var(--t-spacing-2);
+      padding-block: var(--t-spacing-0);
+      border-radius: 0;
+      gap: var(--t-spacing-1);
+      align-items: center;
+      -webkit-appearance: none;
+      appearance: none;
+      box-sizing: border-box;
+      color: var(--t-font-color-tertiary);
+      cursor: pointer;
+      display: inline-flex;
+      flex-shrink: 0;
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: var(--t-font-weight-medium);
+      block-size: 32px;
+      justify-content: center;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    .slatepencil-currencyPicker__trigger:hover:not([data-disabled]) {
+      background: var(--t-background-transparent-light);
+    }
+    .slatepencil-currencyPicker__trigger:focus-visible {
+      outline: var(--t-border-width-focused) solid var(--t-accent-accent9);
+      outline-offset: -2px;
+    }
+    .slatepencil-currencyPicker__trigger[data-disabled] {
+      cursor: not-allowed;
+      opacity: var(--t-opacity-disabled);
+    }
+    .slatepencil-currencyPicker__chevron {
+      block-size: calc(var(--t-icon-size-sm) * 1px);
+      inline-size: calc(var(--t-icon-size-sm) * 1px);
+    }
+    .slatepencil-currencyPicker__options {
+      min-inline-size: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .slatepencil-currencyPicker__emptyStatus:empty {
+      padding: var(--t-spacing-0);
+    }
+    .slatepencil-currencyPicker__emptyStatus:not(:empty) {
+      margin: var(--t-spacing-1);
+    }
+    .slatepencil-datePicker__root {
+      min-inline-size: 0;
+      display: block;
+      inline-size: 100%;
+    }
+    .slatepencil-datePicker__field {
+      position: relative;
+    }
+    .slatepencil-datePicker__trigger {
+      cursor: pointer;
+    }
+    .slatepencil-datePicker__trigger.slatepencil-datePicker__trigger {
+      padding-inline-end: calc(var(--t-spacing-6) + var(--t-spacing-1));
+    }
+    .slatepencil-datePicker__leadIcon {
+      inset-inline-end: var(--t-spacing-2);
+      inset-block-start: 50%;
+      color: var(--t-font-color-tertiary);
+      display: inline-flex;
+      pointer-events: none;
+      position: absolute;
+      translate: 0 -50%;
+    }
+    .slatepencil-datePicker__popup {
+      inline-size: 280px;
+    }
+    .slatepencil-datePicker__popup.slatepencil-datePicker__popup {
+      padding: var(--t-spacing-0);
+    }
+    .slatepencil-datePicker__container {
+      inline-size: 280px;
+    }
+    .slatepencil-datePicker__container .react-datepicker {
+      background: transparent;
+      border: none;
+      border-color: var(--t-border-color-light);
+      display: block;
+      font-family: var(--t-font-family);
+      font-size: var(--t-font-size-md);
+      font-weight: var(--t-font-weight-regular);
+    }
+    .slatepencil-datePicker__container .react-datepicker-popper {
+      inset: auto !important;
+      padding: var(--t-spacing-0) !important;
+      position: relative !important;
+      transform: none !important;
+    }
+    .slatepencil-datePicker__container .react-datepicker__triangle {
+      display: none;
+    }
+    .slatepencil-datePicker__container .react-datepicker__triangle::after {
+      display: none;
+    }
+    .slatepencil-datePicker__container .react-datepicker__triangle::before {
+      display: none;
+    }
+    .slatepencil-datePicker__container .react-datepicker-wrapper {
+      display: none;
+    }
+    .slatepencil-datePicker__container .react-datepicker__header {
+      background: transparent;
+      border: none;
+      padding: var(--t-spacing-0);
+    }
+    .slatepencil-datePicker__container
+      .react-datepicker__input-time-container
+      .react-datepicker-time__input-container
+      .react-datepicker-time__input {
+      outline-color: currentColor;
+      outline-style: none;
+      outline-width: medium;
+    }
+    .slatepencil-datePicker__container .react-datepicker__header__dropdown {
+      color: var(--t-font-color-primary);
+      display: flex;
+      margin-bottom: var(--t-spacing-10);
+      margin-left: var(--t-spacing-1);
+    }
+    .slatepencil-datePicker__container .react-datepicker__month-container {
+      float: none;
+    }
+    .slatepencil-datePicker__container .react-datepicker__month {
+      margin: var(--t-spacing-0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .slatepencil-datePicker__container .react-datepicker__current-month {
+      display: none;
+    }
+    .slatepencil-datePicker__container .react-datepicker__day-name {
+      margin: var(--t-spacing-0_5);
+      color: var(--t-font-color-secondary);
+      line-height: 40px;
+      height: 40px;
+      width: 34px;
+    }
+    .slatepencil-datePicker__container .react-datepicker__day {
+      margin: var(--t-spacing-0_5);
+      color: var(--t-font-color-primary);
+      line-height: 34px;
+      height: 34px;
+      width: 34px;
+    }
+    .slatepencil-datePicker__container .react-datepicker__time-name {
+      color: var(--t-font-color-primary);
+    }
+    .slatepencil-datePicker__container .react-datepicker__day:hover,
+    .slatepencil-datePicker__container .react-datepicker__day--outside-month {
+      color: var(--t-font-color-tertiary);
+    }
+    .slatepencil-datePicker__container .react-datepicker__day--keyboard-selected {
+      background-color: inherit;
+    }
+    .slatepencil-datePicker__container .react-datepicker__day--selected,
+    .slatepencil-datePicker__container .react-datepicker__day--in-range,
+    .slatepencil-datePicker__container .react-datepicker__day--range-start,
+    .slatepencil-datePicker__container .react-datepicker__day--range-end {
+      background-color: var(--t-accent-solid);
+      color: var(--t-background-primary);
+    }
+    .slatepencil-datePicker__container .react-datepicker__day--selected.react-datepicker__day:hover,
+    .slatepencil-datePicker__container .react-datepicker__day--in-range.react-datepicker__day:hover,
+    .slatepencil-datePicker__container
+      .react-datepicker__day--range-start.react-datepicker__day:hover,
+    .slatepencil-datePicker__container
+      .react-datepicker__day--range-end.react-datepicker__day:hover {
+      color: var(--t-background-primary);
+    }
+    .slatepencil-datePicker__container .react-datepicker__navigation--previous {
+      border-radius: calc(var(--t-border-radius-md) - var(--t-spacing-1));
+      height: 34px;
+      padding-top: var(--t-spacing-1_5);
+      left: auto;
+      right: 38px;
+      top: 6px;
+    }
+    .slatepencil-datePicker__container .react-datepicker__navigation--next {
+      border-radius: calc(var(--t-border-radius-md) - var(--t-spacing-1));
+      height: 34px;
+      padding-top: var(--t-spacing-1_5);
+      right: 6px;
+      top: 6px;
+    }
+    .slatepencil-datePicker__container .react-datepicker__navigation--previous:hover,
+    .slatepencil-datePicker__container .react-datepicker__navigation--next:hover {
+      background: var(--t-background-transparent-light);
+    }
+    .slatepencil-datePicker__container .react-datepicker__navigation--previous > span {
+      margin-left: calc(-1 * var(--t-spacing-1_5));
+    }
+    .slatepencil-datePicker__container .react-datepicker__navigation--next > span {
+      margin-left: var(--t-spacing-1_5);
+    }
+    .slatepencil-datePicker__container .react-datepicker__navigation-icon::before {
+      border-color: var(--t-font-color-tertiary);
+      border-width: 1px 1px 0 0;
+      height: 7px;
+      width: 7px;
+    }
+    .slatepencil-datePicker__container .react-datepicker__navigation--years {
+      display: none;
+    }
+    .slatepencil-datePicker__clearable {
+      border-bottom: var(--t-border-width-default) solid var(--t-border-color-light);
+    }
+    .slatepencil-datePicker__clearButton {
+      background: transparent;
+      border: none;
+      font: inherit;
+      margin: var(--t-spacing-1);
+      padding: var(--t-spacing-1);
+      border-radius: calc(var(--t-border-radius-md) - var(--t-spacing-1));
+      gap: var(--t-spacing-2);
+      align-items: center;
+      box-sizing: border-box;
+      color: var(--t-font-color-secondary);
+      cursor: pointer;
+      display: flex;
+      inline-size: auto;
+      justify-content: start;
+      text-align: start;
+      height: 32px;
+    }
+    .slatepencil-datePicker__clearButton:hover {
+      background: var(--t-background-transparent-light);
+    }
+    .slatepencil-datePicker__clearButton:focus-visible {
+      outline: var(--t-border-width-focused) solid var(--t-accent-accent9);
+      outline-offset: 1px;
+    }
+    .slatepencil-datePicker__header {
+      padding: var(--t-spacing-2) var(--t-spacing-2) 0;
+      gap: var(--t-spacing-1);
+      align-items: center;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .slatepencil-datePicker__inputContainer {
+      border-bottom: var(--t-border-width-default) solid var(--t-border-color-light);
+      align-items: center;
+      display: flex;
+      inline-size: 100%;
+      border-top-left-radius: var(--t-border-radius-md);
+      border-top-right-radius: var(--t-border-radius-md);
+      height: var(--t-spacing-8);
+    }
+    .slatepencil-datePicker__inputContainer[data-variant="transparent"] {
+      border-bottom: none;
+      height: var(--t-spacing-6);
+    }
+    .slatepencil-datePicker__input {
+      background: transparent;
+      border: none;
+      font: inherit;
+      padding: var(--t-spacing-1) var(--t-spacing-2);
+      color: var(--t-font-color-primary);
+      font-size: var(--t-font-size-md);
+      font-weight: var(--t-font-weight-medium);
+      inline-size: 100%;
+      outline-color: currentColor;
+      outline-style: none;
+      outline-width: medium;
+    }
+    .slatepencil-datePicker__inputContainer[data-variant="transparent"]
+      .slatepencil-datePicker__input {
+      padding: var(--t-spacing-0);
+      font-weight: var(--t-font-weight-regular);
+    }
+    .slatepencil-datePicker__zone {
+      padding-inline: var(--t-spacing-2);
+      color: var(--t-font-color-tertiary);
+      flex-shrink: 0;
+    }
+    .slatepencil-dateTimePicker__timeRow {
+      padding: var(--t-spacing-2);
+      gap: var(--t-spacing-1);
+      align-items: center;
+      display: flex;
+      justify-content: flex-start;
+    }
+    .slatepencil-dateTimePicker__timeInput {
+      flex-grow: 1;
+    }
+    .slatepencil-dateTimePicker__rightControls {
+      gap: var(--t-spacing-1);
+      align-items: center;
+      display: flex;
+    }
+    .slatepencil-dateTimePicker__navigation {
+      gap: var(--t-spacing-1);
+      display: flex;
+    }
+    .slatepencil-dateTimePicker__separator {
+      border-bottom: var(--t-border-width-default) solid var(--t-border-color-light);
+      inline-size: 100%;
+      height: 1px;
+    }
+    .slatepencil-dateTimePicker__monthYear {
+      padding: var(--t-spacing-1);
+      gap: var(--t-spacing-1);
+      display: flex;
+      flex-direction: column;
+      inline-size: 160px;
+    }
+    .slatepencil-dateTimePicker__panel.slatepencil-dateTimePicker__panel {
+      padding: var(--t-spacing-0);
+    }
+    .slatepencil-dateTimePicker__inputContainer {
+      align-items: center;
+      display: flex;
+      inline-size: 100%;
+      border-top-left-radius: var(--t-border-radius-md);
+      border-top-right-radius: var(--t-border-radius-md);
+      height: var(--t-spacing-8);
+    }
+    .slatepencil-dateTimePicker__input {
+      background: transparent;
+      border: none;
+      font: inherit;
+      padding-inline-start: var(--t-spacing-2);
+      color: var(--t-font-color-primary);
+      font-size: var(--t-font-size-md);
+      font-weight: var(--t-font-weight-medium);
+      inline-size: 140px;
+      outline-color: currentColor;
+      outline-style: none;
+      outline-width: medium;
+    }
+    .slatepencil-dateTimePicker__zone {
+      background: transparent;
+      color: var(--t-font-color-tertiary);
+      font-size: var(--t-font-size-sm);
+      -webkit-user-select: none;
+      user-select: none;
+    }
+  }
+}

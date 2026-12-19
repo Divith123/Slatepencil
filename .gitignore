@@ -1,0 +1,58 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# Dependencies
+node_modules
+.pnp
+.pnp.js
+.visual
+
+# Local env files
+.env
+.env.*
+!.env.example
+
+# Testing
+coverage
+.vitest
+.shots
+/apps/web/test-results/
+/apps/web/playwright-report/
+
+# Turbo
+.turbo
+
+# Vercel
+.vercel
+
+# Build Outputs
+out/
+build
+dist
+*.tsbuildinfo
+
+
+# Debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Misc
+.DS_Store
+*.pem
+# Root CAs are public certificates the sign-in host reads at boot (src/database/tls.ts),
+# so they must ship with the checkout; private keys elsewhere stay ignored.
+!apps/api/auth/certs/*.pem
+
+# Cloned upstream source used only as a read-only design reference.
+/reference/
+
+packages/ui/dist
+/apps/api/target
+/apps/desktop/src-tauri/target/
+/apps/desktop/src-tauri/gen/
+/apps/api/pgo-data
+/apps/api/coverage-rust
+/apps/api/parity/legacy
+.astro/
+apps/site/dist/
+apps/web/dist/

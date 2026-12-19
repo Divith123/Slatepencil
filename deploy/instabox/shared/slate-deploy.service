@@ -1,0 +1,13 @@
+[Unit]
+Description=Slatepencil: deploy the newest commit, if there is one
+After=network-online.target docker.service
+Wants=network-online.target docker.service
+
+[Service]
+Type=oneshot
+User=@USER@
+# The launcher lives outside the checkout, so it survives the checkout moving to a new commit.
+ExecStart=/bin/bash @ROOT@/launch.sh
+# A cold Rust or web build can take a while; a stuck one is ended.
+TimeoutStartSec=2400
+Nice=5

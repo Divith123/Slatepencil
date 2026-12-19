@@ -1,0 +1,80 @@
+[package]
+name = "domain-institution"
+version = "0.1.0"
+description = "Institution kinds, vocabulary, registration, terms, profile and record-change rules."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+regex.workspace = true
+hex.workspace = true
+scrypt.workspace = true
+subtle.workspace = true
+sha2.workspace = true
+unicode-normalization.workspace = true
+domain-core.workspace = true
+
+[dev-dependencies]
+time.workspace = true
+proptest.workspace = true
+parity-kit.workspace = true
+
+[[test]]
+name = "laws_admissions"
+path = "tests/admissions/laws.rs"
+
+[[test]]
+name = "parity_admissions"
+path = "tests/admissions/parity.rs"
+
+[[test]]
+name = "laws_events"
+path = "tests/engage/events.rs"
+
+[[test]]
+name = "parity_certificates"
+path = "tests/documents/certificates.rs"
+
+[[test]]
+name = "parity_exports"
+path = "tests/documents/exports.rs"
+
+[[test]]
+name = "parity_files"
+path = "tests/documents/files.rs"
+
+[[test]]
+name = "parity_messages"
+path = "tests/comms/messages.rs"
+
+[[test]]
+name = "parity_notices"
+path = "tests/comms/notices.rs"
+
+[[test]]
+name = "parity_password"
+path = "tests/accounts/password.rs"
+
+[[test]]
+name = "parity_portal"
+path = "tests/comms/portal.rs"
+
+[[test]]
+name = "parity_profile"
+path = "tests/accounts/profile.rs"
+
+[[test]]
+name = "parity_vocabulary"
+path = "tests/parity_vocabulary.rs"
+
+[[test]]
+name = "parity_workspace"
+path = "tests/accounts/workspace.rs"

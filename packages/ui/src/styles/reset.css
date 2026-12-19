@@ -1,0 +1,66 @@
+/* Application, reset, component, and utility styles share this cascade order. */
+@layer base, ui;
+@layer ui.reset, ui.base, ui.tokens;
+@layer ui.recipes, ui.utilities;
+@layer ui.recipes.base, ui.recipes.slots, ui.recipes.variants, ui.recipes.compound_variants;
+@layer ui.recipes.slots.base, ui.recipes.slots.variants, ui.recipes.slots.compound_variants;
+
+/* The element reset sits in a sub-layer of `ui.reset`, so the package's own reset below beats it. */
+@import "./preflight.css";
+@import "driver.js/dist/driver.css" layer(ui.reset);
+
+/* DatePicker styles follow the vendor rules in the same layer, so they win ties
+   while higher-specificity vendor selectors keep precedence. */
+@import "../components/pickers/DatePicker/internal/DatePicker.vendor.css";
+@import "./keyframes.css";
+@import "./components/typography-and-tours.css";
+@import "./components/display-and-actions.css";
+@import "./components/composition-and-pickers.css";
+@import "./components/dialogs-and-fields.css";
+@import "./components/lists-and-navigation.css";
+@import "./components/page-and-selection.css";
+@import "./components/panels-and-tables.css";
+@import "./components/states.css";
+
+@layer ui.reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  button {
+    margin: 0;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+
+  /* The typeface and the type scale are theme tokens; the package applies them
+     document-wide so no app stylesheet ever declares a font-family. The root keeps
+     the browser's own size, so `--t-font-size-*` (rem) follow the reader's text
+     setting; the body sets the default text role. */
+  html {
+    font-family: var(--t-font-family);
+  }
+
+  body {
+    font-size: var(--t-font-size-md);
+    line-height: var(--t-text-line-height-body-md);
+  }
+
+  /* Scrollbars are thin: a thumb in the medium border colour on a transparent
+     track, so the browser's own grey gutter never paints. `scrollbar-width` does not inherit,
+     hence the universal selector. The webkit rule gives the same rounded thumb in browsers
+     that ignore the standard properties. */
+  * {
+    scrollbar-color: var(--t-border-color-medium) transparent;
+    scrollbar-width: thin;
+  }
+  *::-webkit-scrollbar-thumb {
+    border-radius: var(--t-border-radius-md);
+  }
+}

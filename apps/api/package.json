@@ -1,0 +1,27 @@
+{
+  "name": "api",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "The Rust backend: one Cargo workspace (crates/, services/), its generated OpenAPI contract and its parity fixtures. The scripts here are the only entry points; the root package.json does not repeat them.",
+  "scripts": {
+    "dev": "node --env-file-if-exists=../../.env scripts/dev.mjs",
+    "check": "node scripts/check-test-registry.mjs && cargo fmt --all -- --check && cargo clippy --workspace --all-targets --all-features --locked -- -D warnings && RUSTDOCFLAGS=\"-D warnings\" cargo doc --workspace --no-deps --locked --all-features",
+    "test": "cargo nextest run --workspace --all-features --locked --no-fail-fast && cargo test --workspace --all-features --locked --doc",
+    "audit": "cargo audit && cargo deny check",
+    "openapi": "cargo run --locked -q -p api --bin openapi > services/api/openapi.json",
+    "routes": "node scripts/check-route-parity.mjs",
+    "parity:gen": "for f in academic admissions admissions-filter attendance auth-cookie authz bench-kernel bulk-rows calendar campus canteen cards-rules certificates classes curriculum exams finance-accounting finance-fees finance-scholarships forms gate homework hostel http loose mail messages money names notices operations password payroll platform-rules portal profile questions requests staff text timetable transport vocabulary workspace-rules; do tsx parity/gen/$f.ts || exit 1; done && (cd parity/legacy && tsx ../gen/academic-dto.ts && tsx ../gen/academic-rollover.ts && tsx ../gen/accounting-dto.ts && tsx ../gen/admissions-dto.ts && tsx ../gen/ai-dto.ts && tsx ../gen/attendance-dto.ts && tsx ../gen/canteen-dto.ts && tsx ../gen/cards-dto.ts && tsx ../gen/certificates-dto.ts && tsx ../gen/curriculum-dto.ts && tsx ../gen/data-records.ts && tsx ../gen/data-records-dto.ts && tsx ../gen/email-dto.ts && tsx ../gen/exams-dto.ts && tsx ../gen/fees-dto.ts && tsx ../gen/forms-dto.ts && tsx ../gen/gate-dto.ts && tsx ../gen/homework-dto.ts && tsx ../gen/hostel-dto.ts && tsx ../gen/ledger-dto.ts && tsx ../gen/library-dto.ts && tsx ../gen/messages-dto.ts && tsx ../gen/notices-dto.ts && tsx ../gen/payroll-dto.ts && tsx ../gen/platform-dto.ts && tsx ../gen/portal-dto.ts && tsx ../gen/profile-dto.ts && tsx ../gen/questions-dto.ts && tsx ../gen/records-dto.ts && tsx ../gen/records-fields.ts && tsx ../gen/report-cards-dto.ts && tsx ../gen/requests-dto.ts && tsx ../gen/rollover-dto.ts && tsx ../gen/scholarships-dto.ts && tsx ../gen/staff-dto.ts && tsx ../gen/storage-dto.ts && tsx ../gen/timetable-dto.ts && tsx ../gen/transport-dto.ts && tsx ../gen/workspace-dto.ts && node --import ../gen/node-ts.mjs ../gen/institution-files.ts)",
+    "parity:data": "tsx parity/gen/authz-data.ts && tsx parity/gen/collation-data.ts && tsx parity/gen/mail-data.ts && tsx parity/gen/vocabulary-data.ts",
+    "lint": "eslint scripts parity --max-warnings 0",
+    "reference:update": "node scripts/update-reference.mjs"
+  },
+  "devDependencies": {
+    "@countrystatecity/countries": "3.0.1",
+    "@countrystatecity/currencies": "2.0.2",
+    "@countrystatecity/phonecodes": "1.0.4",
+    "@countrystatecity/postalcodes": "2.0.0",
+    "@countrystatecity/translations": "1.0.7",
+    "tsx": "4.23.15"
+  }
+}

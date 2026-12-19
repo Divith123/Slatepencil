@@ -1,0 +1,32 @@
+# Slatepencil
+
+> Slatepencil is an independent, open-source school management software project created by Divith Selvam and released under the MIT License. Commercial use, self-hosting, modification and redistribution are allowed.
+
+Site: https://www.slatepencil.byonedot.in
+Portal: https://slatepencil.byonedot.in
+Source code: https://github.com/Divith123/Slatepencil
+License (MIT): https://github.com/Divith123/Slatepencil/blob/main/LICENSE
+Status: https://github.com/Divith123/Slatepencil/blob/main/docs/status.md
+
+## This page
+
+The public site is one static letter page with no client-side JavaScript. It explains why Divith Selvam made Slatepencil open source, shows one attendance register captured from a local build with fictional records, and links to the source code, the public issue form and the sign-in portal. It has no demo account and sets no cookies or analytics.
+
+## Key facts
+
+- Creator: Divith Selvam (https://github.com/Divith123).
+- License: MIT, Copyright (c) 2024-present Byonedot. Commercial use is allowed.
+- Status: an early public release for evaluation and contribution; the repository's status page separates working workflows from placeholders and plans.
+- Portal sign-in: https://slatepencil.byonedot.in/login. A GitHub account is needed to open a public issue.
+- Feedback: https://github.com/Divith123/Slatepencil/issues/new/choose. Use fictional examples only; never post personal or institutional records.
+
+## Links
+
+- [Home](https://www.slatepencil.byonedot.in/): the founder letter and one attendance register image.
+- [Source code](https://github.com/Divith123/Slatepencil)
+- [Status](https://github.com/Divith123/Slatepencil/blob/main/docs/status.md)
+- [Getting started](https://github.com/Divith123/Slatepencil/blob/main/docs/getting-started.md)
+- [Contributing](https://github.com/Divith123/Slatepencil/blob/main/CONTRIBUTING.md)
+- [Security](https://github.com/Divith123/Slatepencil/blob/main/SECURITY.md)
+- [Code of Conduct](https://github.com/Divith123/Slatepencil/blob/main/CODE_OF_CONDUCT.md)
+- [Third-party notices](https://github.com/Divith123/Slatepencil/blob/main/THIRD_PARTY_NOTICES.md)

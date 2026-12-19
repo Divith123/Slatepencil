@@ -1,0 +1,78 @@
+{
+	# Plain HTTP only: the platform terminates TLS in front of the published ports.
+	auto_https off
+	admin off
+	servers {
+		trusted_proxies static private_ranges
+		client_ip_headers X-Forwarded-For
+	}
+}
+
+# The ERP web app. One origin for the browser: the pages are served here, and the API and the
+# sign-in host are reached through this same address, so the session cookie never crosses an origin
+# (see docs/architecture.md). The headers match the Rust API's own web surface
+# (services/api/src/web/spa.rs).
+:3000 {
+	encode zstd gzip
+
+	# The front door sets X-Slate-Host to the address the browser used; direct access to a
+	# machine's own URL has no such header, so its Host is already the public one.
+	map {http.request.header.X-Slate-Host} {public_host} {
+		"" {host}
+		default {http.request.header.X-Slate-Host}
+	}
+
+	@service path /v1/* /ims/* /api/* /health /ready
+	handle @service {
+		reverse_proxy 127.0.0.1:4100 {
+			header_up Host {public_host}
+			header_up X-Forwarded-Host {public_host}
+			header_up X-Forwarded-Proto https
+			transport http {
+				dial_timeout 10s
+				response_header_timeout 60s
+			}
+		}
+	}
+
+	handle {
+		root * /srv/web
+		header {
+			Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+			Permissions-Policy "camera=(self), geolocation=(self), microphone=()"
+			Cross-Origin-Opener-Policy "same-origin"
+			X-Frame-Options "DENY"
+			X-Robots-Tag "noindex, nofollow"
+			X-Content-Type-Options "nosniff"
+			Referrer-Policy "strict-origin-when-cross-origin"
+			-Server
+		}
+		@assets path /assets/*
+		header @assets Cache-Control "public, max-age=31536000, immutable"
+		@pages not path /assets/*
+		header @pages Cache-Control "no-cache"
+		try_files {path} /index.html
+		file_server
+	}
+}
+
+# The public site: static pages.
+:3001 {
+	encode zstd gzip
+	root * /srv/site
+	header {
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "SAMEORIGIN"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+	@built path /_astro/*
+	header @built Cache-Control "public, max-age=31536000, immutable"
+	file_server {
+		precompressed zstd gzip
+	}
+	handle_errors {
+		rewrite * /404.html
+		file_server
+	}
+}

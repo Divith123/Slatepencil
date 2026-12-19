@@ -1,0 +1,16 @@
+**/.astro/
+**/.expo/
+**/.turbo/
+**/dist/
+**/target/
+.agents/
+pnpm-lock.yaml
+tree.md
+apps/web/src/routeTree.gen.ts
+packages/ui/src/icons/generated/
+packages/ui/src/icons/providers/internal/AllIcons.ts
+apps/mobile/src/icons/generated.ts
+apps/api/parity/fixtures/
+apps/api/services/api/openapi.json
+apps/api/services/api/route-map.json
+apps/mobile/expo-env.d.ts

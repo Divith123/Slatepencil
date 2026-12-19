@@ -1,0 +1,21 @@
+[package]
+name = "domain-finance"
+version = "0.1.0"
+description = "Fee allocation, refund rules, charge status, accounting journal, scholarships and payroll rules."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+domain-core.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+parity-kit.workspace = true

@@ -1,0 +1,395 @@
+[package]
+name = "api"
+version = "0.1.0"
+description = "Slatepencil HTTP API: Axum, SQLx and PostgreSQL."
+default-run = "api"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+# Integration tests start a throwaway PostgreSQL.
+testing = ["persistence/testing"]
+
+[dependencies]
+flate2 = "1.1.11"
+tokio.workspace = true
+axum.workspace = true
+tower.workspace = true
+tower-http.workspace = true
+http.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+sqlx.workspace = true
+uuid.workspace = true
+time.workspace = true
+utoipa.workspace = true
+utoipa-axum.workspace = true
+api-contract.workspace = true
+sha2.workspace = true
+hex.workspace = true
+hmac.workspace = true
+base64.workspace = true
+subtle.workspace = true
+authz.workspace = true
+persistence.workspace = true
+domain-core.workspace = true
+domain-finance.workspace = true
+domain-academic = { workspace = true, features = ["openapi"] }
+domain-campus.workspace = true
+domain-institution.workspace = true
+domain-operations.workspace = true
+integration.workspace = true
+reqwest.workspace = true
+http-body-util.workspace = true
+
+[dev-dependencies]
+parity-kit.workspace = true
+http-body-util.workspace = true
+proptest.workspace = true
+tempfile.workspace = true
+tower = { workspace = true, features = ["util"] }
+persistence = { workspace = true, features = ["testing"] }
+
+[[test]]
+name = "academic"
+path = "tests/academic/academic.rs"
+
+[[test]]
+name = "accounting"
+path = "tests/finance/accounting.rs"
+
+[[test]]
+name = "admissions"
+path = "tests/people/admissions.rs"
+
+[[test]]
+name = "ai"
+path = "tests/platform/ai.rs"
+
+[[test]]
+name = "attendance"
+path = "tests/academic/attendance.rs"
+
+[[test]]
+name = "bulk"
+path = "tests/platform/bulk.rs"
+
+[[test]]
+name = "canteen"
+path = "tests/campus/canteen/main.rs"
+
+[[test]]
+name = "cards"
+path = "tests/campus/cards/main.rs"
+
+[[test]]
+name = "certificates"
+path = "tests/people/certificates.rs"
+
+[[test]]
+name = "classes"
+path = "tests/academic/classes.rs"
+
+[[test]]
+name = "curriculum"
+path = "tests/academic/curriculum.rs"
+
+[[test]]
+name = "data_records"
+path = "tests/platform/data_records.rs"
+
+[[test]]
+name = "exams"
+path = "tests/academic/exams.rs"
+
+[[test]]
+name = "fees_payments"
+path = "tests/finance/fees_payments/main.rs"
+
+[[test]]
+name = "fees_structure"
+path = "tests/finance/fees_structure.rs"
+
+[[test]]
+name = "forms"
+path = "tests/comms/forms.rs"
+
+[[test]]
+name = "gate"
+path = "tests/campus/gate/main.rs"
+
+[[test]]
+name = "homework"
+path = "tests/academic/homework.rs"
+
+[[test]]
+name = "hostel"
+path = "tests/campus/hostel/main.rs"
+
+[[test]]
+name = "integrations"
+path = "tests/platform/integrations.rs"
+
+[[test]]
+name = "ledger"
+path = "tests/finance/ledger/main.rs"
+
+[[test]]
+name = "messages"
+path = "tests/comms/messages.rs"
+
+[[test]]
+name = "clubs"
+path = "tests/comms/clubs.rs"
+
+[[test]]
+name = "events"
+path = "tests/comms/events.rs"
+
+[[test]]
+name = "notices"
+path = "tests/comms/notices.rs"
+
+[[test]]
+name = "onboarding"
+path = "tests/people/onboarding.rs"
+
+[[test]]
+name = "openapi_drift"
+path = "tests/platform/openapi_drift.rs"
+
+[[test]]
+name = "parity_academic_dto"
+path = "tests/parity/academic/academic_dto.rs"
+
+[[test]]
+name = "parity_accounting_dto"
+path = "tests/parity/finance/accounting_dto.rs"
+
+[[test]]
+name = "parity_admissions_dto"
+path = "tests/parity/people/admissions_dto.rs"
+
+[[test]]
+name = "parity_ai_dto"
+path = "tests/parity/comms/ai_dto.rs"
+
+[[test]]
+name = "parity_attendance_dto"
+path = "tests/parity/academic/attendance_dto.rs"
+
+[[test]]
+name = "parity_bulk_rows"
+path = "tests/parity/people/bulk_rows.rs"
+
+[[test]]
+name = "parity_canteen_dto"
+path = "tests/parity/campus/canteen_dto.rs"
+
+[[test]]
+name = "parity_cards_dto"
+path = "tests/parity/campus/cards_dto.rs"
+
+[[test]]
+name = "parity_certificates_dto"
+path = "tests/parity/people/certificates_dto.rs"
+
+[[test]]
+name = "parity_curriculum_dto"
+path = "tests/parity/academic/curriculum_dto.rs"
+
+[[test]]
+name = "parity_data_records"
+path = "tests/parity/people/data_records.rs"
+
+[[test]]
+name = "parity_data_records_dto"
+path = "tests/parity/people/data_records_dto.rs"
+
+[[test]]
+name = "parity_exams_dto"
+path = "tests/parity/academic/exams_dto.rs"
+
+[[test]]
+name = "parity_fees_dto"
+path = "tests/parity/finance/fees_dto.rs"
+
+[[test]]
+name = "parity_forms_dto"
+path = "tests/parity/comms/forms_dto.rs"
+
+[[test]]
+name = "parity_gate_dto"
+path = "tests/parity/campus/gate_dto.rs"
+
+[[test]]
+name = "parity_homework_dto"
+path = "tests/parity/academic/homework_dto.rs"
+
+[[test]]
+name = "parity_hostel_dto"
+path = "tests/parity/campus/hostel_dto.rs"
+
+[[test]]
+name = "parity_http"
+path = "tests/parity/platform/http.rs"
+
+[[test]]
+name = "parity_ledger_dto"
+path = "tests/parity/finance/ledger_dto.rs"
+
+[[test]]
+name = "parity_library_dto"
+path = "tests/parity/campus/library_dto.rs"
+
+[[test]]
+name = "parity_messages_dto"
+path = "tests/parity/comms/messages_dto.rs"
+
+[[test]]
+name = "parity_notices_dto"
+path = "tests/parity/comms/notices_dto.rs"
+
+[[test]]
+name = "parity_payroll_dto"
+path = "tests/parity/finance/payroll_dto.rs"
+
+[[test]]
+name = "parity_platform_dto"
+path = "tests/parity/platform/platform_dto.rs"
+
+[[test]]
+name = "parity_portal_dto"
+path = "tests/parity/people/portal_dto.rs"
+
+[[test]]
+name = "parity_profile_dto"
+path = "tests/parity/people/profile_dto.rs"
+
+[[test]]
+name = "parity_questions_dto"
+path = "tests/parity/academic/questions_dto.rs"
+
+[[test]]
+name = "parity_records_dto"
+path = "tests/parity/platform/records_dto.rs"
+
+[[test]]
+name = "parity_records_fields"
+path = "tests/parity/platform/records_fields.rs"
+
+[[test]]
+name = "parity_report_cards_dto"
+path = "tests/parity/academic/report_cards_dto.rs"
+
+[[test]]
+name = "parity_requests_dto"
+path = "tests/parity/comms/requests_dto.rs"
+
+[[test]]
+name = "parity_rollover_dto"
+path = "tests/parity/academic/rollover_dto.rs"
+
+[[test]]
+name = "parity_scholarships_dto"
+path = "tests/parity/finance/scholarships_dto.rs"
+
+[[test]]
+name = "parity_staff_dto"
+path = "tests/parity/people/staff_dto.rs"
+
+[[test]]
+name = "parity_storage_dto"
+path = "tests/parity/platform/storage_dto.rs"
+
+[[test]]
+name = "parity_timetable_dto"
+path = "tests/parity/academic/timetable_dto.rs"
+
+[[test]]
+name = "parity_transport_dto"
+path = "tests/parity/campus/transport_dto.rs"
+
+[[test]]
+name = "parity_workspace_dto"
+path = "tests/parity/people/workspace_dto.rs"
+
+[[test]]
+name = "payroll"
+path = "tests/finance/payroll.rs"
+
+[[test]]
+name = "platform_io"
+path = "tests/platform/platform_io.rs"
+
+[[test]]
+name = "platform_records"
+path = "tests/platform/platform_records.rs"
+
+[[test]]
+name = "portal"
+path = "tests/people/portal.rs"
+
+[[test]]
+name = "profile"
+path = "tests/people/profile.rs"
+
+[[test]]
+name = "questions"
+path = "tests/academic/questions.rs"
+
+[[test]]
+name = "rate_limits"
+path = "tests/platform/rate_limits.rs"
+
+[[test]]
+name = "report_cards"
+path = "tests/academic/report_cards.rs"
+
+[[test]]
+name = "requests"
+path = "tests/comms/requests.rs"
+
+[[test]]
+name = "rollover"
+path = "tests/academic/rollover.rs"
+
+[[test]]
+name = "scholarships"
+path = "tests/finance/scholarships.rs"
+
+[[test]]
+name = "search"
+path = "tests/platform/search.rs"
+
+[[test]]
+name = "staff"
+path = "tests/people/staff.rs"
+
+[[test]]
+name = "sync"
+path = "tests/platform/sync.rs"
+
+[[test]]
+name = "timetable"
+path = "tests/academic/timetable.rs"
+
+[[test]]
+name = "transport"
+path = "tests/campus/transport.rs"
+
+[[test]]
+name = "workflows"
+path = "tests/comms/workflows.rs"
+
+[[test]]
+name = "workspace"
+path = "tests/people/workspace.rs"

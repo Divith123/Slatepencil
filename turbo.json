@@ -1,0 +1,108 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "ui": "tui",
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**"],
+      "env": ["NODE_ENV"]
+    },
+    "check-types": {
+      "dependsOn": ["^check-types", "^build"],
+      "outputs": []
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "test": {
+      "dependsOn": ["^test", "^build"],
+      "outputs": [],
+      "env": ["SLATEPENCIL_PG_BIN", "SLATEPENCIL_REDIS_SERVER"]
+    },
+    "lint": {
+      "outputs": []
+    },
+    "api#dev": {
+      "cache": false,
+      "persistent": true,
+      "passThroughEnv": [
+        "API_*",
+        "APPLE_CLIENT_*",
+        "AUTH_*",
+        "BETTER_AUTH_*",
+        "DATABASE_*",
+        "DB_MAX_CONNECTIONS",
+        "EMAIL_*",
+        "GOOGLE_CLIENT_*",
+        "MICROSOFT_CLIENT_*",
+        "NODE_ENV",
+        "REDIS_*",
+        "RESEND_API_KEY",
+        "RUST_LOG",
+        "S3_*",
+        "SLATEPENCIL_*",
+        "SMTP_*",
+        "SSO_*",
+        "TRUSTED_PROXIES",
+        "WEB_URL"
+      ],
+      "dependsOn": ["auth-host#build"]
+    },
+    "web#dev": {
+      "cache": false,
+      "persistent": true,
+      "with": ["api#dev"],
+      "passThroughEnv": ["VITE_*", "SLATEPENCIL_*"]
+    },
+    "site#dev": {
+      "cache": false,
+      "persistent": true,
+      "passThroughEnv": ["PUBLIC_*", "VITE_*"]
+    },
+    "mobile#dev": {
+      "cache": false,
+      "persistent": true,
+      "passThroughEnv": ["EXPO_*", "ANDROID_HOME", "ANDROID_SDK_ROOT", "JAVA_HOME"],
+      "with": ["api#dev"]
+    },
+    "desktop#dev": {
+      "cache": false,
+      "persistent": true,
+      "passThroughEnv": ["SLATEPENCIL_*", "TAURI_*", "RUST_LOG"]
+    },
+    "desktop#bundle": {
+      "cache": false,
+      "passThroughEnv": ["SLATEPENCIL_DESKTOP_URL", "TAURI_*"]
+    },
+    "web#build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**"],
+      "env": ["NODE_ENV", "VITE_*"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/.env",
+        "$TURBO_ROOT$/apps/api/crates/domain-core/src/password-policy.json"
+      ]
+    },
+    "site#build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**"],
+      "env": ["NODE_ENV", "PUBLIC_*"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/.env", "$TURBO_ROOT$/scripts/load-public-env.mjs"]
+    },
+    "web#test": {
+      "dependsOn": ["^test", "^build"],
+      "outputs": [],
+      "env": ["SLATEPENCIL_PG_BIN", "SLATEPENCIL_REDIS_SERVER"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/apps/api/services/api/src/reference/data/index.json",
+        "$TURBO_ROOT$/apps/api/services/api/src/reference/data/reference.pack"
+      ]
+    }
+  },
+  "globalDependencies": ["eslint.config.mjs"],
+  "globalPassThroughEnv": ["CARGO_*", "RUSTUP_*", "RUSTFLAGS"],
+  "agentGuidance": false
+}

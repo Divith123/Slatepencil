@@ -1,0 +1,31 @@
+[package]
+name = "persistence"
+version = "0.1.0"
+description = "SQLx pool, versioned migrations, tenant-scoped transactions and the transactional outbox."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+# A throwaway PostgreSQL for tests. Never enabled in the API binary.
+testing = ["dep:tempfile"]
+
+[dependencies]
+sqlx.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+uuid.workspace = true
+tracing.workspace = true
+time.workspace = true
+domain-finance.workspace = true
+tempfile = { workspace = true, optional = true }
+
+[dev-dependencies]
+tempfile.workspace = true
+proptest.workspace = true

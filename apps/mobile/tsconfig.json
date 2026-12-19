@@ -1,0 +1,24 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "paths": {
+      "@/*": ["./src/*"],
+      "@/assets/*": ["./assets/*"]
+    }
+  },
+  "include": ["**/*.ts", "**/*.tsx", ".expo/types/**/*.ts", "expo-env.d.ts"],
+  // Tests run under Vitest on Node. The Node types they use (`node:sqlite`, `node:crypto`) are not
+  // installed here, so tsc skips the test files and the Vitest run is their check. An `exclude`
+  // replaces the one in expo/tsconfig.base instead of adding to it, so Expo's entries are repeated.
+  "exclude": [
+    "node_modules",
+    "babel.config.js",
+    "metro.config.js",
+    "jest.config.js",
+    "android",
+    "ios",
+    "**/*.test.ts",
+    "src/data/testing"
+  ]
+}

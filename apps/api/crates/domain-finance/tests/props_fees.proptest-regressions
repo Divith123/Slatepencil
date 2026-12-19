@@ -1,0 +1,7 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 5638b680d085914f0ac316ee35010562a0359660da05ff84104e4e5d82f37c88 # shrinks to payables = [Payable { id: "c3", name: "Fee 3", due_date: "2026-03-23", balance: 0 }, Payable { id: "c0", name: "Fee 0", due_date: "2026-03-20", balance: 1 }, Payable { id: "c3", name: "Fee 3", due_date: "2026-03-01", balance: 1 }], amount = 2

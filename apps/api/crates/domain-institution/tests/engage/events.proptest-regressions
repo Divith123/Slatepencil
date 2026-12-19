@@ -1,0 +1,13 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 7622017ceba21159358cb3f069036623ea5d1d2e4dd073d995dcfd2bddc378b3 # shrinks to capacity = 1, arrivals = 2
+cc 95cfc93ee25f05f93905ab962261e5d37493b86d06e9685b1d3007288fb3321b # shrinks to title = "\u{fe20}AΣ ነວA꒐a࿎Aa¡𐮙 !0𐢧𑣿aΣa꧞ᝮ 𒐀\u{113c2}0𐠿000¡𐎀\u{a81}\u{113c7}⺀ ! Σ0ଵA𞱱\u{10d69}𖫐®𐨕000ힰ￼ !Ὗ ! a 𐮙 𑃐𑐀ప®®A®กὐAAΣ𑨀0🩠A ! Σ a®A 🫟0Σ0🌀\u{16f8f}0①ಒA 🌀", venue = "", description = ""
+cc 2cf610572c6ffe1ee58a9ff5a4734b4915ac9c875dd43be1d028c2725f1ded62 # shrinks to capacity = 1, extra = 21, waiting = 0
+cc 5c7fb77f6d754af5d94459fe8eeb7d95345471b9d7ffb505b8499220940dda10 # shrinks to capacity = Some(188), registered = 0, waiting = 0
+cc 04c900974e240706d2bbc2d07a17ba5fa1f0648c66edccd2b4a7ed10f0b9882b # shrinks to start = 272, length = 1, today = 273
+cc b3ea5ad81826db0492ecfe3a60e232e59e8b332ca431bd804922a0645fa0d531 # shrinks to registered = 2, shortfall = 1
+cc 973cb74d29abc2eb2b8b85a661d7b4aee33587e31dd4b319ada2113c44a5b083 # shrinks to reason = ""

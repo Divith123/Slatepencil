@@ -1,0 +1,28 @@
+[package]
+name = "integration"
+version = "0.1.0"
+description = "Adapters to the outside world: signed webhook delivery with an address guard, and outbound mail. OneRoster, LTI and Ed-Fi adapters belong here too."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+domain-operations.workspace = true
+observability.workspace = true
+persistence.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sqlx.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+axum.workspace = true
+persistence = { workspace = true, features = ["testing"] }

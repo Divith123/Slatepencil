@@ -1,0 +1,19 @@
+[package]
+name = "parity-kit"
+version = "0.1.0"
+description = "Differential-parity harness: loads fixtures produced by the legacy TypeScript and compares Rust output within a documented epsilon."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

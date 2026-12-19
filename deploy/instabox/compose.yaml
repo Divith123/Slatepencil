@@ -1,0 +1,193 @@
+name: slatepencil
+
+# Every Instabox machine runs this same stack: the API, the sign-in host, the worker, maintenance
+# and Caddy. The database and Valkey are Aiven services, reached directly over TLS; nothing on a
+# machine holds production data. Caddy serves the portal and the public site and forwards the
+# service paths to the API on loopback, so the browser sees one origin.
+#
+# One env file drives both images: /data/slatepencil/env (mode 600). Values are baked into the web
+# image at build time, so a change there needs `deploy.sh --force`.
+
+x-backend-image: &backend-image
+  image: slatepencil-backend:${SLATEPENCIL_TAG:-latest}
+  build:
+    context: ../..
+    dockerfile: deploy/instabox/backend/Dockerfile
+    target: backend
+  network_mode: host
+  init: true
+  restart: unless-stopped
+  logging:
+    options:
+      max-size: "10m"
+      max-file: "3"
+
+x-ca-mount: &ca-mount
+  type: bind
+  source: ${SLATEPENCIL_CA_FILE:-/data/slatepencil/aiven-ca.pem}
+  target: /data/slatepencil/aiven-ca.pem
+  read_only: true
+  bind:
+    create_host_path: false
+
+x-owner-env: &owner-env
+  DATABASE_URL: ${OWNER_DATABASE_URL:?Set OWNER_DATABASE_URL in /data/slatepencil/env}
+  BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?Set BETTER_AUTH_SECRET in /data/slatepencil/env}
+  RUST_LOG: ${RUST_LOG:-info}
+
+services:
+  api:
+    <<: *backend-image
+    container_name: slate-api
+    depends_on:
+      auth:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL in /data/slatepencil/env}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?Set BETTER_AUTH_SECRET in /data/slatepencil/env}
+      NODE_ENV: production
+      SLATEPENCIL_API_BIND: 127.0.0.1:4100
+      SLATEPENCIL_AUTH_SOCKET: /run/slatepencil/socket/auth.sock
+      SLATEPENCIL_SECURE_COOKIES: "true"
+      SLATEPENCIL_ALLOWED_ORIGINS: ${SLATEPENCIL_ALLOWED_ORIGINS:-}
+      DB_MAX_CONNECTIONS: ${DB_MAX_CONNECTIONS:-2}
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-127.0.0.1}
+      RUST_LOG: ${RUST_LOG:-info}
+    volumes:
+      - auth-socket:/run/slatepencil:ro
+      - *ca-mount
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://127.0.0.1:4100/ready"]
+      interval: 15s
+      timeout: 5s
+      retries: 4
+      start_period: 20s
+
+  auth:
+    image: slatepencil-auth:${SLATEPENCIL_TAG:-latest}
+    build:
+      context: ../..
+      dockerfile: deploy/instabox/backend/Dockerfile
+      target: auth
+    container_name: slate-auth
+    network_mode: host
+    init: true
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL in /data/slatepencil/env}
+      DATABASE_CA_FILE: ${DATABASE_CA_FILE:-/data/slatepencil/aiven-ca.pem}
+      DATABASE_POOL_MAX: ${DATABASE_POOL_MAX:-1}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?Set BETTER_AUTH_SECRET in /data/slatepencil/env}
+      WEB_URL: ${WEB_URL:?Set WEB_URL in /data/slatepencil/env}
+      BETTER_AUTH_URL: ${BETTER_AUTH_URL:-${WEB_URL}}
+      BETTER_AUTH_TRUSTED_ORIGINS: ${BETTER_AUTH_TRUSTED_ORIGINS:-}
+      SLATEPENCIL_AUTH_SOCKET: /run/slatepencil/socket/auth.sock
+      EMAIL_DRIVER: ${EMAIL_DRIVER:?Set EMAIL_DRIVER to smtp or resend in /data/slatepencil/env}
+      EMAIL_FROM: ${EMAIL_FROM:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-}
+      SMTP_SECURE: ${SMTP_SECURE:-}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      APPLE_CLIENT_ID: ${APPLE_CLIENT_ID:-}
+      APPLE_CLIENT_SECRET: ${APPLE_CLIENT_SECRET:-}
+      MICROSOFT_CLIENT_ID: ${MICROSOFT_CLIENT_ID:-}
+      MICROSOFT_CLIENT_SECRET: ${MICROSOFT_CLIENT_SECRET:-}
+      SSO_ADMIN_EMAILS: ${SSO_ADMIN_EMAILS:-}
+      SSO_TRUSTED_ORIGINS: ${SSO_TRUSTED_ORIGINS:-}
+      REDIS_ENABLED: ${REDIS_ENABLED:-false}
+      REDIS_URL: ${REDIS_URL:-}
+      S3_ENDPOINT: ${S3_ENDPOINT:-}
+      S3_BUCKET: ${S3_BUCKET:-}
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-127.0.0.1}
+    volumes:
+      - auth-socket:/run/slatepencil
+      - *ca-mount
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - >-
+          require('node:http').get({socketPath:process.env.SLATEPENCIL_AUTH_SOCKET,path:'/ready'},
+          reply=>{reply.resume();process.exitCode=reply.statusCode===200?0:1})
+          .on('error',()=>{process.exitCode=1})
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+    logging:
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  worker:
+    <<: *backend-image
+    container_name: slate-worker
+    command: ["worker"]
+    environment:
+      <<: *owner-env
+      DB_MAX_CONNECTIONS: ${WORKER_DB_MAX_CONNECTIONS:-1}
+      WEB_URL: ${WEB_URL:?Set WEB_URL in /data/slatepencil/env}
+      SLATEPENCIL_MAIL_DRIVER: ${SLATEPENCIL_MAIL_DRIVER:-log}
+      EMAIL_FROM: ${EMAIL_FROM:-}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+    volumes:
+      - *ca-mount
+
+  maintenance:
+    <<: *backend-image
+    container_name: slate-maintenance
+    # Started for one sweep by the hourly timer on the machine with /data/slatepencil/maintenance,
+    # then removed. Running it on a timer instead of all the time leaves its two connections free
+    # for the three stacks, which matter more on Aiven's twenty-connection plan.
+    profiles: ["maintenance"]
+    command: ["maintenance"]
+    environment:
+      <<: *owner-env
+      DB_MAX_CONNECTIONS: ${MAINTENANCE_DB_MAX_CONNECTIONS:-2}
+    volumes:
+      - *ca-mount
+
+  migrate:
+    <<: *backend-image
+    command: ["migrate"]
+    profiles: ["tools"]
+    environment: *owner-env
+    volumes:
+      - *ca-mount
+
+  web:
+    image: slatepencil-web:${SLATEPENCIL_TAG:-latest}
+    container_name: slate-web
+    build:
+      context: ../..
+      dockerfile: deploy/instabox/frontend/Dockerfile
+      args:
+        PUBLIC_SITE_URL: ${PUBLIC_SITE_URL:?Set PUBLIC_SITE_URL in /data/slatepencil/env}
+        PUBLIC_APP_URL: ${PUBLIC_APP_URL:?Set PUBLIC_APP_URL in /data/slatepencil/env}
+        VITE_WORKSPACE_DOMAIN: ${VITE_WORKSPACE_DOMAIN:-}
+        VITE_DOCS_URL: ${VITE_DOCS_URL:-}
+        VITE_SUPPORT_EMAIL: ${VITE_SUPPORT_EMAIL:-}
+        VITE_UPGRADE_URL: ${VITE_UPGRADE_URL:-}
+    network_mode: host
+    init: true
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000/"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    mem_limit: 256m
+    logging:
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  auth-socket:

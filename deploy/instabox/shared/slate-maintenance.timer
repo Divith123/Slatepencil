@@ -1,0 +1,11 @@
+[Unit]
+Description=Slatepencil: sweep retention and deliveries every hour
+
+[Timer]
+OnCalendar=hourly
+RandomizedDelaySec=10min
+AccuracySec=1min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,15 @@
+{
+  "name": "desktop",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "dev": "node --import ../../scripts/load-public-env.mjs ./node_modules/@tauri-apps/cli/tauri.js dev --no-dev-server",
+    "bundle": "node --import ../../scripts/load-public-env.mjs ./node_modules/@tauri-apps/cli/tauri.js build",
+    "test": "cargo test --manifest-path src-tauri/Cargo.toml --locked",
+    "check-types": "cargo check --manifest-path src-tauri/Cargo.toml --locked"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.12.6"
+  }
+}

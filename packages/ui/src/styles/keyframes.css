@@ -1,0 +1,72 @@
+@layer base, ui;
+@layer ui.reset, ui.base, ui.tokens, ui.recipes, ui.utilities;
+@layer ui.recipes.base, ui.recipes.slots, ui.recipes.variants, ui.recipes.compound_variants;
+@layer ui.recipes.slots.base, ui.recipes.slots.variants, ui.recipes.slots.compound_variants;
+
+@layer ui.tokens {
+  @keyframes avatarPulsing {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0.4;
+    }
+  }
+  @keyframes emptyStateFadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes loaderBounce {
+    0%,
+    60%,
+    100% {
+      transform: translateY(0);
+    }
+    30% {
+      transform: translateY(-6px);
+    }
+  }
+  @keyframes progressBarGrowIn {
+    from {
+      width: 0;
+    }
+  }
+  @keyframes progressBarGlint {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes cellLift {
+    from {
+      box-shadow: none;
+    }
+  }
+  @keyframes skeletonShimmer {
+    to {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes stepCheckDraw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes toastCountdown {
+    from {
+      width: 100%;
+    }
+    to {
+      width: 0;
+    }
+  }
+}

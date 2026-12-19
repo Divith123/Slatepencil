@@ -1,0 +1,88 @@
+# Slatepencil — open-source school management software
+
+Slatepencil is an independent educational software project created by Divith Selvam and released
+under the MIT License. The source code lives at https://github.com/Divith123/Slatepencil.
+
+- Public site: https://www.slatepencil.byonedot.in
+- Sign-in portal: https://slatepencil.byonedot.in/login (not indexed; no demo account)
+- Source code: https://github.com/Divith123/Slatepencil
+- Status: https://github.com/Divith123/Slatepencil/blob/main/docs/status.md
+- License: MIT, Copyright (c) 2024-present Byonedot. Commercial use is allowed.
+
+## Why it is open source
+
+Slatepencil began as Divith Selvam's independent project exploring a better educational management
+system. It is now open source so developers can explore it, students can learn from it, educators
+can improve it, and institutions can adapt it to their own needs. The full project license is MIT:
+you may use, copy, modify, merge, publish, distribute, sublicense and sell copies while preserving
+the copyright and permission notice. Third-party materials keep their own licenses, listed in
+THIRD_PARTY_NOTICES.md.
+
+## What the public site contains
+
+The public site is a single static Astro page with no client-side JavaScript:
+
+- A letter from the creator explaining why Slatepencil is open source.
+- One attendance register screenshot captured from a local build with fictional school records.
+- Links to explore the source code and to the public GitHub issue chooser for feedback and
+  contributions.
+- A small footer with the license, contribution guide, security policy and privacy notes.
+
+The page sets no cookies, runs no analytics and has no demo sign-in. The separate portal is the
+only place to sign in. Public GitHub issues are visible to everyone; a GitHub account is needed to
+post, and feedback should use fictional examples only.
+
+## Current project status
+
+This is an early public release for evaluation and contribution. The web portal and Rust API are
+the main development targets. The repository's docs/status.md is the maintained record of which
+workflows are demonstrated, which screens are placeholders, and what is planned; do not assume
+every roadmap area is finished.
+
+- Web portal: React 19, Vite, TanStack Router and TanStack Query, using the shared @repo/ui design
+  system.
+- API: Rust Cargo workspace (Axum, Tokio, SQLx) on PostgreSQL, with a separate Node Better Auth
+  sign-in service.
+- Mobile: an Expo / React Native app with SQLCipher-encrypted local storage, authentication,
+  an outbox and Today/Me screens; Browse, Approvals and Insights are placeholders.
+- Desktop: a Tauri 2 shell that opens a configured portal origin.
+- Public site: Astro 7 static output deployed on Cloudflare Pages.
+- Tooling: Node.js 26.13.1 (see package.json for the supported range), pnpm 12.23, Turborepo,
+  TypeScript, Vitest, Playwright and Rust tests.
+
+## Local setup and checks
+
+Read docs/getting-started.md for the tested local setup and the limits of what has been rehearsed.
+The short version is pnpm install, configure the root environment for a PostgreSQL database, run
+migrations with the workspace tooling, and start the API and web portal. Use fictional records for
+all testing and never put real student, family or staff data into issues, pull requests or demos.
+
+The public site can be previewed without the portal:
+
+```sh
+pnpm install
+pnpm --filter site dev
+```
+
+It serves http://localhost:3001. The production build reads PUBLIC_SITE_URL and PUBLIC_APP_URL and
+defaults to https://www.slatepencil.byonedot.in and https://slatepencil.byonedot.in.
+
+## License and participation
+
+Slatepencil is released under the MIT License. See LICENSE for the project terms and
+THIRD_PARTY_NOTICES.md for third-party assets, fonts, icons and skills. Read CONTRIBUTING.md before
+opening a pull request, follow CODE_OF_CONDUCT.md, and report vulnerabilities privately as described
+in SECURITY.md.
+
+## FAQ
+
+**Is Slatepencil free?** Yes. It is MIT licensed, so you can use, modify and redistribute it,
+including for commercial purposes, while keeping the copyright and license notice.
+
+**Is there a demo account?** No. Create a local account in your own deployment or self-host it.
+
+**Is every module finished?** No. Slatepencil is an early public release with real, working areas
+and placeholders; docs/status.md records the current evidence.
+
+**Can I contribute without writing code?** Yes. Describe a school workflow, improve documentation
+or report an accessibility problem through the public issue chooser using fictional examples.

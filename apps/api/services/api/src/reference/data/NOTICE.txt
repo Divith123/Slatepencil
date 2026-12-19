@@ -1,0 +1,6 @@
+The reference snapshot contains Country State City data, licensed under the Open Database License 1.0.
+Source and attribution: https://github.com/dr5hn/countrystatecity-npm
+License: https://opendatacommons.org/licenses/odbl/1-0/
+
+The pinned source package versions are in apps/api/package.json and pnpm-lock.yaml.
+Run pnpm --filter api reference:update to regenerate this snapshot.

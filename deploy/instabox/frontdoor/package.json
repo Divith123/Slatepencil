@@ -1,0 +1,15 @@
+{
+  "name": "slatepencil-frontdoor",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node proxy.test.mjs && node pages-worker.test.mjs",
+    "package": "node scripts/package-pages.mjs",
+    "deploy:app": "wrangler pages deploy dist/app --project-name slatepencil-frontdoor --branch main",
+    "deploy:site": "wrangler pages deploy dist/site --project-name slatepencil-site --branch main"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

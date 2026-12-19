@@ -1,0 +1,19 @@
+[package]
+name = "api-contract"
+version = "0.1.0"
+description = "RFC 9457 problem details and stable error codes shared by every endpoint."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+serde.workspace = true
+thiserror.workspace = true
+utoipa.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

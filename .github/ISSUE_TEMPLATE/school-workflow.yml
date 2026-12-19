@@ -1,0 +1,75 @@
+name: School workflow idea
+description: Describe one ordinary school task you have to repeat. Use fictional examples only.
+title: "[workflow] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue will be public.** Think of one ordinary school day. What task were you trying to finish? Where did you have to enter the same information again? What would you want to see instead?
+
+        Please invent the details. Leave out real people, institutions, account details and documents. A sentence or two is enough.
+  - type: textarea
+    id: task
+    attributes:
+      label: What task were you trying to finish?
+      description: One ordinary school or college task. Invent the details.
+      placeholder: "Example: marking today's attendance for Class 6A and then recording the same absent students somewhere else."
+    validations:
+      required: true
+  - type: input
+    id: who
+    attributes:
+      label: Who performs this task?
+      description: Role only — for example class teacher, office administrator or principal. Do not name a real person or institution.
+      placeholder: "Example: class teacher"
+    validations:
+      required: true
+  - type: textarea
+    id: repeated
+    attributes:
+      label: What did you have to do twice or re-enter?
+      description: Where does the same information get typed or checked again?
+      placeholder: "Example: I wrote the absent roll numbers in a separate notebook and again in a spreadsheet."
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What would you want to see instead?
+      description: Describe the outcome, not a technical solution. A sentence is enough.
+      placeholder: "Example: the absent students show up together, with a way to add a note."
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part of Slatepencil is closest?
+      options:
+        - Not sure / general
+        - Admissions
+        - Attendance
+        - Classes and students
+        - Timetable and calendar
+        - Fees and accounting
+        - Exams and report cards
+        - Staff and payroll
+        - Communication and notices
+        - Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I used invented names, records and examples only.
+          required: true
+        - label: I included no real student, family, staff or institutional records, account details or documents.
+          required: true
+        - label: I understand this issue is public and can be read by anyone.
+          required: true
+  - type: markdown
+    attributes:
+      value: |
+        For something that is broken, use the bug report form instead. For security vulnerabilities or conduct concerns, follow SECURITY.md or CODE_OF_CONDUCT.md — do not post sensitive details here.

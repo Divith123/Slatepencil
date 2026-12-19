@@ -1,0 +1,112 @@
+@layer base, ui;
+@layer ui.reset, ui.base, ui.tokens, ui.recipes, ui.utilities;
+
+@import "@fontsource-variable/noto-sans/wght.css";
+@import "@fontsource-variable/noto-nastaliq-urdu/wght.css";
+@import "@fontsource-variable/noto-sans-arabic/wght.css";
+@import "@fontsource-variable/noto-sans-bengali/wght.css";
+@import "@fontsource-variable/noto-sans-devanagari/wght.css";
+@import "@fontsource-variable/noto-sans-gujarati/wght.css";
+@import "@fontsource-variable/noto-sans-gurmukhi/wght.css";
+@import "@fontsource-variable/noto-sans-kannada/wght.css";
+@import "@fontsource-variable/noto-sans-malayalam/wght.css";
+@import "@fontsource-variable/noto-sans-meetei-mayek/wght.css";
+@import "@fontsource-variable/noto-sans-mono/wght.css";
+@import "@fontsource-variable/noto-sans-ol-chiki/wght.css";
+@import "@fontsource-variable/noto-sans-oriya/wght.css";
+@import "@fontsource-variable/noto-sans-tamil/wght.css";
+@import "@fontsource-variable/noto-sans-telugu/wght.css";
+
+@layer ui.base {
+  @font-face {
+    font-family: "Noto Sans Latin Variable";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("@fontsource-variable/noto-sans/files/noto-sans-latin-ext-wght-normal.woff2")
+      format("woff2");
+    unicode-range:
+      U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+      U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+      U+A720-A7FF;
+  }
+
+  @font-face {
+    font-family: "Noto Sans Latin Variable";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("@fontsource-variable/noto-sans/files/noto-sans-latin-wght-normal.woff2")
+      format("woff2");
+    unicode-range:
+      U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+      U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+
+  /* Language-tagged text prefers its full script face, after the shared Latin subset. */
+  :where([data-script], [lang]) {
+    --noto-script-stack: initial;
+  }
+  :where([data-script], [lang]):where(:not(code, kbd, samp, pre)) {
+    font-family: var(--noto-script-stack, var(--t-font-family));
+  }
+  :where(
+    [data-script="devanagari"],
+    [lang]:is(:lang(hi), :lang(mr), :lang(ne), :lang(sa), :lang(kok))
+  ) {
+    --noto-script-stack:
+      "Noto Sans Latin Variable", "Noto Sans Devanagari Variable", var(--t-font-family);
+  }
+  :where([data-script="bengali"], [lang]:is(:lang(bn), :lang(as))) {
+    --noto-script-stack:
+      "Noto Sans Latin Variable", "Noto Sans Bengali Variable", var(--t-font-family);
+  }
+  :where([data-script="gurmukhi"], [lang]:is(:lang(pa-Guru), :lang(pa-IN))) {
+    --noto-script-stack:
+      "Noto Sans Latin Variable", "Noto Sans Gurmukhi Variable", var(--t-font-family);
+  }
+  :where([data-script="gujarati"], [lang]:lang(gu)) {
+    --noto-script-stack:
+      "Noto Sans Latin Variable", "Noto Sans Gujarati Variable", var(--t-font-family);
+  }
+  :where([data-script="odia"], [lang]:lang(or)) {
+    --noto-script-stack:
+      "Noto Sans Latin Variable", "Noto Sans Oriya Variable", var(--t-font-family);
+  }
+  :where([data-script="tamil"], [lang]:lang(ta)) {
+    --noto-script-stack:
+      "Noto Sans Latin Variable", "Noto Sans Tamil Variable", var(--t-font-family);
+  }
+  :where([data-script="telugu"], [lang]:lang(te)) {
+    --noto-script-stack:
+      "Noto Sans Latin Variable", "Noto Sans Telugu Variable", var(--t-font-family);
+  }
+  :where([data-script="kannada"], [lang]:lang(kn)) {
+    --noto-script-stack:
+      "Noto Sans Latin Variable", "Noto Sans Kannada Variable", var(--t-font-family);
+  }
+  :where([data-script="malayalam"], [lang]:lang(ml)) {
+    --noto-script-stack:
+      "Noto Sans Latin Variable", "Noto Sans Malayalam Variable", var(--t-font-family);
+  }
+  :where([data-script="arabic"], [lang]:is(:lang(ar), :lang(fa), :lang(pa-Arab))) {
+    --noto-script-stack:
+      "Noto Sans Latin Variable", "Noto Sans Arabic Variable", var(--t-font-family);
+  }
+  :where([data-script="nastaliq"], [lang]:lang(ur)) {
+    --noto-script-stack:
+      "Noto Sans Latin Variable", "Noto Nastaliq Urdu Variable", var(--t-font-family);
+  }
+  :where([data-script="ol-chiki"], [lang]:lang(sat-Olck)) {
+    --noto-script-stack:
+      "Noto Sans Latin Variable", "Noto Sans Ol Chiki Variable", var(--t-font-family);
+  }
+  :where([data-script="meetei-mayek"], [lang]:lang(mni-Mtei)) {
+    --noto-script-stack:
+      "Noto Sans Latin Variable", "Noto Sans Meetei Mayek Variable", var(--t-font-family);
+  }
+
+  html {
+    font-size-adjust: from-font;
+  }
+}

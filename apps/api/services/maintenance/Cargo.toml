@@ -1,0 +1,26 @@
+[package]
+name = "maintenance"
+version = "0.1.0"
+description = "Slatepencil maintenance: periodic, bounded, single-runner clean-up of expired keys, finished events, old deliveries and expired answers."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+domain-operations.workspace = true
+integration.workspace = true
+jobs.workspace = true
+observability = { workspace = true, features = ["serve"] }
+persistence.workspace = true
+sqlx.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+persistence = { workspace = true, features = ["testing"] }
+serde_json.workspace = true

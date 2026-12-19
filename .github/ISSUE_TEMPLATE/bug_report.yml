@@ -1,0 +1,67 @@
+name: Bug report
+description: Report something that is broken or behaves differently from what the code or docs say.
+title: "bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. **This issue is public.** Use invented names, records and examples only. Do not include secrets, credentials, `.env` contents, private logs or real student, staff or school data. For security vulnerabilities, follow SECURITY.md instead of this form. For conduct concerns, see CODE_OF_CONDUCT.md.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Web portal (apps/web)
+        - Rust API / worker / maintenance (apps/api)
+        - Sign-in host (apps/api/auth)
+        - Mobile app (apps/mobile)
+        - Desktop app (apps/desktop)
+        - Public site (apps/site)
+        - Deployment / front door (deploy)
+        - Docs / tooling
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the bug and what you expected instead, using fictional data.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Give exact steps, commands or a minimal scenario with invented names and records.
+      placeholder: |
+        1. Run `...`
+        2. Open `...`
+        3. See ...
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Commit or version
+      description: Output of `git rev-parse --short HEAD`, or the release tag if known.
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Node/pnpm/Rust/PostgreSQL versions, browser or device, and whether you self-host or use a deployment such as slatepencil.byonedot.in. Never include account credentials.
+  - type: textarea
+    id: checks
+    attributes:
+      label: Checks run
+      description: Commands you ran and what they printed. Redact secrets, URLs with credentials and personal data.
+  - type: checkboxes
+    id: checks-confirm
+    attributes:
+      label: Before submitting
+      options:
+        - label: I used fictional examples and included no secrets, credentials or real student, staff or institutional records.
+          required: true
+        - label: I understand this issue is public.
+          required: true

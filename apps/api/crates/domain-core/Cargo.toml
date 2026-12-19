@@ -1,0 +1,23 @@
+[package]
+name = "domain-core"
+version = "0.1.0"
+description = "Shared domain primitives: money in minor units, typed identifiers, idempotency keys, security constants."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+regex.workspace = true
+sha2.workspace = true
+hex.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+parity-kit.workspace = true

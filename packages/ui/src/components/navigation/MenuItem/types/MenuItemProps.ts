@@ -1,0 +1,34 @@
+import { type ShortcutDefinition } from "../../../typography/Shortcut/types/ShortcutDefinition";
+import { type MenuItemAccent } from "./MenuItemAccent";
+import { type MenuItemButtonsVisibility } from "./MenuItemButtonsVisibility";
+import { type MenuItemIconContainer } from "./MenuItemIconContainer";
+import { type IconComponent } from "../../../../icons";
+import { type ThemeColor } from "../../../../theme";
+import { type MouseEvent, type ReactNode } from "react";
+
+export type MenuItemProps = {
+  accent?: MenuItemAccent;
+  className?: string;
+  iconContainer?: MenuItemIconContainer;
+  iconButtons?: ReactNode;
+  iconButtonsVisibility?: MenuItemButtonsVisibility;
+  LeftIcon?: IconComponent | null;
+  iconThemeColor?: ThemeColor | null;
+  LeftComponent?: ReactNode;
+  RightIcon?: IconComponent | null;
+  RightComponent?: ReactNode;
+  onClick?: (event: MouseEvent<HTMLDivElement>) => void;
+  onMouseEnter?: (event: MouseEvent<HTMLDivElement>) => void;
+  onMouseLeave?: (event: MouseEvent<HTMLDivElement>) => void;
+  testId?: string;
+  disabled?: boolean;
+  text: ReactNode;
+  contextualTextPosition?: "left" | "right";
+  contextualText?: ReactNode;
+  hasSubMenu?: boolean;
+  focused?: boolean;
+  selected?: boolean;
+  shortcut?: ShortcutDefinition;
+  shortcutJoinLabel?: string;
+  isSubMenuOpened?: boolean;
+};

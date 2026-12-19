@@ -1,0 +1,20 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Share a school workflow idea
+    url: https://github.com/Divith123/Slatepencil/issues/new?template=school-workflow.yml
+    about: Describe one school task you have to do twice. Use invented details only; no real records or documents.
+  - name: Report a security vulnerability
+    url: https://github.com/Divith123/Slatepencil/security/advisories/new
+    about: Report vulnerabilities privately. Never open a public issue with exploit details or live data.
+  - name: Support and boundaries
+    url: https://github.com/Divith123/Slatepencil/blob/main/SUPPORT.md
+    about: Where to ask questions, what support covers and the limits of this single-maintainer project.
+  - name: Contributing guide
+    url: https://github.com/Divith123/Slatepencil/blob/main/CONTRIBUTING.md
+    about: Setup, conventions and checks before opening a pull request.
+  - name: Code of conduct and conduct reporting
+    url: https://github.com/Divith123/Slatepencil/blob/main/CODE_OF_CONDUCT.md
+    about: Participation standards and the GitHub Report abuse route, including its limits.
+  - name: Report abuse to GitHub
+    url: https://github.com/contact/report-abuse
+    about: For conduct concerns on GitHub. Requires a GitHub account; goes to GitHub Trust & Safety, not directly to the maintainer.

@@ -1,0 +1,29 @@
+[package]
+name = "domain-operations"
+version = "0.1.0"
+description = "Forms, requests, workflows, notices, messages, data records, integrations and import rules."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+regex.workspace = true
+hex.workspace = true
+aes-gcm.workspace = true
+hkdf.workspace = true
+base64.workspace = true
+hmac.workspace = true
+sha2.workspace = true
+subtle.workspace = true
+domain-core.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+parity-kit.workspace = true

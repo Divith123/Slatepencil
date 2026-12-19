@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Fast checks and builds
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PUBLIC_SITE_URL: https://www.slatepencil.byonedot.in
+      PUBLIC_APP_URL: https://slatepencil.byonedot.in
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+        with:
+          version: 12.23.0
+          run_install: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint and check formatting
+        run: |
+          pnpm lint
+          pnpm fmt:check
+
+      - name: Check types and contracts
+        run: |
+          pnpm exec turbo run check-types --filter=web --filter=site --filter=mobile --filter=@repo/ui --filter=@repo/i18n --filter=auth-host
+          pnpm check-clients
+          pnpm check-secrets
+          pnpm tree:check
+          pnpm check-design
+          pnpm check-boundaries
+          pnpm check-vocabulary
+          pnpm --filter @repo/ui run tokens:check
+          pnpm --filter @repo/ui run icons:check
+          pnpm --filter mobile run icons:check
+          pnpm --filter mobile run palette:check
+
+      - name: Run JavaScript tests
+        run: |
+          pnpm --filter web run test
+          pnpm --filter mobile run test
+          pnpm --filter @repo/ui run test
+          pnpm --filter @repo/i18n run test
+          pnpm --filter auth-host run test
+
+      - name: Build the portal and public site
+        run: pnpm exec turbo run build --filter=web --filter=site
+
+      - name: Test and package the front door
+        run: |
+          cd deploy/instabox/frontdoor
+          npm test
+          npm run package

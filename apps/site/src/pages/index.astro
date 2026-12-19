@@ -1,0 +1,188 @@
+---
+import Base from "@/layouts/Base.astro";
+import {
+  CONTRIBUTE_URL,
+  CONTRIBUTING_URL,
+  GITHUB_PROFILE_URL,
+  GITHUB_URL,
+  LICENSE_URL,
+  LOGIN_URL,
+  SECURITY_URL,
+  SITE_URL,
+} from "@/lib/site";
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      name: "Slatepencil",
+      url: `${SITE_URL}/`,
+      description:
+        "The public page for Slatepencil, an independent open-source school management software project by Divith Selvam.",
+      inLanguage: "en",
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": `${SITE_URL}/#source`,
+      name: "Slatepencil",
+      description:
+        "Open-source school management software released under the MIT License, created by Divith Selvam.",
+      url: `${SITE_URL}/`,
+      codeRepository: GITHUB_URL,
+      license: LICENSE_URL,
+      programmingLanguage: ["Rust", "TypeScript"],
+      author: {
+        "@type": "Person",
+        name: "Divith Selvam",
+        url: GITHUB_PROFILE_URL,
+      },
+    },
+  ],
+};
+---
+
+<Base canonical="/">
+  <script
+    is:inline
+    slot="head"
+    type="application/ld+json"
+    set:html={JSON.stringify(structuredData)}
+  />
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="/">
+        <img
+          class="brand-logo"
+          src="/brand/logo-lockup-light.svg"
+          alt="Slatepencil"
+          width="227"
+          height="48"
+        />
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a class="nav-link nav-github" href={GITHUB_URL}>
+          View on GitHub
+        </a>
+        <a class="nav-link nav-signin" href={LOGIN_URL}>
+          Sign in
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <article class="letter">
+      <header class="letter-header">
+        <p class="kicker">Slatepencil · Open-source school management software</p>
+        <h1>Something I started. Something we can build together.</h1>
+      </header>
+
+      <div class="prose">
+        <p>I'm Divith, the creator of Slatepencil.</p>
+
+        <p>
+          During my years as a student, I became interested in how technology could improve the
+          institutions we spend so much of our lives in.
+        </p>
+
+        <p>
+          Having studied in both schools and college, I wanted to explore what a better educational
+          management system could look like. Something modern, accessible and thoughtfully designed.
+        </p>
+
+        <p>That idea became Slatepencil.</p>
+
+        <p>
+          I started building it independently, bringing together everything I had learned about
+          software development, design and technology. It was an opportunity to build something
+          meaningful beyond my academic projects.
+        </p>
+
+        <figure class="letter-figure">
+          <picture>
+            <source srcset="/product/attendance.webp" type="image/webp" />
+            <img
+              src="/product/attendance.png"
+              width="2894"
+              height="872"
+              alt="Class registers with counts for students present, absent, late and on leave."
+              decoding="async"
+              fetchpriority="high"
+            />
+          </picture>
+          <figcaption>
+            A sample attendance register in Slatepencil. All names and records are fictional.
+          </figcaption>
+        </figure>
+
+        <p>
+          As I move forward in my professional career, I may not always have the time to give
+          Slatepencil the attention it deserves. But I don't want the project's future to depend
+          entirely on my availability.
+        </p>
+
+        <p>That's why I've decided to make it open source.</p>
+
+        <p>
+          I want developers to explore it, students to learn from it, educators to improve it and
+          institutions to have the freedom to make it their own.
+        </p>
+
+        <p>
+          Slatepencil isn't a finished vision. There's still plenty to improve, and I believe
+          opening it to others is the right way forward.
+        </p>
+
+        <p>
+          What started as my personal project can become something much bigger than what I could
+          build alone.
+        </p>
+
+        <p class="signature">
+          <span class="signature-name">Divith Selvam</span>
+          <span class="signature-role">Creator of Slatepencil</span>
+        </p>
+
+        <div class="letter-actions">
+          <a class="button button-primary" href={GITHUB_URL}>
+            Explore the source code
+          </a>
+          <a class="button button-secondary" href={CONTRIBUTE_URL}>
+            Contribute to Slatepencil
+          </a>
+        </div>
+
+        <p class="feedback-note">
+          <em>
+            Please use fictional examples when sharing feedback. Do not include personal or
+            institutional records.
+          </em>
+        </p>
+        <p class="feedback-meta">
+          Feedback and contributions happen in public GitHub issues; a GitHub account is needed to
+          post.
+        </p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <nav class="footer-links" aria-label="Project">
+        <a href={LICENSE_URL}>License (MIT)</a>
+        <a href={CONTRIBUTING_URL}>Contributing</a>
+        <a href={SECURITY_URL}>Security</a>
+      </nav>
+      <p class="footer-copy">
+        Early public prerelease. © 2024–present Byonedot · Slatepencil is fully open source under
+        the MIT License; commercial use is allowed.
+      </p>
+      <p class="footer-privacy">
+        This static page sets no cookies and runs no analytics. GitHub issues are public, so share
+        fictional examples only and never post personal or institutional records.
+      </p>
+    </div>
+  </footer>
+</Base>

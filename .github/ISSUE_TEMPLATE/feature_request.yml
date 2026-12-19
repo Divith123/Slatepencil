@@ -1,0 +1,55 @@
+name: Feature request
+description: Suggest a module, improvement or change to Slatepencil.
+title: "feat: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the idea. Check [docs/status.md](https://github.com/Divith123/Slatepencil/blob/main/docs/status.md) for what is demonstrated today and [docs/product/ROADMAP.md](https://github.com/Divith123/Slatepencil/blob/main/docs/product/ROADMAP.md) for the wider module backlog. The backlog is not a delivery promise. For a large change, describe the problem before the solution so scope can be agreed first.
+
+        **This issue will be public.** Use fictional examples only; do not include real student, staff or institutional records, secrets or account details. For a school task you have to repeat, the **School workflow idea** form is often a better fit.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Web portal
+        - Rust API / backend
+        - Sign-in host
+        - Mobile app
+        - Desktop app
+        - Public site
+        - Deployment / front door
+        - Docs / tooling
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Describe who runs into it and what happens today. Use invented examples.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: What you would like to happen, and any alternatives you considered.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Mockups, related issues, relevant modules or constraints. Do not include real student data, secrets or private documents.
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before submitting
+      options:
+        - label: Any examples or attachments use fictional records and contain no secrets or personal information.
+          required: true
+        - label: I understand this issue is public.
+          required: true

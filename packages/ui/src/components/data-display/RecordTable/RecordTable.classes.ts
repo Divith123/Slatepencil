@@ -1,0 +1,25 @@
+import { slotClasses } from "../../../styles/component-classes";
+
+export const recordTableRecipe = slotClasses("slatepencil-recordTable", [
+  "root",
+  "row",
+  "headerRow",
+  "groupRow",
+  "headerCell",
+  "headerSort",
+  "resizeHandle",
+  "headerIcon",
+  "headerLabel",
+  "cell",
+  "selectCell",
+  "openChip",
+  "footerRow",
+  "footerCell",
+  "groupLabel",
+  "groupChevron",
+  "groupCount",
+  "addRowWrap",
+  "addRow",
+  "addRowIcon",
+  "addRowLabel",
+]);

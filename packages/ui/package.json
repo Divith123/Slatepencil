@@ -1,0 +1,78 @@
+{
+  "name": "@repo/ui",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Slatepencil's design system: tokens, theme and React components, consumed as source.",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./utilities": "./src/utilities/index.ts",
+    "./styles.css": "./src/styles/reset.css",
+    "./theme-light.css": "./src/theme/generated/theme-light.css",
+    "./theme-dark.css": "./src/theme/generated/theme-dark.css",
+    "./class-names": "./src/styles/component-classes.ts",
+    "./fonts.css": "./src/styles/fonts.css",
+    "./metrics": "./design-tokens/foundations/metrics.ts",
+    "./font-ready": "./src/styles/font-ready.ts"
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit",
+    "test": "vitest run",
+    "tokens": "tsx scripts/generate-theme-tokens.ts",
+    "tokens:check": "tsx scripts/generate-theme-tokens.ts --check",
+    "icons": "node scripts/generate-icons.mjs",
+    "icons:check": "node scripts/generate-icons.mjs --check",
+    "lint": "eslint . --max-warnings 0"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.9.0",
+    "@base-ui/utils": "0.5.0",
+    "@foleyjs/core": "2.9.0",
+    "@fontsource-variable/noto-nastaliq-urdu": "5.3.0",
+    "@fontsource-variable/noto-sans": "5.3.0",
+    "@fontsource-variable/noto-sans-arabic": "5.3.0",
+    "@fontsource-variable/noto-sans-bengali": "5.3.0",
+    "@fontsource-variable/noto-sans-devanagari": "5.3.0",
+    "@fontsource-variable/noto-sans-gujarati": "5.3.0",
+    "@fontsource-variable/noto-sans-gurmukhi": "5.3.0",
+    "@fontsource-variable/noto-sans-kannada": "5.3.0",
+    "@fontsource-variable/noto-sans-malayalam": "5.3.0",
+    "@fontsource-variable/noto-sans-meetei-mayek": "5.3.0",
+    "@fontsource-variable/noto-sans-mono": "5.3.0",
+    "@fontsource-variable/noto-sans-ol-chiki": "5.3.0",
+    "@fontsource-variable/noto-sans-oriya": "5.3.0",
+    "@fontsource-variable/noto-sans-tamil": "5.3.0",
+    "@fontsource-variable/noto-sans-telugu": "5.3.0",
+    "@remixicon/react": "4.9.0",
+    "@uppy/core": "6.3.2",
+    "boring-avatars": "2.0.4",
+    "clsx": "^2.1.1",
+    "date-fns": "^4.4.0",
+    "driver.js": "1.14.0",
+    "motion": "14.14.0",
+    "page-mascot": "0.1.0",
+    "party-js": "3.0.0",
+    "react-datepicker": "9",
+    "react-imask": "^7.6.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/node": "26.6.6",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tsx": "4.23.15",
+    "typescript": "catalog:",
+    "vitest": "5.1.1"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

@@ -1,0 +1,48 @@
+packages:
+  - apps/*
+  - apps/api/auth
+  - packages/*
+
+catalog:
+  typescript: 7.0.2
+
+catalogs:
+  compiler-api:
+    typescript: 6.0.3
+
+# A package version is installed only once it is three days old (minutes), so a compromised release
+# that is caught and pulled in that time never reaches pnpm-lock.yaml. Versions already in the
+# lockfile are kept.
+minimumReleaseAge: 4320
+
+# Packages that may run an install script (true) and packages that were reviewed and may not
+# (false). Anything not listed fails the install until it is reviewed here.
+allowBuilds:
+  "@parcel/watcher": true
+  "@swc/core": true
+  core-js-pure: false
+  esbuild: true
+  sharp: false
+
+# Agent skills that dependencies ship are not linked into this repository: its two skills live in
+# .agents/skills and are recorded in skills-lock.json.
+permissions:
+  "@tanstack/react-router":
+    skills: false
+  "@tanstack/router-plugin":
+    skills: false
+  expo-sqlite:
+    skills: false
+
+overrides:
+  "@better-auth/sso>fast-xml-parser": 5.12.0
+  "@expo/fingerprint>minimatch": 11.0.1
+  "@react-native/metro-config": 0.88.1
+  "@esbuild-kit/core-utils>esbuild": 0.25.12
+  "@expo/cli>zod": 4.6.7
+  micromark-extension-math>katex: 0.18.11
+  node-forge: 1.4.3
+  xcode>uuid: 11.1.1
+
+patchedDependencies:
+  driver.js@1.14.0: patches/driver.js@1.14.0.patch

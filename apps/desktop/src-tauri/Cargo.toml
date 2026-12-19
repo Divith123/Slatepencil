@@ -1,0 +1,13 @@
+[package]
+name = "slatepencil-desktop"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+publish = false
+
+[build-dependencies]
+tauri-build = { version = "=2.7.6", features = [] }
+
+[dependencies]
+open = "=5.4.5"
+tauri = { version = "=2.12.7", features = [] }
